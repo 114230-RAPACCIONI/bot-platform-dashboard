@@ -1,0 +1,148 @@
+<div class="register-page">
+  <!-- Canvas para partículas animadas -->
+  <canvas id="particles-canvas" class="particles-canvas"></canvas>
+  
+  <!-- Gradientes de fondo -->
+  <div class="auth-background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <div class="register-container">
+    <div class="register-card">
+      <div class="card-header">
+        <div class="logo">
+          <span class="logo-icon">🤖</span>
+          <span class="logo-text">Bot<span class="logo-ai">AI</span> Platform</span>
+        </div>
+        <h1 class="register-title">Crear Cuenta</h1>
+        <p class="register-subtitle">Comienza tu viaje con IA</p>
+      </div>
+      
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-input"
+            [class.error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+            placeholder="tu@email.com"
+          />
+          <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="error-message">
+            Email inválido
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Contraseña *</label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            class="form-input"
+            [class.error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+            placeholder="••••••••"
+          />
+          <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="error-message">
+            Mínimo 8 caracteres, una mayúscula y un número
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirmar Contraseña *</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            class="form-input"
+            [class.error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched || registerForm.errors?.['passwordMismatch']"
+            placeholder="••••••••"
+          />
+          <div *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched" class="error-message">
+            Confirma tu contraseña
+          </div>
+          <div *ngIf="registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched" class="error-message">
+            Las contraseñas no coinciden
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Nombre completo *</label>
+          <input
+            type="text"
+            id="name"
+            formControlName="name"
+            class="form-input"
+            [class.error]="registerForm.get('name')?.invalid && registerForm.get('name')?.touched"
+            placeholder="Juan Pérez"
+          />
+          <div *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched" class="error-message">
+            Mínimo 2 caracteres
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="company">Empresa</label>
+          <input
+            type="text"
+            id="company"
+            formControlName="company"
+            class="form-input"
+            placeholder="Mi Empresa S.A."
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Teléfono</label>
+          <input
+            type="tel"
+            id="phone"
+            formControlName="phone"
+            class="form-input"
+            placeholder="+54 11 1234-5678"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="acceptTerms" />
+            <span>Acepto términos y condiciones *</span>
+          </label>
+          <div *ngIf="registerForm.get('acceptTerms')?.invalid && registerForm.get('acceptTerms')?.touched" class="error-message">
+            Debes aceptar los términos y condiciones
+          </div>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-banner">
+          {{ errorMessage }}
+        </div>
+
+        <div *ngIf="successMessage" class="success-banner">
+          {{ successMessage }}
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-full btn-glow-effect"
+          [disabled]="registerForm.invalid || isLoading"
+        >
+          <span *ngIf="!isLoading">Crear Cuenta</span>
+          <span *ngIf="isLoading">Creando...</span>
+          <svg *ngIf="!isLoading" class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="register-footer">
+        <p>
+          ¿Ya tienes cuenta?
+          <a routerLink="/login" class="link">Iniciar Sesión</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

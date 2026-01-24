@@ -1,0 +1,38 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <h2 class="logo">Bot Platform</h2>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span class="icon">🏠</span>
+      <span class="label">Dashboard</span>
+    </a>
+    <a routerLink="/bots" routerLinkActive="active" class="nav-item">
+      <span class="icon">🤖</span>
+      <span class="label">Mis Bots</span>
+    </a>
+    <a routerLink="/api-keys" routerLinkActive="active" class="nav-item">
+      <span class="icon">🔑</span>
+      <span class="label">API Keys</span>
+    </a>
+    <a routerLink="/subscription" routerLinkActive="active" class="nav-item">
+      <span class="icon">💳</span>
+      <span class="label">Suscripción</span>
+    </a>
+    <a routerLink="/analytics" routerLinkActive="active" class="nav-item">
+      <span class="icon">📊</span>
+      <span class="label">Analytics</span>
+    </a>
+    <a routerLink="/settings" routerLinkActive="active" class="nav-item">
+      <span class="icon">⚙️</span>
+      <span class="label">Configuración</span>
+    </a>
+  </nav>
+  
+  <div class="sidebar-footer">
+    <div class="plan-badge">
+      Plan: {{ currentPlan }}
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,82 @@
+<div class="api-keys-page">
+  <div class="page-header">
+    <h1 class="page-title">API Keys</h1>
+    <button (click)="openCreateModal()" class="btn btn-primary">
+      ➕ Crear Nueva API Key
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Cargando...</div>
+
+  <div *ngIf="!isLoading && apiKeys.length === 0" class="empty-state">
+    <p>No tienes API Keys. Crea una para empezar a usar la API.</p>
+  </div>
+
+  <div *ngIf="!isLoading && apiKeys.length > 0" class="api-keys-list">
+    <div *ngFor="let key of apiKeys" class="api-key-card">
+      <div class="key-header">
+        <h3 class="key-name">{{ key.name }}</h3>
+        <span class="key-status" [class.active]="key.active" [class.inactive]="!key.active">
+          {{ key.active ? 'Activa' : 'Inactiva' }}
+        </span>
+      </div>
+      <div class="key-info">
+        <p><strong>Bot asociado:</strong> {{ getBotName(key.botId) }}</p>
+        <p><strong>Creada:</strong> {{ key.createdAt | date:'short' }}</p>
+        <p *ngIf="key.lastUsedAt"><strong>Último uso:</strong> {{ key.lastUsedAt | date:'short' }}</p>
+      </div>
+      <div class="key-actions">
+        <button (click)="toggleKeyActive(key)" class="btn btn-sm" [class.btn-success]="!key.active" [class.btn-warning]="key.active">
+          {{ key.active ? 'Desactivar' : 'Activar' }}
+        </button>
+        <button (click)="regenerateKey(key.id)" class="btn btn-sm btn-secondary">🔄 Regenerar</button>
+        <button (click)="deleteKey(key.id)" class="btn btn-sm btn-danger">🗑️ Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Crear API Key -->
+  <div *ngIf="showCreateModal" class="modal-overlay" (click)="closeCreateModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2 class="modal-title">Crear Nueva API Key</h2>
+      <form [formGroup]="keyForm" (ngSubmit)="onCreateKey()" class="modal-form">
+        <div class="form-group">
+          <label for="key-name">Nombre *</label>
+          <input
+            type="text"
+            id="key-name"
+            formControlName="name"
+            class="form-input"
+            placeholder="Key para producción"
+          />
+        </div>
+        <div class="form-group">
+          <label for="key-bot">Bot asociado</label>
+          <select id="key-bot" formControlName="botId" class="form-input">
+            <option value="">Todas mis bots</option>
+            <option *ngFor="let bot of bots" [value]="bot.id">{{ bot.name }}</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" (click)="closeCreateModal()" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="keyForm.invalid">Crear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Mostrar API Key Generada -->
+  <div *ngIf="showKeyModal" class="modal-overlay" (click)="closeKeyModal()">
+    <div class="modal-content key-modal" (click)="$event.stopPropagation()">
+      <h2 class="modal-title">⚠️ IMPORTANTE: Guarda esta API Key ahora</h2>
+      <p class="key-warning">No podrás verla de nuevo.</p>
+      <div class="key-display">
+        <input type="text" [value]="generatedKey" readonly class="key-input" id="generated-key" />
+        <button (click)="copyToClipboard()" class="btn btn-secondary">Copiar</button>
+      </div>
+      <div class="modal-actions">
+        <button (click)="closeKeyModal()" class="btn btn-primary">Ya la guardé</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div class="bots-page">
+  <div class="page-header">
+    <h1 class="page-title">Mis Bots</h1>
+    <button routerLink="/bots/new" class="btn btn-primary">
+      ➕ Crear Bot
+    </button>
+  </div>
+
+  <div class="filters">
+    <div class="filter-group">
+      <label for="type-filter">Tipo:</label>
+      <select id="type-filter" [(ngModel)]="selectedType" (change)="onFilterChange()" class="filter-select">
+        <option value="all">Todos</option>
+        <option *ngFor="let type of getBotTypeOptions()" [value]="type">{{ type }}</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="status-filter">Estado:</label>
+      <select id="status-filter" [(ngModel)]="selectedStatus" (change)="onFilterChange()" class="filter-select">
+        <option value="all">Todos</option>
+        <option value="active">Activo</option>
+        <option value="inactive">Inactivo</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Cargando...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && filteredBots.length === 0" class="empty-state">
+    <p>No hay bots que coincidan con los filtros.</p>
+  </div>
+
+  <div *ngIf="!isLoading && filteredBots.length > 0" class="bots-grid">
+    <div *ngFor="let bot of filteredBots" class="bot-card">
+      <div class="bot-header">
+        <h3 class="bot-name">{{ bot.name }}</h3>
+        <span class="bot-type-badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type }}</span>
+      </div>
+      <p class="bot-description">{{ bot.description || 'Sin descripción' }}</p>
+      <div class="bot-meta">
+        <span class="bot-status" [class.active]="bot.active" [class.inactive]="!bot.active">
+          {{ bot.active ? 'Activo' : 'Inactivo' }}
+        </span>
+        <span class="bot-date">Creado: {{ bot.createdAt ? (bot.createdAt | date:'short') : 'N/A' }}</span>
+      </div>
+      <div class="bot-actions">
+        <button (click)="toggleBotActive(bot)" class="btn btn-sm" [class.btn-success]="!bot.active" [class.btn-warning]="bot.active">
+          {{ bot.active ? 'Desactivar' : 'Activar' }}
+        </button>
+        <button routerLink="/bots/{{ bot.id }}/config" class="btn btn-sm btn-secondary">⚙️ Configurar</button>
+        <button [routerLink]="['/bots', bot.id]" class="btn btn-sm btn-secondary">👁️ Ver</button>
+        <button (click)="deleteBot(bot)" class="btn btn-sm btn-danger">🗑️ Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

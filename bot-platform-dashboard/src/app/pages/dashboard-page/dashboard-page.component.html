@@ -1,0 +1,90 @@
+<div class="dashboard-page">
+  <h1 class="page-title">Dashboard</h1>
+
+  <!-- Resumen Rápido -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-icon">🤖</div>
+      <div class="metric-content">
+        <h3 class="metric-label">Bots Activos</h3>
+        <p class="metric-value">{{ getActiveBotsCount() }} / {{ bots.length }}</p>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-icon">💬</div>
+      <div class="metric-content">
+        <h3 class="metric-label">Mensajes este mes</h3>
+        <p class="metric-value">0 / {{ subscription?.plan === 'FREE' ? '100' : subscription?.plan === 'STARTER' ? '1,000' : subscription?.plan === 'PROFESSIONAL' ? '10,000' : '∞' }}</p>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-icon">💳</div>
+      <div class="metric-content">
+        <h3 class="metric-label">Suscripción</h3>
+        <p class="metric-value">{{ subscription?.status || 'N/A' }}</p>
+        <p *ngIf="subscription?.status === 'TRIAL'" class="metric-subtext">{{ getDaysRemaining() }} días restantes</p>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-icon">🔑</div>
+      <div class="metric-content">
+        <h3 class="metric-label">Uso de API</h3>
+        <p class="metric-value">0 requests</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mis Bots Preview -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">Mis Bots</h2>
+      <button (click)="goToBots()" class="btn btn-secondary">Ver todos</button>
+    </div>
+
+    <div *ngIf="isLoading" class="loading">Cargando...</div>
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <div *ngIf="!isLoading && bots.length === 0" class="empty-state">
+      <p>No tienes bots aún. ¡Crea tu primer bot!</p>
+      <button (click)="goToCreateBot()" class="btn btn-primary">Crear Bot</button>
+    </div>
+
+    <div *ngIf="!isLoading && bots.length > 0" class="bots-grid">
+      <div *ngFor="let bot of bots" class="bot-card">
+        <div class="bot-header">
+          <h3 class="bot-name">{{ bot.name }}</h3>
+          <span class="bot-type-badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type }}</span>
+        </div>
+        <p class="bot-description">{{ bot.description || 'Sin descripción' }}</p>
+        <div class="bot-footer">
+          <span class="bot-status" [class.active]="bot.active" [class.inactive]="!bot.active">
+            {{ bot.active ? 'Activo' : 'Inactivo' }}
+          </span>
+          <a [routerLink]="['/bots', bot.id]" class="btn-link">Ver detalles →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Acciones Rápidas -->
+  <div class="section">
+    <h2 class="section-title">Acciones Rápidas</h2>
+    <div class="actions-grid">
+      <button (click)="goToCreateBot()" class="action-card">
+        <span class="action-icon">➕</span>
+        <h3>Crear Nuevo Bot</h3>
+      </button>
+      <button (click)="goToApiKeys()" class="action-card">
+        <span class="action-icon">🔑</span>
+        <h3>Generar API Key</h3>
+      </button>
+      <button *ngIf="subscription?.plan !== 'ENTERPRISE'" (click)="goToSubscription()" class="action-card">
+        <span class="action-icon">💳</span>
+        <h3>Actualizar Plan</h3>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,212 @@
+<div class="landing-page">
+  <!-- Canvas para partículas animadas -->
+  <canvas id="particles-canvas" class="particles-canvas"></canvas>
+
+  <!-- Header con efecto glassmorphism -->
+  <header class="landing-header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🤖</span>
+          <span class="logo-text">Bot<span class="logo-ai">AI</span> Platform</span>
+        </div>
+        <nav class="header-nav">
+          <a routerLink="/login" class="nav-link">Iniciar Sesión</a>
+          <a routerLink="/register" class="nav-link btn-primary">
+            <span>Registrarse</span>
+            <span class="btn-glow"></span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section con efectos futuristas -->
+  <section class="hero-section">
+    <div class="hero-background">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content animate-on-scroll">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>Powered by AI</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="typing-text">{{ typedText }}</span>
+          <span class="cursor" [class.blink]="!isTyping">|</span>
+        </h1>
+        <p class="hero-subtitle">
+          Automatiza ventas, atención al cliente, cobranzas y más con inteligencia artificial de última generación
+        </p>
+        <div class="hero-actions">
+          <button (click)="goToRegister()" class="btn btn-primary btn-large btn-glow-effect">
+            <span>Comenzar Gratis</span>
+            <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button (click)="toggleDemo()" class="btn btn-secondary btn-large">
+            <span>Ver Demo</span>
+            <svg class="play-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M7.5 5L14.5 10L7.5 15V5Z" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">10K+</div>
+            <div class="stat-label">Bots Activos</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">99.9%</div>
+            <div class="stat-label">Uptime</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Soporte IA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tipos de Bots con diseño futurista -->
+  <section class="bot-types-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">
+          <span class="title-line"></span>
+          <span>Tipos de Bots Disponibles</span>
+          <span class="title-line"></span>
+        </h2>
+        <p class="section-subtitle">Elige el bot perfecto para transformar tu negocio</p>
+      </div>
+      <div class="bot-types-grid">
+        <div class="bot-type-card animate-on-scroll" *ngFor="let bot of botTypes; let i = index" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="card-glow"></div>
+          <div class="bot-icon-wrapper">
+            <div class="bot-icon">{{ bot.icon }}</div>
+            <div class="icon-pulse"></div>
+          </div>
+          <h3>{{ bot.name }}</h3>
+          <p>{{ bot.description }}</p>
+          <div class="bot-features">
+            <span class="feature-tag" *ngFor="let feature of bot.features">{{ feature }}</span>
+          </div>
+          <a href="#{{ bot.id }}" class="learn-more">
+            <span>Saber más</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planes y Precios con diseño moderno tipo cards -->
+  <section class="pricing-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">
+          <span class="title-line"></span>
+          <span>Planes y Precios</span>
+          <span class="title-line"></span>
+        </h2>
+        <p class="section-subtitle">Elige el plan que mejor se adapte a tus necesidades</p>
+      </div>
+      <div class="pricing-cards">
+        <div class="pricing-card animate-on-scroll" *ngFor="let plan of plans; let i = index" [class.featured]="plan.featured" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="card-glow" *ngIf="plan.featured"></div>
+          <div class="plan-badge" *ngIf="plan.badge">{{ plan.badge }}</div>
+          <div class="plan-header">
+            <h3 class="plan-name">{{ plan.name }}</h3>
+            <div class="plan-price">
+              <span class="price-amount">${{ plan.price }}</span>
+              <span class="price-period">/mes</span>
+            </div>
+          </div>
+          <ul class="plan-features">
+            <li *ngFor="let feature of plan.features">
+              <svg class="check-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M16.667 5L7.5 14.167L3.333 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>{{ feature }}</span>
+            </li>
+          </ul>
+          <button (click)="goToRegister()" class="btn btn-plan" [class.btn-featured]="plan.featured">
+            {{ plan.buttonText }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Final con efecto llamativo -->
+  <section class="cta-section">
+    <div class="cta-background">
+      <div class="cta-gradient"></div>
+    </div>
+    <div class="container">
+      <div class="cta-content animate-on-scroll">
+        <h2 class="cta-title">¿Listo para transformar tu negocio?</h2>
+        <p class="cta-subtitle">Únete a miles de empresas que ya están usando IA para automatizar sus procesos</p>
+        <button (click)="goToRegister()" class="btn btn-primary btn-large btn-glow-effect">
+          <span>Crear Cuenta Gratis</span>
+          <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <p class="cta-note">✨ Sin tarjeta de crédito • Prueba de 14 días • Cancela cuando quieras</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-icon">🤖</span>
+            <span class="logo-text">Bot<span class="logo-ai">AI</span> Platform</span>
+          </div>
+          <p class="footer-tagline">La plataforma de bots con IA más avanzada del mercado</p>
+        </div>
+        <div class="footer-links">
+          <div class="link-group">
+            <h4>Producto</h4>
+            <a href="#features">Características</a>
+            <a href="#pricing">Precios</a>
+            <a href="#integrations">Integraciones</a>
+          </div>
+          <div class="link-group">
+            <h4>Empresa</h4>
+            <a href="#about">Sobre nosotros</a>
+            <a href="#contact">Contacto</a>
+            <a href="#careers">Carreras</a>
+          </div>
+          <div class="link-group">
+            <h4>Legal</h4>
+            <a href="#terms">Términos</a>
+            <a href="#privacy">Privacidad</a>
+            <a href="#security">Seguridad</a>
+          </div>
+        </div>
+        <div class="footer-actions">
+          <button (click)="goToLogin()" class="btn btn-secondary">Iniciar Sesión</button>
+          <button (click)="goToRegister()" class="btn btn-primary">
+            <span>Registrarse</span>
+            <span class="btn-glow"></span>
+          </button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 BotAI Platform. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</div>

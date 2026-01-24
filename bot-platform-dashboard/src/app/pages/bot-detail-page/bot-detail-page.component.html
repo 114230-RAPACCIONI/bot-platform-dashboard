@@ -1,0 +1,116 @@
+<div class="bot-detail-page">
+  <div *ngIf="isLoading" class="loading">Cargando...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && bot" class="bot-detail">
+    <div class="bot-header">
+      <div class="header-info">
+        <h1 class="bot-name">{{ bot.name }}</h1>
+        <div class="bot-badges">
+          <span class="bot-type-badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type }}</span>
+          <span class="bot-status" [class.active]="bot.active" [class.inactive]="!bot.active">
+            {{ bot.active ? 'Activo' : 'Inactivo' }}
+          </span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button routerLink="/bots/{{ bot.id }}/config" class="btn btn-secondary">Editar</button>
+        <button (click)="toggleBotActive()" class="btn" [class.btn-success]="!bot.active" [class.btn-warning]="bot.active">
+          {{ bot.active ? 'Desactivar' : 'Activar' }}
+        </button>
+        <button (click)="deleteBot()" class="btn btn-danger">Eliminar</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button (click)="setActiveTab('info')" class="tab" [class.active]="activeTab === 'info'">
+        📋 Información General
+      </button>
+      <button (click)="setActiveTab('config')" class="tab" [class.active]="activeTab === 'config'">
+        ⚙️ Configuración
+      </button>
+      <button (click)="setActiveTab('api-keys')" class="tab" [class.active]="activeTab === 'api-keys'">
+        🔑 API Keys
+      </button>
+    </div>
+
+    <div class="tab-content">
+      <!-- Información General -->
+      <div *ngIf="activeTab === 'info'" class="tab-panel">
+        <div class="info-section">
+          <h2>Información General</h2>
+          <div class="info-grid">
+            <div class="info-item">
+              <label>ID del Bot</label>
+              <p>{{ bot.id }}</p>
+            </div>
+            <div class="info-item">
+              <label>Nombre</label>
+              <p>{{ bot.name }}</p>
+            </div>
+            <div class="info-item">
+              <label>Tipo</label>
+              <p>{{ bot.type }}</p>
+            </div>
+            <div class="info-item">
+              <label>Estado</label>
+              <p>{{ bot.active ? 'Activo' : 'Inactivo' }}</p>
+            </div>
+            <div class="info-item">
+              <label>Descripción</label>
+              <p>{{ bot.description || 'Sin descripción' }}</p>
+            </div>
+            <div class="info-item" *ngIf="bot.createdAt">
+              <label>Fecha de creación</label>
+              <p>{{ bot.createdAt | date:'short' }}</p>
+            </div>
+            <div class="info-item" *ngIf="bot.updatedAt">
+              <label>Última actualización</label>
+              <p>{{ bot.updatedAt | date:'short' }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configuración -->
+      <div *ngIf="activeTab === 'config'" class="tab-panel">
+        <div class="config-section">
+          <h2>Configuración</h2>
+          <div class="config-info">
+            <p>Para editar la configuración, haz clic en el botón "Editar" en la parte superior.</p>
+            <div *ngIf="bot.config" class="config-details">
+              <div class="config-item" *ngIf="bot.config.model">
+                <label>Modelo:</label>
+                <p>{{ bot.config.model }}</p>
+              </div>
+              <div class="config-item" *ngIf="bot.config.temperature !== undefined">
+                <label>Temperature:</label>
+                <p>{{ bot.config.temperature }}</p>
+              </div>
+              <div class="config-item" *ngIf="bot.config.maxTokens">
+                <label>Max Tokens:</label>
+                <p>{{ bot.config.maxTokens }}</p>
+              </div>
+              <div class="config-item" *ngIf="bot.config.systemPrompt">
+                <label>System Prompt:</label>
+                <p class="system-prompt">{{ bot.config.systemPrompt }}</p>
+              </div>
+            </div>
+            <div *ngIf="!bot.config" class="no-config">
+              <p>No hay configuración personalizada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Keys -->
+      <div *ngIf="activeTab === 'api-keys'" class="tab-panel">
+        <div class="api-keys-section">
+          <h2>API Keys</h2>
+          <p>Las API Keys asociadas a este bot se gestionan en la página de API Keys.</p>
+          <button routerLink="/api-keys" class="btn btn-primary">Ir a API Keys</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
