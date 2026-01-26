@@ -142,8 +142,12 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
-  goToRegister(): void {
-    this.router.navigate(['/register']);
+  goToRegister(plan?: string): void {
+    if (plan) {
+      this.router.navigate(['/register'], { queryParams: { plan } });
+    } else {
+      this.router.navigate(['/register']);
+    }
   }
 
   goToLogin(): void {
@@ -152,6 +156,13 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
   toggleDemo(): void {
     this.showDemo = !this.showDemo;
+  }
+
+  scrollToSection(sectionId: string): void {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   botTypes = [
@@ -250,6 +261,27 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
         'Custom Development'
       ],
       buttonText: 'Contactar'
+    }
+  ];
+
+  testimonials = [
+    {
+      icon: '💼',
+      text: 'Redujimos el tiempo de respuesta a clientes en un 80% y aumentamos las ventas en un 35% con nuestro bot de ventas.',
+      name: 'María González',
+      role: 'CEO, TechSolutions'
+    },
+    {
+      icon: '🏥',
+      text: 'Nuestro bot de turnos gestiona más de 500 citas diarias automáticamente, liberando a nuestro personal para tareas más importantes.',
+      name: 'Dr. Carlos Martínez',
+      role: 'Director, Clínica Salud'
+    },
+    {
+      icon: '🛒',
+      text: 'La atención al cliente 24/7 con IA nos permitió expandirnos a nuevos mercados sin aumentar costos operativos.',
+      name: 'Ana Rodríguez',
+      role: 'CMO, E-commerce Plus'
     }
   ];
 }

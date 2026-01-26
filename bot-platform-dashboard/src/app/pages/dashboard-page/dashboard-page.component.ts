@@ -3,8 +3,10 @@ import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { BotService } from '../../services/bot.service';
 import { SubscriptionService } from '../../services/subscription.service';
+import { AnalyticsService } from '../../services/analytics.service';
 import { Bot } from '../../models/bot.model';
-import { Subscription, SubscriptionStatus } from '../../models/subscription.model';
+import { Subscription, SubscriptionStatus, SubscriptionPlan } from '../../models/subscription.model';
+import { AnalyticsUsage } from '../../models/analytics.model';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -16,12 +18,14 @@ import { Subscription, SubscriptionStatus } from '../../models/subscription.mode
 export class DashboardPageComponent implements OnInit {
   bots: Bot[] = [];
   subscription: Subscription | null = null;
+  usage: AnalyticsUsage | null = null;
   isLoading: boolean = true;
   errorMessage: string = '';
 
   constructor(
     private botService: BotService,
     private subscriptionService: SubscriptionService,
+    private analyticsService: AnalyticsService,
     private router: Router
   ) {}
 
@@ -53,10 +57,91 @@ export class DashboardPageComponent implements OnInit {
         // Si no hay suscripción, no es crítico
       }
     });
+
+    // Cargar métricas de uso
+    this.analyticsService.getCurrentUsage().subscribe({
+      next: (usage) => {
+        this.usage = usage;
+      },
+      error: () => {
+        // Si falla analytics, no rompemos el dashboard
+      }
+    });
   }
 
   getActiveBotsCount(): number {
+    // Si ya tenemos métricas desde el backend, usar esas
+    if (this.usage) {
+      return this.usage.activeBots;
+    }
+    // Fallback: contar bots activos cargados
     return this.bots.filter(bot => bot.active).length;
+  }
+
+  getPlanBotLimit(): string {
+    if (!this.subscription) {
+      return '';
+    }
+
+    switch (this.subscription.plan) {
+      case SubscriptionPlan.FREE:
+        return '1';
+      case SubscriptionPlan.STARTER:
+        return '3';
+      case SubscriptionPlan.PROFESSIONAL:
+        return '10';
+      case SubscriptionPlan.ENTERPRISE:
+      default:
+        return '∞';
+    }
+  }
+
+  getMessagesThisMonth(): number {
+    return this.usage?.totalMessagesThisMonth ?? 0;
+  }
+
+  getMessageLimit(): string {
+    if (this.usage) {
+      if (this.usage.messageLimit === -1) {
+        return '∞';
+      }
+      if (this.usage.messageLimit > 0) {
+        return this.usage.messageLimit.toString();
+      }
+    }
+
+    if (!this.subscription) {
+      return '0';
+    }
+
+    switch (this.subscription.plan) {
+      case SubscriptionPlan.FREE:
+        return '100';
+      case SubscriptionPlan.STARTER:
+        return '1000';
+      case SubscriptionPlan.PROFESSIONAL:
+        return '10000';
+      case SubscriptionPlan.ENTERPRISE:
+      default:
+        return '∞';
+    }
+  }
+
+  getApiUsageText(): string {
+    if (!this.usage) {
+      return 'Sin datos';
+    }
+
+    if (this.usage.messageLimit === -1) {
+      const total = this.usage.totalMessagesThisMonth ?? 0;
+      return `${total} mensajes`;
+    }
+
+    if (this.usage.usagePercentage !== undefined && this.usage.usagePercentage >= 0) {
+      return `${this.usage.usagePercentage.toFixed(1)}% del límite`;
+    }
+
+    return 'Sin datos';
   }
 
   getDaysRemaining(): number {

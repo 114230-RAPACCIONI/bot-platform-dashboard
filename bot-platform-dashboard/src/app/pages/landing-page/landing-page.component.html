@@ -96,7 +96,7 @@
           <div class="bot-features">
             <span class="feature-tag" *ngFor="let feature of bot.features">{{ feature }}</span>
           </div>
-          <a href="#{{ bot.id }}" class="learn-more">
+          <a (click)="scrollToSection('pricing')" class="learn-more" style="cursor: pointer;">
             <span>Saber más</span>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -108,7 +108,7 @@
   </section>
 
   <!-- Planes y Precios con diseño moderno tipo cards -->
-  <section class="pricing-section">
+  <section id="pricing" class="pricing-section">
     <div class="container">
       <div class="section-header animate-on-scroll">
         <h2 class="section-title">
@@ -137,9 +137,35 @@
               <span>{{ feature }}</span>
             </li>
           </ul>
-          <button (click)="goToRegister()" class="btn btn-plan" [class.btn-featured]="plan.featured">
+          <button (click)="goToRegister(plan.name)" class="btn btn-plan" [class.btn-featured]="plan.featured">
             {{ plan.buttonText }}
           </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Casos de Uso / Testimonios -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">
+          <span class="title-line"></span>
+          <span>Casos de Uso Reales</span>
+          <span class="title-line"></span>
+        </h2>
+        <p class="section-subtitle">Descubre cómo empresas están transformando su negocio con IA</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card animate-on-scroll" *ngFor="let testimonial of testimonials; let i = index" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="testimonial-icon">{{ testimonial.icon }}</div>
+          <div class="testimonial-content">
+            <p class="testimonial-text">"{{ testimonial.text }}"</p>
+            <div class="testimonial-author">
+              <div class="author-name">{{ testimonial.name }}</div>
+              <div class="author-role">{{ testimonial.role }}</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -16,6 +16,9 @@ export class AuthService {
         if (response.token) {
           localStorage.setItem('authToken', response.token);
         }
+        if (response.refreshToken) {
+          localStorage.setItem('refreshToken', response.refreshToken);
+        }
       })
     );
   }
@@ -25,6 +28,9 @@ export class AuthService {
       tap(response => {
         if (response.token) {
           localStorage.setItem('authToken', response.token);
+        }
+        if (response.refreshToken) {
+          localStorage.setItem('refreshToken', response.refreshToken);
         }
       })
     );
@@ -36,6 +42,7 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem('authToken');
+    localStorage.removeItem('refreshToken');
   }
 
   isAuthenticated(): boolean {
@@ -44,5 +51,23 @@ export class AuthService {
 
   getToken(): string | null {
     return localStorage.getItem('authToken');
+  }
+
+  refreshToken(): Observable<AuthResponse> {
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (!refreshToken) {
+      throw new Error('No hay refresh token disponible');
+    }
+
+    return this.apiService.post<AuthResponse>('/api/auth/refresh', { refreshToken }).pipe(
+      tap(response => {
+        if (response.token) {
+          localStorage.setItem('authToken', response.token);
+        }
+        if (response.refreshToken) {
+          localStorage.setItem('refreshToken', response.refreshToken);
+        }
+      })
+    );
   }
 }

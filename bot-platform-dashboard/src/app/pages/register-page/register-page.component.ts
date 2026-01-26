@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, Renderer2 } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
@@ -16,11 +16,13 @@ export class RegisterPageComponent implements OnInit, AfterViewInit, OnDestroy {
   errorMessage: string = '';
   isLoading: boolean = false;
   successMessage: string = '';
+  selectedPlan: string | null = null;
 
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router,
+    private route: ActivatedRoute,
     private renderer: Renderer2
   ) {
     this.registerForm = this.fb.group({
@@ -40,6 +42,14 @@ export class RegisterPageComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.authService.isAuthenticated()) {
       this.router.navigate(['/dashboard']);
     }
+    
+    // Leer query param del plan
+    this.route.queryParams.subscribe(params => {
+      if (params['plan']) {
+        this.selectedPlan = params['plan'];
+      }
+    });
+    
     // Forzar fondo oscuro en el body
     this.renderer.setStyle(document.body, 'background-color', '#050508');
     this.renderer.setStyle(document.body, 'color', '#ffffff');

@@ -7,7 +7,12 @@
       <div class="metric-icon">🤖</div>
       <div class="metric-content">
         <h3 class="metric-label">Bots Activos</h3>
-        <p class="metric-value">{{ getActiveBotsCount() }} / {{ bots.length }}</p>
+        <p class="metric-value">
+          {{ getActiveBotsCount() }}
+          <span *ngIf="subscription">
+            / {{ getPlanBotLimit() }}
+          </span>
+        </p>
       </div>
     </div>
 
@@ -15,7 +20,9 @@
       <div class="metric-icon">💬</div>
       <div class="metric-content">
         <h3 class="metric-label">Mensajes este mes</h3>
-        <p class="metric-value">0 / {{ subscription?.plan === 'FREE' ? '100' : subscription?.plan === 'STARTER' ? '1,000' : subscription?.plan === 'PROFESSIONAL' ? '10,000' : '∞' }}</p>
+        <p class="metric-value">
+          {{ getMessagesThisMonth() }} / {{ getMessageLimit() }}
+        </p>
       </div>
     </div>
 
@@ -32,7 +39,9 @@
       <div class="metric-icon">🔑</div>
       <div class="metric-content">
         <h3 class="metric-label">Uso de API</h3>
-        <p class="metric-value">0 requests</p>
+        <p class="metric-value">
+          {{ getApiUsageText() }}
+        </p>
       </div>
     </div>
   </div>

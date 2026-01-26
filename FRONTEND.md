@@ -929,41 +929,52 @@ Ver bots, crear nuevos, gestionar suscripción, etc.
 
 ## 🚀 Checklist de Implementación
 
-### **Fase 1: Setup y Autenticación**
-- [ ] Setup del proyecto (React/Next.js)
-- [ ] Configurar routing
-- [ ] Configurar cliente HTTP (Axios)
-- [ ] Landing Page
-- [ ] Página de Registro
-- [ ] Página de Login
-- [ ] Protección de rutas
-- [ ] Manejo de JWT (guardar, usar, limpiar)
+### **Fase 1: Setup y Autenticación** ✅ COMPLETADO
+- [x] Setup del proyecto (Angular standalone)
+- [x] Configurar routing (app.routes.ts)
+- [x] Configurar cliente HTTP (ApiService con HttpClient)
+- [x] Landing Page (completa con hero, tipos de bots, planes, testimonios)
+- [x] Página de Registro (con validaciones)
+- [x] Página de Login (con validaciones)
+- [x] Protección de rutas (auth.guard, guest.guard)
+- [x] Manejo de JWT (guardar access + refresh, usar, limpiar)
+- [x] Refresh token automático (AuthInterceptor)
 
-### **Fase 2: Dashboard y Bots**
-- [ ] Layout con Sidebar y Header
-- [ ] Dashboard principal
-- [ ] Lista de bots
-- [ ] Crear/Editar bot
-- [ ] Detalle de bot
-- [ ] Activar/Desactivar bot
-- [ ] Eliminar bot
+### **Fase 2: Dashboard y Bots** ✅ COMPLETADO
+- [x] Layout con Sidebar y Header (MainLayoutComponent)
+- [x] Dashboard principal (DashboardPageComponent con métricas)
+- [x] Lista de bots (BotsPageComponent)
+- [x] Crear/Editar bot (BotFormPageComponent)
+- [x] Detalle de bot (BotDetailPageComponent)
+- [x] Activar/Desactivar bot (toggle en lista)
+- [x] Eliminar bot (con confirmación)
 
-### **Fase 3: API Keys y Suscripciones**
-- [ ] Lista de API Keys
-- [ ] Crear API Key (con modal de advertencia)
-- [ ] Regenerar API Key
-- [ ] Eliminar API Key
-- [ ] Página de suscripción
-- [ ] Cambiar plan
-- [ ] Cancelar suscripción
+### **Fase 3: API Keys y Suscripciones** ✅ COMPLETADO (Parcial)
+- [x] Lista de API Keys (ApiKeysPageComponent)
+- [x] Crear API Key (con modal de advertencia)
+- [x] Regenerar API Key
+- [x] Eliminar API Key
+- [x] Página de suscripción (SubscriptionPageComponent)
+- [x] Ver plan actual
+- [x] Cambiar plan (integración con backend)
+- [x] Cancelar suscripción
+- [ ] Integración con Mercado Pago (botón "Pagar" en frontend) - PENDIENTE
 
-### **Fase 4: Mejoras y Pulido**
-- [ ] Loading states
-- [ ] Error handling
-- [ ] Validaciones de formularios
-- [ ] Notificaciones/Toasts
-- [ ] Responsive design
-- [ ] Optimizaciones de performance
+### **Fase 4: Mejoras y Pulido** ⏳ PENDIENTE
+- [ ] Loading states (spinners en componentes)
+- [ ] Error handling consistente (servicio centralizado)
+- [ ] Validaciones de formularios mejoradas
+- [ ] Notificaciones/Toasts (servicio de notificaciones)
+- [ ] Responsive design completo (mejoras móviles)
+- [ ] Optimizaciones de performance (lazy loading, memoización)
+
+### **Fase 5: Analytics** ⏳ PENDIENTE
+- [x] Servicio de Analytics (AnalyticsService)
+- [x] Integración básica en Dashboard
+- [ ] Página dedicada de Analytics (/analytics)
+- [ ] Gráficos de uso (Chart.js o similar)
+- [ ] Reportes históricos (mensajes por día/semana/mes)
+- [ ] Métricas por bot individual
 
 ---
 
@@ -981,36 +992,50 @@ Ver bots, crear nuevos, gestionar suscripción, etc.
 
 ## 🔗 Endpoints del Backend Disponibles
 
-### **Autenticación**
-- `POST /api/auth/register` - Registro
-- `POST /api/auth/login` - Login
-- `GET /api/auth/me` - Usuario actual
+### **Autenticación** ✅ INTEGRADO
+- `POST /api/auth/register` - Registro ✅ (RegisterPageComponent)
+- `POST /api/auth/login` - Login ✅ (LoginPageComponent)
+- `POST /api/auth/refresh` - Refresh token ✅ (AuthInterceptor automático)
+- `GET /api/auth/verify-email?token=xxx` - Verificar email ✅ (AuthController)
+- `POST /api/auth/resend-verification` - Reenviar verificación ✅ (AuthController)
+- `GET /api/auth/me` - Usuario actual ✅ (AuthService)
 
-### **Bots (Usuario)**
-- `GET /api/user/bots` - Listar bots
-- `GET /api/user/bots/{botId}` - Obtener bot
-- `POST /api/user/bots` - Crear bot
-- `PUT /api/user/bots/{botId}` - Actualizar bot
-- `DELETE /api/user/bots/{botId}` - Eliminar bot
-- `PATCH /api/user/bots/{botId}/active` - Activar/Desactivar
+### **Bots (Usuario)** ✅ INTEGRADO
+- `GET /api/user/bots` - Listar bots ✅ (BotsPageComponent)
+- `GET /api/user/bots/{botId}` - Obtener bot ✅ (BotDetailPageComponent)
+- `POST /api/user/bots` - Crear bot ✅ (BotFormPageComponent)
+- `PUT /api/user/bots/{botId}` - Actualizar bot ✅ (BotFormPageComponent)
+- `DELETE /api/user/bots/{botId}` - Eliminar bot ✅ (BotsPageComponent)
+- `PATCH /api/user/bots/{botId}/active` - Activar/Desactivar ✅ (BotsPageComponent)
 
-### **API Keys**
-- `GET /api/user/api-keys` - Listar keys
-- `GET /api/user/api-keys/{keyId}` - Obtener key
-- `POST /api/user/api-keys` - Crear key
-- `DELETE /api/user/api-keys/{keyId}` - Eliminar key
-- `POST /api/user/api-keys/{keyId}/regenerate` - Regenerar key
-- `PATCH /api/user/api-keys/{keyId}/active` - Activar/Desactivar
+### **API Keys** ✅ INTEGRADO
+- `GET /api/user/api-keys` - Listar keys ✅ (ApiKeysPageComponent)
+- `GET /api/user/api-keys/{keyId}` - Obtener key ✅ (ApiKeysPageComponent)
+- `POST /api/user/api-keys` - Crear key ✅ (ApiKeysPageComponent con modal)
+- `DELETE /api/user/api-keys/{keyId}` - Eliminar key ✅ (ApiKeysPageComponent)
+- `POST /api/user/api-keys/{keyId}/regenerate` - Regenerar key ✅ (ApiKeysPageComponent)
+- `PATCH /api/user/api-keys/{keyId}/active` - Activar/Desactivar ✅ (ApiKeysPageComponent)
 
-### **Suscripciones**
-- `GET /api/subscriptions/plans` - Listar planes
-- `GET /api/subscriptions/current` - Suscripción actual
-- `POST /api/subscriptions/subscribe` - Suscribirse
-- `POST /api/subscriptions/upgrade` - Cambiar plan
-- `POST /api/subscriptions/cancel` - Cancelar
+### **Suscripciones** ✅ INTEGRADO
+- `GET /api/subscriptions/plans` - Listar planes ✅ (SubscriptionPageComponent)
+- `GET /api/subscriptions/current` - Suscripción actual ✅ (SubscriptionPageComponent)
+- `POST /api/subscriptions/subscribe` - Suscribirse ✅ (SubscriptionPageComponent)
+- `POST /api/subscriptions/upgrade` - Cambiar plan ✅ (SubscriptionPageComponent)
+- `POST /api/subscriptions/cancel` - Cancelar ✅ (SubscriptionPageComponent)
+
+### **Pagos** ⏳ PARCIAL
+- `POST /api/payments/create-preference` - Crear preferencia ⏳ (pendiente integración en frontend)
+- `GET /api/payments/callback` - Callback después del pago ⏳ (pendiente)
+- `GET /api/payments/status/{paymentId}` - Consultar estado ⏳ (pendiente)
+
+### **Analytics** ✅ INTEGRADO (Básico)
+- `GET /api/analytics/usage` - Uso actual ✅ (DashboardPageComponent)
+- `GET /api/analytics/bot/{botId}` - Stats de bot ✅ (AnalyticsService)
+- `GET /api/analytics/conversations` - Conversaciones ✅ (AnalyticsService)
+- ⏳ Página dedicada de Analytics - PENDIENTE
 
 ### **Bot (Público)**
-- `POST /api/bot/message` - Procesar mensaje (requiere API Key o JWT)
+- `POST /api/bot/message` - Procesar mensaje (requiere API Key o JWT) ✅ (Backend implementado)
 
 ---
 

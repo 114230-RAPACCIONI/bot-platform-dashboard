@@ -11,6 +11,7 @@ export interface User {
 export interface AuthResponse {
   token: string;
   tokenType: string;
+  refreshToken?: string;
   userId: number;
   email: string;
   name: string;

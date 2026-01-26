@@ -26,12 +26,6 @@ export class ApiService {
   }
 
   private handleError(error: HttpErrorResponse) {
-    if (error.status === 401) {
-      // Token expirado o inválido
-      localStorage.removeItem('authToken');
-      window.location.href = '/login';
-    }
-    
     let errorMessage = 'Error desconocido';
     if (error.error instanceof ErrorEvent) {
       errorMessage = `Error: ${error.error.message}`;
