@@ -16,7 +16,7 @@ export class AuthService {
         if (response.token) {
           localStorage.setItem('authToken', response.token);
         }
-        if (response.refreshToken) {
+         if (response.refreshToken) {
           localStorage.setItem('refreshToken', response.refreshToken);
         }
       })
