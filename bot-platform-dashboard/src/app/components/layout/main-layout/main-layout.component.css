@@ -5,13 +5,23 @@
 
 .main-content {
   flex: 1;
-  margin-left: 250px;
+  margin-left: 260px;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .content-area {
   flex: 1;
-  padding: 2rem;
-  background-color: #f9fafb;
+  padding: var(--spacing-3xl);
+  background-color: var(--gray-50);
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+  .content-area {
+    padding: var(--spacing-2xl);
+  }
 }

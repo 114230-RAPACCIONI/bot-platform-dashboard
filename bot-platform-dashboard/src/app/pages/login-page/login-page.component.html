@@ -32,7 +32,7 @@
             placeholder="tu@email.com"
           />
           <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="error-message">
-            Email inválido
+            {{ loginForm.get('email')?.errors?.['required'] ? 'El email es obligatorio' : 'Introduce un email válido' }}
           </div>
         </div>
 
@@ -47,7 +47,7 @@
             placeholder="••••••••"
           />
           <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error-message">
-            Mínimo 8 caracteres
+            {{ loginForm.get('password')?.errors?.['required'] ? 'La contraseña es obligatoria' : 'Mínimo 8 caracteres' }}
           </div>
         </div>
 
@@ -68,7 +68,7 @@
           [disabled]="loginForm.invalid || isLoading"
         >
           <span *ngIf="!isLoading">Iniciar Sesión</span>
-          <span *ngIf="isLoading">Cargando...</span>
+          <span *ngIf="isLoading" class="btn-with-spinner"><app-loading-spinner size="sm" /> Cargando...</span>
           <svg *ngIf="!isLoading" class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>

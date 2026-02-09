@@ -1,94 +1,94 @@
 .subscription-page {
   max-width: 1200px;
+  margin: 0 auto;
 }
 
 .page-title {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 2rem;
-  color: #111827;
+  font-size: var(--page-title-size);
+  font-weight: 600;
+  margin-bottom: var(--spacing-3xl);
+  color: var(--gray-900);
+  letter-spacing: -0.02em;
 }
 
 .section {
-  margin-bottom: 3rem;
+  margin-bottom: var(--spacing-4xl);
 }
 
 .section-title {
-  font-size: 1.5rem;
+  font-size: var(--section-title-size);
   font-weight: 600;
-  margin-bottom: 1.5rem;
-  color: #111827;
+  margin-bottom: var(--spacing-2xl);
+  color: var(--gray-900);
 }
 
 .loading {
-  text-align: center;
-  padding: 2rem;
-  color: #6b7280;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-3xl);
+  color: var(--gray-500);
+  font-size: var(--text-sm);
 }
 
 .current-plan-card {
-  background: white;
-  border-radius: 0.5rem;
-  padding: 2rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  border-radius: var(--card-radius);
+  padding: var(--spacing-3xl);
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .plan-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: var(--spacing-md);
 }
 
 .plan-header h3 {
-  font-size: 1.5rem;
+  font-size: var(--section-title-size);
   font-weight: 600;
-  color: #111827;
+  color: var(--gray-900);
   margin: 0;
 }
 
 .status-badge {
-  font-size: 0.75rem;
-  padding: 0.25rem 0.75rem;
+  font-size: var(--text-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
   border-radius: 9999px;
   font-weight: 500;
 }
 
-.status-trial {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-.status-active {
-  background-color: #d1fae5;
-  color: #065f46;
-}
-
-.status-cancelled {
-  background-color: #fee2e2;
-  color: #991b1b;
-}
+.status-trial { background-color: #fef3c7; color: #92400e; }
+.status-active { background-color: #d1fae5; color: #065f46; }
+.status-cancelled { background-color: #fee2e2; color: #991b1b; }
 
 .plan-details {
-  margin-bottom: 1rem;
-  color: #6b7280;
+  margin-bottom: var(--spacing-md);
+  color: var(--gray-600);
+  font-size: var(--text-sm);
 }
 
 .plan-details p {
-  margin: 0.5rem 0;
+  margin: var(--spacing-sm) 0;
 }
 
 .trial-banner {
   background-color: #fef3c7;
-  padding: 1rem;
-  border-radius: 0.375rem;
+  padding: var(--spacing-lg);
+  border-radius: 8px;
   color: #92400e;
+  font-size: var(--text-sm);
 }
 
 .btn-link {
-  color: #6366f1;
+  color: var(--primary);
   text-decoration: none;
   font-weight: 600;
+  font-size: var(--text-sm);
   background: none;
   border: none;
   cursor: pointer;
@@ -101,70 +101,79 @@
 
 .no-subscription {
   text-align: center;
-  padding: 2rem;
-  background: white;
-  border-radius: 0.5rem;
-  color: #6b7280;
+  padding: var(--spacing-3xl);
+  background: #fff;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  color: var(--gray-600);
+  font-size: var(--text-sm);
 }
 
 .plans-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacing-2xl);
 }
 
 .plan-card {
-  background: white;
-  border-radius: 0.5rem;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  border-radius: var(--card-radius);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--card-shadow);
   border: 2px solid transparent;
   transition: all 0.2s;
 }
 
+.plan-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
 .plan-card.current {
-  border-color: #6366f1;
+  border-color: var(--primary);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .plan-card-header {
   text-align: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-2xl);
 }
 
 .plan-card-header h3 {
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   font-weight: 600;
-  color: #111827;
-  margin: 0 0 0.5rem 0;
+  color: var(--gray-900);
+  margin: 0 0 var(--spacing-sm) 0;
 }
 
 .plan-price {
-  font-size: 1.5rem;
+  font-size: var(--section-title-size);
   font-weight: 700;
-  color: #6366f1;
-  margin: 0.5rem 0;
+  color: var(--primary);
+  margin: var(--spacing-sm) 0;
 }
 
 .current-badge {
   display: inline-block;
-  background-color: #6366f1;
+  background-color: var(--primary);
   color: white;
-  font-size: 0.75rem;
-  padding: 0.25rem 0.75rem;
+  font-size: var(--text-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
   border-radius: 9999px;
-  margin-top: 0.5rem;
+  margin-top: var(--spacing-sm);
 }
 
 .plan-features {
   list-style: none;
   padding: 0;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 var(--spacing-2xl) 0;
 }
 
 .plan-features li {
-  padding: 0.5rem 0;
-  color: #6b7280;
-  border-bottom: 1px solid #e5e7eb;
+  padding: var(--spacing-sm) 0;
+  color: var(--gray-600);
+  border-bottom: 1px solid var(--gray-100);
+  font-size: var(--text-sm);
 }
 
 .plan-features li:last-child {
@@ -176,15 +185,18 @@
 }
 
 .cancel-section {
-  background: white;
-  border-radius: 0.5rem;
-  padding: 1.5rem;
+  background: #fff;
+  border-radius: var(--card-radius);
+  padding: var(--spacing-2xl);
   text-align: center;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .cancel-section p {
-  margin-bottom: 1rem;
-  color: #6b7280;
+  margin-bottom: var(--spacing-md);
+  color: var(--gray-600);
+  font-size: var(--text-sm);
 }
 
 .modal-overlay {
@@ -193,7 +205,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -201,79 +213,66 @@
 }
 
 .modal-content {
-  background: white;
-  border-radius: 0.5rem;
-  padding: 2rem;
+  background: #fff;
+  border-radius: var(--card-radius);
+  padding: var(--spacing-3xl);
   max-width: 500px;
   width: 90%;
+  box-shadow: var(--card-shadow-hover);
+  border: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .modal-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: #111827;
+  font-size: var(--section-title-size);
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  color: var(--gray-900);
 }
 
 .warning-text {
-  color: #f59e0b;
+  color: var(--warning);
   font-weight: 600;
+  font-size: var(--text-sm);
 }
 
 .modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-2xl);
 }
 
 .btn {
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.375rem;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: 8px;
   border: none;
-  font-size: 1rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
 }
 
-.btn-primary {
-  background-color: #6366f1;
-  color: white;
+.btn-primary { background-color: var(--primary); color: white; }
+.btn-primary:hover:not(:disabled) { background-color: var(--primary-dark); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary { background-color: var(--gray-100); color: var(--gray-700); }
+.btn-secondary:hover { background-color: var(--gray-200); }
+
+.btn-warning { background-color: var(--warning); color: white; }
+.btn-warning:hover { opacity: 0.9; }
+
+.btn-danger { background-color: var(--error); color: white; }
+.btn-danger:hover { opacity: 0.9; }
+
+.btn-with-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
 }
 
-.btn-primary:hover:not(:disabled) {
-  background-color: #4f46e5;
-}
-
-.btn-primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.btn-secondary {
-  background-color: #f3f4f6;
-  color: #374151;
-}
-
-.btn-secondary:hover {
-  background-color: #e5e7eb;
-}
-
-.btn-warning {
-  background-color: #f59e0b;
-  color: white;
-}
-
-.btn-warning:hover {
-  background-color: #d97706;
-}
-
-.btn-danger {
-  background-color: #ef4444;
-  color: white;
-}
-
-.btn-danger:hover {
-  background-color: #dc2626;
+@media (max-width: 768px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
 }

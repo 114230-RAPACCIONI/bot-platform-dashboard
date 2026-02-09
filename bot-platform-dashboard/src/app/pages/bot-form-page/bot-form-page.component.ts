@@ -3,12 +3,15 @@ import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { BotService } from '../../services/bot.service';
+import { NotificationService } from '../../services/notification.service';
 import { Bot, BotType, CreateBotRequest, UpdateBotRequest } from '../../models/bot.model';
+import { getErrorMessage } from '../../utils/error.utils';
+import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
 
 @Component({
   selector: 'app-bot-form-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, ReactiveFormsModule],
+  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent],
   templateUrl: './bot-form-page.component.html',
   styleUrl: './bot-form-page.component.css'
 })
@@ -17,6 +20,7 @@ export class BotFormPageComponent implements OnInit {
   isEditMode: boolean = false;
   botId: string | null = null;
   isLoading: boolean = false;
+  isInitialLoading: boolean = false;
   errorMessage: string = '';
   showAdvanced: boolean = false;
 
@@ -26,7 +30,8 @@ export class BotFormPageComponent implements OnInit {
     private fb: FormBuilder,
     private botService: BotService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private notification: NotificationService
   ) {
     this.botForm = this.fb.group({
       id: ['', [Validators.required, Validators.pattern(/^[a-zA-Z0-9-]+$/)]],
@@ -55,7 +60,7 @@ export class BotFormPageComponent implements OnInit {
 
   loadBot(): void {
     if (!this.botId) return;
-
+    this.isInitialLoading = true;
     this.botService.getBot(this.botId).subscribe({
       next: (bot) => {
         this.botForm.patchValue({
@@ -69,17 +74,23 @@ export class BotFormPageComponent implements OnInit {
           maxTokens: bot.config?.maxTokens || 1000,
           model: bot.config?.model || 'gpt-3.5-turbo'
         });
+        this.isInitialLoading = false;
       },
       error: (error) => {
-        this.errorMessage = 'Error al cargar el bot';
+        this.errorMessage = getErrorMessage(error, 'Error al cargar el bot');
+        this.notification.error(this.errorMessage);
+        this.isInitialLoading = false;
       }
     });
   }
 
   onSubmit(): void {
-    if (this.botForm.valid) {
-      this.isLoading = true;
-      this.errorMessage = '';
+    if (this.botForm.invalid) {
+      this.botForm.markAllAsTouched();
+      return;
+    }
+    this.isLoading = true;
+    this.errorMessage = '';
 
       const formValue = this.botForm.value;
       const config = {
@@ -100,10 +111,12 @@ export class BotFormPageComponent implements OnInit {
 
         this.botService.updateBot(this.botId, updateData).subscribe({
           next: () => {
+            this.notification.success('Bot actualizado correctamente');
             this.router.navigate(['/bots', this.botId]);
           },
           error: (error) => {
-            this.errorMessage = error.message || 'Error al actualizar el bot';
+            this.errorMessage = getErrorMessage(error, 'Error al actualizar el bot');
+            this.notification.error(this.errorMessage);
             this.isLoading = false;
           }
         });
@@ -119,15 +132,16 @@ export class BotFormPageComponent implements OnInit {
 
         this.botService.createBot(createData).subscribe({
           next: (bot) => {
+            this.notification.success('Bot creado correctamente');
             this.router.navigate(['/bots', bot.id]);
           },
           error: (error) => {
-            this.errorMessage = error.message || 'Error al crear el bot';
+            this.errorMessage = getErrorMessage(error, 'Error al crear el bot');
+            this.notification.error(this.errorMessage);
             this.isLoading = false;
           }
         });
       }
-    }
   }
 
   onCancel(): void {

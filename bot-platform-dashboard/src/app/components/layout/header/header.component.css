@@ -1,10 +1,11 @@
 .header {
-  background: white;
-  border-bottom: 1px solid #e5e7eb;
-  padding: 1rem 2rem;
+  background: #fff;
+  border-bottom: 1px solid var(--gray-200);
+  padding: var(--spacing-lg) var(--spacing-3xl);
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: var(--card-shadow);
 }
 
 .header-content {
@@ -14,27 +15,27 @@
 }
 
 .breadcrumbs {
-  font-size: 0.875rem;
-  color: #6b7280;
+  font-size: var(--text-sm);
+  color: var(--gray-500);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--spacing-md);
 }
 
 .notification-btn {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0.5rem;
-  border-radius: 0.5rem;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--card-radius);
   transition: background-color 0.2s;
 }
 
 .notification-btn:hover {
-  background-color: #f3f4f6;
+  background-color: var(--gray-100);
 }
 
 .user-menu {
@@ -52,35 +53,35 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
-  background-color: #6366f1;
+  background-color: var(--primary);
   color: white;
   font-weight: 600;
+  font-size: var(--text-sm);
 }
 
 .dropdown-menu {
   position: absolute;
-  top: 100%;
+  top: calc(100% + var(--spacing-xs));
   right: 0;
-  margin-top: 0.5rem;
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  min-width: 150px;
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow-hover);
+  min-width: 180px;
   display: none;
 }
 
-.user-menu:hover .dropdown-menu {
+.dropdown-menu.open {
   display: block;
 }
 
 .dropdown-item {
   display: block;
-  padding: 0.75rem 1rem;
-  color: #374151;
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--gray-700);
   text-decoration: none;
   transition: background-color 0.2s;
   border: none;
@@ -88,9 +89,9 @@
   width: 100%;
   text-align: left;
   cursor: pointer;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .dropdown-item:hover {
-  background-color: #f3f4f6;
+  background-color: var(--gray-50);
 }

@@ -75,4 +75,19 @@ export class ApiService {
       catchError(this.handleError)
     );
   }
+
+  /**
+   * POST con parámetros de query (ej: crear preferencia de pago).
+   */
+  postWithParams<T>(endpoint: string, params: Record<string, string>, body: any = {}): Observable<T> {
+    const queryString = Object.entries(params)
+      .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
+      .join('&');
+    const url = queryString ? `${this.baseUrl}${endpoint}?${queryString}` : `${this.baseUrl}${endpoint}`;
+    return this.http.post<T>(url, body, {
+      headers: this.getHeaders()
+    }).pipe(
+      catchError(this.handleError)
+    );
+  }
 }

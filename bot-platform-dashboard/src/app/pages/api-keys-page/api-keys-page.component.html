@@ -6,7 +6,10 @@
     </button>
   </div>
 
-  <div *ngIf="isLoading" class="loading">Cargando...</div>
+  <div *ngIf="isLoading" class="loading">
+    <app-loading-spinner size="lg" />
+    <span>Cargando API Keys...</span>
+  </div>
 
   <div *ngIf="!isLoading && apiKeys.length === 0" class="empty-state">
     <p>No tienes API Keys. Crea una para empezar a usar la API.</p>
@@ -29,8 +32,8 @@
         <button (click)="toggleKeyActive(key)" class="btn btn-sm" [class.btn-success]="!key.active" [class.btn-warning]="key.active">
           {{ key.active ? 'Desactivar' : 'Activar' }}
         </button>
-        <button (click)="regenerateKey(key.id)" class="btn btn-sm btn-secondary">🔄 Regenerar</button>
-        <button (click)="deleteKey(key.id)" class="btn btn-sm btn-danger">🗑️ Eliminar</button>
+        <button (click)="openRegenerateModal(key)" class="btn btn-sm btn-secondary">🔄 Regenerar</button>
+        <button (click)="openDeleteKeyModal(key)" class="btn btn-sm btn-danger">🗑️ Eliminar</button>
       </div>
     </div>
   </div>
@@ -47,8 +50,12 @@
             id="key-name"
             formControlName="name"
             class="form-input"
+            [class.error]="keyForm.get('name')?.invalid && keyForm.get('name')?.touched"
             placeholder="Key para producción"
           />
+          <div *ngIf="keyForm.get('name')?.invalid && keyForm.get('name')?.touched" class="error-message">
+            El nombre es obligatorio
+          </div>
         </div>
         <div class="form-group">
           <label for="key-bot">Bot asociado</label>
@@ -58,8 +65,11 @@
           </select>
         </div>
         <div class="modal-actions">
-          <button type="button" (click)="closeCreateModal()" class="btn btn-secondary">Cancelar</button>
-          <button type="submit" class="btn btn-primary" [disabled]="keyForm.invalid">Crear</button>
+          <button type="button" (click)="closeCreateModal()" class="btn btn-secondary" [disabled]="isCreatingKey">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="keyForm.invalid || isCreatingKey">
+            <span *ngIf="!isCreatingKey">Crear</span>
+            <span *ngIf="isCreatingKey" class="btn-with-spinner"><app-loading-spinner size="sm" /> Creando...</span>
+          </button>
         </div>
       </form>
     </div>
@@ -79,4 +89,28 @@
       </div>
     </div>
   </div>
+
+  <app-confirm-modal
+    *ngIf="showRegenerateModal && keyToRegenerate"
+    title="Regenerar API Key"
+    [message]="regenerateKeyMessage"
+    confirmLabel="Regenerar"
+    cancelLabel="Cancelar"
+    type="warning"
+    [loading]="isRegenerating"
+    (confirm)="confirmRegenerateKey()"
+    (cancel)="closeRegenerateModal()"
+  />
+
+  <app-confirm-modal
+    *ngIf="showDeleteKeyModal && keyToDelete"
+    title="Eliminar API Key"
+    [message]="deleteKeyMessage"
+    confirmLabel="Eliminar"
+    cancelLabel="Cancelar"
+    type="danger"
+    [loading]="isDeletingKey"
+    (confirm)="confirmDeleteKey()"
+    (cancel)="closeDeleteKeyModal()"
+  />
 </div>

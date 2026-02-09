@@ -32,7 +32,7 @@
             placeholder="tu@email.com"
           />
           <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="error-message">
-            Email inválido
+            {{ registerForm.get('email')?.errors?.['required'] ? 'El email es obligatorio' : 'Introduce un email válido' }}
           </div>
         </div>
 
@@ -47,7 +47,7 @@
             placeholder="••••••••"
           />
           <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="error-message">
-            Mínimo 8 caracteres, una mayúscula y un número
+            {{ registerForm.get('password')?.errors?.['required'] ? 'La contraseña es obligatoria' : (registerForm.get('password')?.errors?.['passwordRequirements'] ? 'Mínimo 8 caracteres, una mayúscula y un número' : 'Mínimo 8 caracteres') }}
           </div>
         </div>
 
@@ -61,7 +61,7 @@
             [class.error]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched || registerForm.errors?.['passwordMismatch']"
             placeholder="••••••••"
           />
-          <div *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched" class="error-message">
+          <div *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched && !registerForm.errors?.['passwordMismatch']" class="error-message">
             Confirma tu contraseña
           </div>
           <div *ngIf="registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched" class="error-message">
@@ -80,7 +80,7 @@
             placeholder="Juan Pérez"
           />
           <div *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched" class="error-message">
-            Mínimo 2 caracteres
+            {{ registerForm.get('name')?.errors?.['required'] ? 'El nombre es obligatorio' : 'Mínimo 2 caracteres' }}
           </div>
         </div>
 
@@ -130,7 +130,7 @@
           [disabled]="registerForm.invalid || isLoading"
         >
           <span *ngIf="!isLoading">Crear Cuenta</span>
-          <span *ngIf="isLoading">Creando...</span>
+          <span *ngIf="isLoading" class="btn-with-spinner"><app-loading-spinner size="sm" /> Creando...</span>
           <svg *ngIf="!isLoading" class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>

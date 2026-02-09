@@ -30,3 +30,11 @@ export interface ChangePlanRequest {
 export interface SubscribeRequest {
   plan: SubscriptionPlan;
 }
+
+/** Respuesta al crear una preferencia de pago (Mercado Pago). */
+export interface PaymentPreferenceResponse {
+  preference_url: string;
+  plan: string;
+  amount: string;
+  currency: string;
+}

@@ -1,0 +1,15 @@
+<div class="modal-overlay" (click)="onOverlayClick()" role="dialog" aria-modal="true" [attr.aria-labelledby]="'confirm-title'">
+  <div class="modal-content" (click)="$event.stopPropagation()" [class.modal-danger]="type === 'danger'" [class.modal-warning]="type === 'warning'">
+    <h2 class="modal-title" id="confirm-title">{{ title }}</h2>
+    <p class="modal-message">{{ message }}</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="loading">
+        {{ cancelLabel }}
+      </button>
+      <button type="button" class="btn" [class.btn-danger]="type === 'danger'" [class.btn-warning]="type === 'warning'" [class.btn-primary]="type === 'primary'" (click)="onConfirm()" [disabled]="loading">
+        <span *ngIf="loading" class="btn-loading">Espera...</span>
+        <span *ngIf="!loading">{{ confirmLabel }}</span>
+      </button>
+    </div>
+  </div>
+</div>

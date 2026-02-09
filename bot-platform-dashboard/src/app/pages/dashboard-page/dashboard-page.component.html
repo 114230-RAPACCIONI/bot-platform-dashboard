@@ -1,99 +1,130 @@
 <div class="dashboard-page">
-  <h1 class="page-title">Dashboard</h1>
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Resumen de tu actividad y bots</p>
+    </div>
+  </header>
 
-  <!-- Resumen Rápido -->
+  <!-- Métricas -->
   <div class="metrics-grid">
-    <div class="metric-card">
-      <div class="metric-icon">🤖</div>
-      <div class="metric-content">
-        <h3 class="metric-label">Bots Activos</h3>
-        <p class="metric-value">
+    <div class="metric-card metric-card--bots">
+      <div class="metric-card__icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+      </div>
+      <div class="metric-card__content">
+        <span class="metric-card__label">Bots Activos</span>
+        <span class="metric-card__value">
           {{ getActiveBotsCount() }}
-          <span *ngIf="subscription">
-            / {{ getPlanBotLimit() }}
-          </span>
-        </p>
+          <ng-container *ngIf="subscription"> / {{ getPlanBotLimit() }}</ng-container>
+        </span>
       </div>
     </div>
 
-    <div class="metric-card">
-      <div class="metric-icon">💬</div>
-      <div class="metric-content">
-        <h3 class="metric-label">Mensajes este mes</h3>
-        <p class="metric-value">
-          {{ getMessagesThisMonth() }} / {{ getMessageLimit() }}
-        </p>
+    <div class="metric-card metric-card--messages">
+      <div class="metric-card__icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="metric-card__content">
+        <span class="metric-card__label">Mensajes este mes</span>
+        <span class="metric-card__value">{{ getMessagesThisMonth() }} <span class="metric-card__limit">/ {{ getMessageLimit() }}</span></span>
       </div>
     </div>
 
-    <div class="metric-card">
-      <div class="metric-icon">💳</div>
-      <div class="metric-content">
-        <h3 class="metric-label">Suscripción</h3>
-        <p class="metric-value">{{ subscription?.status || 'N/A' }}</p>
-        <p *ngIf="subscription?.status === 'TRIAL'" class="metric-subtext">{{ getDaysRemaining() }} días restantes</p>
+    <div class="metric-card metric-card--subscription">
+      <div class="metric-card__icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+      </div>
+      <div class="metric-card__content">
+        <span class="metric-card__label">Suscripción</span>
+        <span class="metric-card__value">{{ subscription?.plan || subscription?.status || 'N/A' }}</span>
+        <p *ngIf="subscription?.status === 'TRIAL'" class="metric-card__subtext">{{ getDaysRemaining() }} días de trial</p>
       </div>
     </div>
 
-    <div class="metric-card">
-      <div class="metric-icon">🔑</div>
-      <div class="metric-content">
-        <h3 class="metric-label">Uso de API</h3>
-        <p class="metric-value">
-          {{ getApiUsageText() }}
-        </p>
+    <div class="metric-card metric-card--api">
+      <div class="metric-card__icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><path d="m4 22 5-5"/><path d="m9 17 4 4"/></svg>
+      </div>
+      <div class="metric-card__content">
+        <span class="metric-card__label">Uso de API</span>
+        <span class="metric-card__value metric-card__value--small">{{ getApiUsageText() }}</span>
       </div>
     </div>
   </div>
 
-  <!-- Mis Bots Preview -->
-  <div class="section">
-    <div class="section-header">
-      <h2 class="section-title">Mis Bots</h2>
-      <button (click)="goToBots()" class="btn btn-secondary">Ver todos</button>
+  <!-- Mis Bots -->
+  <section class="section section--bots">
+    <div class="section__header">
+      <h2 class="section__title">Mis Bots</h2>
+      <button (click)="goToBots()" class="btn btn-ghost">Ver todos →</button>
     </div>
 
-    <div *ngIf="isLoading" class="loading">Cargando...</div>
-    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
-
-    <div *ngIf="!isLoading && bots.length === 0" class="empty-state">
-      <p>No tienes bots aún. ¡Crea tu primer bot!</p>
-      <button (click)="goToCreateBot()" class="btn btn-primary">Crear Bot</button>
+    <div *ngIf="isLoading" class="state state--loading">
+      <app-loading-spinner size="lg" />
+      <span>Cargando dashboard...</span>
     </div>
 
-    <div *ngIf="!isLoading && bots.length > 0" class="bots-grid">
-      <div *ngFor="let bot of bots" class="bot-card">
-        <div class="bot-header">
-          <h3 class="bot-name">{{ bot.name }}</h3>
-          <span class="bot-type-badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type }}</span>
+    <div *ngIf="!isLoading && errorMessage" class="state state--error">
+      <div class="state-error__icon">⚠️</div>
+      <p class="state-error__text">{{ errorMessage }}</p>
+      <button (click)="retryLoad()" class="btn btn-secondary">Reintentar</button>
+    </div>
+
+    <div *ngIf="!isLoading && !errorMessage && bots.length === 0" class="state state--empty">
+      <div class="empty-illustration">
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/></svg>
+      </div>
+      <h3 class="empty-title">Aún no tenés bots</h3>
+      <p class="empty-desc">Creá tu primer bot en un minuto y empezá a automatizar conversaciones.</p>
+      <button (click)="goToCreateBot()" class="btn btn-primary btn--lg">
+        <span class="btn-icon">+</span>
+        Crear mi primer bot
+      </button>
+    </div>
+
+    <div *ngIf="!isLoading && !errorMessage && bots.length > 0" class="bots-grid">
+      <article *ngFor="let bot of bots" class="bot-card">
+        <div class="bot-card__header">
+          <h3 class="bot-card__name">{{ bot.name }}</h3>
+          <span class="bot-card__badge" [class]="'badge--' + bot.type.toLowerCase()">{{ bot.type }}</span>
         </div>
-        <p class="bot-description">{{ bot.description || 'Sin descripción' }}</p>
-        <div class="bot-footer">
-          <span class="bot-status" [class.active]="bot.active" [class.inactive]="!bot.active">
+        <p class="bot-card__description">{{ bot.description || 'Sin descripción' }}</p>
+        <div class="bot-card__footer">
+          <span class="bot-card__status" [class.is-active]="bot.active" [class.is-inactive]="!bot.active">
             {{ bot.active ? 'Activo' : 'Inactivo' }}
           </span>
-          <a [routerLink]="['/bots', bot.id]" class="btn-link">Ver detalles →</a>
+          <a [routerLink]="['/bots', bot.id]" class="bot-card__link">Ver detalles →</a>
         </div>
-      </div>
+      </article>
     </div>
-  </div>
+  </section>
 
   <!-- Acciones Rápidas -->
-  <div class="section">
-    <h2 class="section-title">Acciones Rápidas</h2>
+  <section class="section section--actions">
+    <h2 class="section__title">Acciones Rápidas</h2>
     <div class="actions-grid">
-      <button (click)="goToCreateBot()" class="action-card">
-        <span class="action-icon">➕</span>
-        <h3>Crear Nuevo Bot</h3>
+      <button (click)="goToCreateBot()" class="action-card action-card--primary">
+        <span class="action-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+        </span>
+        <span class="action-card__label">Crear Nuevo Bot</span>
+        <span class="action-card__hint">Configurá nombre, tipo y modelo</span>
       </button>
       <button (click)="goToApiKeys()" class="action-card">
-        <span class="action-icon">🔑</span>
-        <h3>Generar API Key</h3>
+        <span class="action-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><path d="m4 22 5-5"/><path d="m9 17 4 4"/></svg>
+        </span>
+        <span class="action-card__label">Generar API Key</span>
+        <span class="action-card__hint">Para integrar con tu app</span>
       </button>
       <button *ngIf="subscription?.plan !== 'ENTERPRISE'" (click)="goToSubscription()" class="action-card">
-        <span class="action-icon">💳</span>
-        <h3>Actualizar Plan</h3>
+        <span class="action-card__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        </span>
+        <span class="action-card__label">Actualizar Plan</span>
+        <span class="action-card__hint">Más bots y mensajes</span>
       </button>
     </div>
-  </div>
+  </section>
 </div>

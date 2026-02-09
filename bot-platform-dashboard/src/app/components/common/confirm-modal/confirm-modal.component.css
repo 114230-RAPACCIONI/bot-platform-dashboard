@@ -1,0 +1,94 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--spacing-3xl, 2rem);
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: var(--card-radius, 12px);
+  box-shadow: var(--card-shadow, 0 4px 12px rgba(0, 0, 0, 0.15));
+  padding: var(--spacing-3xl, 2rem);
+  max-width: 420px;
+  width: 100%;
+}
+
+.modal-title {
+  font-size: var(--section-title-size, 1.125rem);
+  font-weight: 600;
+  color: var(--gray-800, #1e293b);
+  margin-bottom: var(--spacing-lg, 1rem);
+}
+
+.modal-message {
+  font-size: var(--text-base, 0.9375rem);
+  color: var(--gray-600, #475569);
+  line-height: var(--line-height-normal, 1.5);
+  margin-bottom: var(--spacing-2xl, 1.5rem);
+}
+
+.modal-actions {
+  display: flex;
+  gap: var(--spacing-lg, 1rem);
+  justify-content: flex-end;
+}
+
+.modal-actions .btn-loading {
+  opacity: 0.9;
+}
+
+.modal-actions .btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-actions .btn-primary {
+  background: var(--primary, #6366f1);
+  color: white;
+}
+
+.modal-actions .btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark, #4f46e5);
+}
+
+.modal-actions .btn-danger {
+  background: var(--error, #ef4444);
+  color: white;
+}
+
+.modal-actions .btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.modal-actions .btn-warning {
+  background: var(--warning, #f59e0b);
+  color: white;
+}
+
+.modal-actions .btn-warning:hover:not(:disabled) {
+  background: #d97706;
+}
+
+.modal-actions .btn-secondary {
+  background: var(--gray-100, #f1f5f9);
+  color: var(--gray-700, #334155);
+}
+
+.modal-actions .btn-secondary:hover:not(:disabled) {
+  background: var(--gray-200, #e2e8f0);
+}

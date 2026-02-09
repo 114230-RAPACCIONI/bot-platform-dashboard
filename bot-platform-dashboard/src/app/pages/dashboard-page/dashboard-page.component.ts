@@ -4,14 +4,17 @@ import { CommonModule } from '@angular/common';
 import { BotService } from '../../services/bot.service';
 import { SubscriptionService } from '../../services/subscription.service';
 import { AnalyticsService } from '../../services/analytics.service';
+import { NotificationService } from '../../services/notification.service';
+import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
 import { Bot } from '../../models/bot.model';
 import { Subscription, SubscriptionStatus, SubscriptionPlan } from '../../models/subscription.model';
 import { AnalyticsUsage } from '../../models/analytics.model';
+import { getErrorMessage } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-dashboard-page',
   standalone: true,
-  imports: [RouterModule, CommonModule],
+  imports: [RouterModule, CommonModule, LoadingSpinnerComponent],
   templateUrl: './dashboard-page.component.html',
   styleUrl: './dashboard-page.component.css'
 })
@@ -26,16 +29,23 @@ export class DashboardPageComponent implements OnInit {
     private botService: BotService,
     private subscriptionService: SubscriptionService,
     private analyticsService: AnalyticsService,
-    private router: Router
+    private router: Router,
+    private notification: NotificationService
   ) {}
 
   ngOnInit(): void {
     this.loadData();
   }
 
+  retryLoad(): void {
+    this.errorMessage = '';
+    this.loadData();
+  }
+
   loadData(): void {
     this.isLoading = true;
-    
+    this.errorMessage = '';
+
     // Cargar bots
     this.botService.getMyBots().subscribe({
       next: (bots) => {
@@ -43,7 +53,8 @@ export class DashboardPageComponent implements OnInit {
         this.isLoading = false;
       },
       error: (error) => {
-        this.errorMessage = 'Error al cargar los bots';
+        this.errorMessage = getErrorMessage(error, 'Error al cargar los bots');
+        this.notification.error(this.errorMessage);
         this.isLoading = false;
       }
     });

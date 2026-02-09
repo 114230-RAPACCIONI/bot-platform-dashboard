@@ -298,6 +298,12 @@
   width: 100%;
 }
 
+.btn-with-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .login-footer {
   margin-top: 2rem;
   text-align: center;

@@ -3,11 +3,14 @@ import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
+import { NotificationService } from '../../services/notification.service';
+import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { getErrorMessage } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, ReactiveFormsModule],
+  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent],
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.css'
 })
@@ -20,7 +23,8 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private notification: NotificationService
   ) {
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -116,21 +120,25 @@ export class LoginPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onSubmit(): void {
-    if (this.loginForm.valid) {
-      this.isLoading = true;
-      this.errorMessage = '';
-      
-      const { email, password } = this.loginForm.value;
-      
-      this.authService.login({ email, password }).subscribe({
-        next: () => {
-          this.router.navigate(['/dashboard']);
-        },
-        error: (error) => {
-          this.errorMessage = error.message || 'Credenciales inválidas';
-          this.isLoading = false;
-        }
-      });
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
     }
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    const { email, password } = this.loginForm.value;
+
+    this.authService.login({ email, password }).subscribe({
+      next: () => {
+        this.notification.success('Sesión iniciada correctamente');
+        this.router.navigate(['/dashboard']);
+      },
+      error: (error) => {
+        this.errorMessage = getErrorMessage(error, 'Credenciales inválidas');
+        this.notification.error(this.errorMessage);
+        this.isLoading = false;
+      }
+    });
   }
 }

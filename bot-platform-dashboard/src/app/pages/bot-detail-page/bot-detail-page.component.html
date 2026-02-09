@@ -1,5 +1,8 @@
 <div class="bot-detail-page">
-  <div *ngIf="isLoading" class="loading">Cargando...</div>
+  <div *ngIf="isLoading" class="loading">
+    <app-loading-spinner size="lg" />
+    <span>Cargando bot...</span>
+  </div>
   <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
 
   <div *ngIf="!isLoading && bot" class="bot-detail">
@@ -18,7 +21,7 @@
         <button (click)="toggleBotActive()" class="btn" [class.btn-success]="!bot.active" [class.btn-warning]="bot.active">
           {{ bot.active ? 'Desactivar' : 'Activar' }}
         </button>
-        <button (click)="deleteBot()" class="btn btn-danger">Eliminar</button>
+        <button (click)="openDeleteModal()" class="btn btn-danger">Eliminar</button>
       </div>
     </div>
 
@@ -113,4 +116,16 @@
       </div>
     </div>
   </div>
+
+  <app-confirm-modal
+    *ngIf="showDeleteModal && bot"
+    title="Eliminar bot"
+    [message]="deleteBotMessage"
+    confirmLabel="Eliminar"
+    cancelLabel="Cancelar"
+    type="danger"
+    [loading]="isDeleting"
+    (confirm)="confirmDeleteBot()"
+    (cancel)="closeDeleteModal()"
+  />
 </div>

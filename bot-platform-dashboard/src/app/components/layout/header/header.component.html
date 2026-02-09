@@ -7,13 +7,19 @@
       <button class="notification-btn" type="button" aria-label="Notificaciones">
         <span class="icon">🔔</span>
       </button>
-      <div class="user-menu">
-        <button class="user-avatar" type="button" aria-label="Menú de usuario">
+      <div class="user-menu" #userMenuRef>
+        <button
+          class="user-avatar"
+          type="button"
+          aria-label="Menú de usuario"
+          [attr.aria-expanded]="isUserMenuOpen"
+          (click)="toggleUserMenu()"
+        >
           <span class="avatar-circle">U</span>
         </button>
-        <div class="dropdown-menu">
-          <a routerLink="/profile" class="dropdown-item">Perfil</a>
-          <a routerLink="/settings" class="dropdown-item">Configuración</a>
+        <div class="dropdown-menu" [class.open]="isUserMenuOpen">
+          <a routerLink="/profile" class="dropdown-item" (click)="closeUserMenu()">Perfil</a>
+          <a routerLink="/settings" class="dropdown-item" (click)="closeUserMenu()">Configuración</a>
           <button (click)="logout()" class="dropdown-item">Cerrar Sesión</button>
         </div>
       </div>

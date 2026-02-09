@@ -2,12 +2,16 @@ import { Component, OnInit } from '@angular/core';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { CommonModule, DatePipe } from '@angular/common';
 import { BotService } from '../../services/bot.service';
+import { NotificationService } from '../../services/notification.service';
 import { Bot, BotType } from '../../models/bot.model';
+import { getErrorMessage } from '../../utils/error.utils';
+import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { ConfirmModalComponent } from '../../components/common/confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-bot-detail-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, DatePipe],
+  imports: [RouterModule, CommonModule, DatePipe, LoadingSpinnerComponent, ConfirmModalComponent],
   templateUrl: './bot-detail-page.component.html',
   styleUrl: './bot-detail-page.component.css'
 })
@@ -16,11 +20,14 @@ export class BotDetailPageComponent implements OnInit {
   isLoading: boolean = true;
   errorMessage: string = '';
   activeTab: string = 'info';
+  showDeleteModal: boolean = false;
+  isDeleting: boolean = false;
 
   constructor(
     private botService: BotService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private notification: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -39,7 +46,8 @@ export class BotDetailPageComponent implements OnInit {
         this.isLoading = false;
       },
       error: (error) => {
-        this.errorMessage = 'Error al cargar el bot';
+        this.errorMessage = getErrorMessage(error, 'Error al cargar el bot');
+        this.notification.error(this.errorMessage);
         this.isLoading = false;
       }
     });
@@ -51,29 +59,46 @@ export class BotDetailPageComponent implements OnInit {
     this.botService.setBotActive(this.bot.id, !this.bot.active).subscribe({
       next: (bot) => {
         this.bot = bot;
+        this.notification.success(bot.active ? 'Bot activado' : 'Bot desactivado');
       },
       error: (error) => {
-        alert('Error al cambiar el estado del bot');
+        this.notification.error(getErrorMessage(error, 'Error al cambiar el estado del bot'));
       }
     });
   }
 
-  deleteBot(): void {
-    if (!this.bot) return;
+  openDeleteModal(): void {
+    this.showDeleteModal = true;
+  }
 
-    if (confirm(`¿Estás seguro de eliminar el bot "${this.bot.name}"?`)) {
-      this.botService.deleteBot(this.bot.id).subscribe({
-        next: () => {
-          this.router.navigate(['/bots']);
-        },
-        error: (error) => {
-          alert('Error al eliminar el bot');
-        }
-      });
+  closeDeleteModal(): void {
+    if (!this.isDeleting) {
+      this.showDeleteModal = false;
     }
+  }
+
+  confirmDeleteBot(): void {
+    if (!this.bot) return;
+    this.isDeleting = true;
+    this.botService.deleteBot(this.bot.id).subscribe({
+      next: () => {
+        this.notification.success('Bot eliminado correctamente');
+        this.router.navigate(['/bots']);
+      },
+      error: (error) => {
+        this.notification.error(getErrorMessage(error, 'Error al eliminar el bot'));
+        this.isDeleting = false;
+      }
+    });
   }
 
   setActiveTab(tab: string): void {
     this.activeTab = tab;
+  }
+
+  get deleteBotMessage(): string {
+    return this.bot
+      ? `¿Estás seguro de eliminar el bot "${this.bot.name}"? Esta acción no se puede deshacer.`
+      : '';
   }
 }

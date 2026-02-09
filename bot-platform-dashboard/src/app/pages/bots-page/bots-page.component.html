@@ -25,7 +25,10 @@
     </div>
   </div>
 
-  <div *ngIf="isLoading" class="loading">Cargando...</div>
+  <div *ngIf="isLoading" class="loading">
+    <app-loading-spinner size="lg" />
+    <span>Cargando bots...</span>
+  </div>
   <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
 
   <div *ngIf="!isLoading && filteredBots.length === 0" class="empty-state">
@@ -51,8 +54,20 @@
         </button>
         <button routerLink="/bots/{{ bot.id }}/config" class="btn btn-sm btn-secondary">⚙️ Configurar</button>
         <button [routerLink]="['/bots', bot.id]" class="btn btn-sm btn-secondary">👁️ Ver</button>
-        <button (click)="deleteBot(bot)" class="btn btn-sm btn-danger">🗑️ Eliminar</button>
+        <button (click)="openDeleteModal(bot)" class="btn btn-sm btn-danger">🗑️ Eliminar</button>
       </div>
     </div>
   </div>
+
+  <app-confirm-modal
+    *ngIf="showDeleteModal && botToDelete"
+    title="Eliminar bot"
+    [message]="deleteBotMessage"
+    confirmLabel="Eliminar"
+    cancelLabel="Cancelar"
+    type="danger"
+    [loading]="isDeleting"
+    (confirm)="confirmDeleteBot()"
+    (cancel)="closeDeleteModal()"
+  />
 </div>

@@ -35,7 +35,14 @@ export class AuthInterceptor implements HttpInterceptor {
 
     return next.handle(authReq).pipe(
       catchError((error: HttpErrorResponse) => {
-        if (error.status === 401 && !this.isRefreshing && !this.isAuthEndpoint(req.url)) {
+        if (error.status === 401 && !this.isAuthEndpoint(req.url)) {
+          // Sin refresh token: logout inmediato
+          if (!this.authService.getRefreshToken()) {
+            this.authService.logout();
+            this.router.navigate(['/login']);
+            return throwError(() => error);
+          }
+          if (!this.isRefreshing) {
           this.isRefreshing = true;
           return this.authService.refreshToken().pipe(
             switchMap(response => {
@@ -56,9 +63,10 @@ export class AuthInterceptor implements HttpInterceptor {
               return throwError(() => refreshError);
             })
           );
+          }
         }
 
-        // Otros errores o 401 en endpoints de auth: propagar y dejar que la app los maneje
+        // 401 en endpoints de auth (login, register, refresh): logout y redirigir
         if (error.status === 401 && this.isAuthEndpoint(req.url)) {
           this.authService.logout();
           this.router.navigate(['/login']);

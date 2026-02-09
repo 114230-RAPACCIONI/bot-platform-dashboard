@@ -3,11 +3,14 @@ import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
+import { NotificationService } from '../../services/notification.service';
+import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { getErrorMessage } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-register-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, ReactiveFormsModule],
+  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent],
   templateUrl: './register-page.component.html',
   styleUrl: './register-page.component.css'
 })
@@ -23,7 +26,8 @@ export class RegisterPageComponent implements OnInit, AfterViewInit, OnDestroy {
     private authService: AuthService,
     private router: Router,
     private route: ActivatedRoute,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private notification: NotificationService
   ) {
     this.registerForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
@@ -156,25 +160,29 @@ export class RegisterPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onSubmit(): void {
-    if (this.registerForm.valid) {
-      this.isLoading = true;
-      this.errorMessage = '';
-      this.successMessage = '';
-      
-      const { email, password, name, company, phone } = this.registerForm.value;
-      
-      this.authService.register({ email, password, name, company, phone }).subscribe({
-        next: () => {
-          this.successMessage = 'Cuenta creada. Revisa tu email para verificar.';
-          setTimeout(() => {
-            this.router.navigate(['/login']);
-          }, 3000);
-        },
-        error: (error) => {
-          this.errorMessage = error.message || 'Error al crear la cuenta';
-          this.isLoading = false;
-        }
-      });
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
     }
+    this.isLoading = true;
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    const { email, password, name, company, phone } = this.registerForm.value;
+
+    this.authService.register({ email, password, name, company, phone }).subscribe({
+      next: () => {
+        this.successMessage = 'Cuenta creada. Revisa tu email para verificar.';
+        this.notification.success('Cuenta creada. Revisa tu email para verificar.');
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 3000);
+      },
+      error: (error) => {
+        this.errorMessage = getErrorMessage(error, 'Error al crear la cuenta');
+        this.notification.error(this.errorMessage);
+        this.isLoading = false;
+      }
+    });
   }
 }

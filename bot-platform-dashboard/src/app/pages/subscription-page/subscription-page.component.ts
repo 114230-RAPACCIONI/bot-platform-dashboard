@@ -1,13 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { CommonModule, DatePipe } from '@angular/common';
 import { SubscriptionService } from '../../services/subscription.service';
+import { NotificationService } from '../../services/notification.service';
 import { Subscription, SubscriptionPlan, SubscriptionStatus, ChangePlanRequest } from '../../models/subscription.model';
+import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { getErrorMessage } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-subscription-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, DatePipe],
+  imports: [RouterModule, CommonModule, DatePipe, LoadingSpinnerComponent],
   templateUrl: './subscription-page.component.html',
   styleUrl: './subscription-page.component.css'
 })
@@ -15,17 +18,47 @@ export class SubscriptionPageComponent implements OnInit {
   currentSubscription: Subscription | null = null;
   availablePlans: SubscriptionPlan[] = [];
   isLoading: boolean = true;
+  isPaying: boolean = false;
   showCancelModal: boolean = false;
+  isCancelling: boolean = false;
   showUpgradeModal: boolean = false;
   selectedPlan: SubscriptionPlan | null = null;
+  isChangingPlan: boolean = false;
 
   constructor(
     private subscriptionService: SubscriptionService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute,
+    private notification: NotificationService
   ) {}
 
   ngOnInit(): void {
     this.loadData();
+    this.checkPaymentReturn();
+  }
+
+  /** URL a la que Mercado Pago redirige después del pago. */
+  getPaymentReturnUrl(): string {
+    if (typeof window === 'undefined') return '';
+    return `${window.location.origin}/subscription`;
+  }
+
+  /** Revisa si el usuario vuelve de Mercado Pago (query params status). */
+  private checkPaymentReturn(): void {
+    this.route.queryParams.subscribe((params) => {
+      const status = params['status'];
+      if (!status) return;
+      if (status === 'success') {
+        this.notification.success('Pago realizado. Tu suscripción se activará en breve.');
+        this.loadData();
+      } else if (status === 'failure') {
+        this.notification.error('El pago no pudo completarse. Podés intentar de nuevo.');
+      } else if (status === 'pending') {
+        this.notification.info('Pago pendiente. Te avisaremos cuando se acredite.');
+        this.loadData();
+      }
+      this.router.navigate([], { relativeTo: this.route, queryParams: {}, queryParamsHandling: '' });
+    });
   }
 
   loadData(): void {
@@ -36,8 +69,9 @@ export class SubscriptionPageComponent implements OnInit {
         this.currentSubscription = subscription;
         this.isLoading = false;
       },
-      error: () => {
+      error: (error) => {
         this.isLoading = false;
+        this.notification.error(getErrorMessage(error, 'Error al cargar la suscripción'));
       }
     });
 
@@ -80,6 +114,11 @@ export class SubscriptionPageComponent implements OnInit {
     return targetIndex > currentIndex;
   }
 
+  isPaidPlan(plan: SubscriptionPlan | null): boolean {
+    if (!plan) return false;
+    return plan === SubscriptionPlan.STARTER || plan === SubscriptionPlan.PROFESSIONAL || plan === SubscriptionPlan.ENTERPRISE;
+  }
+
   openUpgradeModal(plan: SubscriptionPlan): void {
     this.selectedPlan = plan;
     this.showUpgradeModal = true;
@@ -93,16 +132,39 @@ export class SubscriptionPageComponent implements OnInit {
   confirmUpgrade(): void {
     if (!this.selectedPlan) return;
 
-    const request: ChangePlanRequest = { plan: this.selectedPlan };
-    
-    this.subscriptionService.changePlan(request).subscribe({
-      next: () => {
+    if (this.selectedPlan === SubscriptionPlan.FREE) {
+      this.isChangingPlan = true;
+      const request: ChangePlanRequest = { plan: this.selectedPlan };
+      this.subscriptionService.changePlan(request).subscribe({
+        next: () => {
+          this.closeUpgradeModal();
+          this.loadData();
+          this.notification.success('Plan actualizado exitosamente');
+          this.isChangingPlan = false;
+        },
+        error: (error) => {
+          this.notification.error(getErrorMessage(error, 'Error al actualizar el plan'));
+          this.isChangingPlan = false;
+        }
+      });
+      return;
+    }
+
+    this.isPaying = true;
+    const backUrl = this.getPaymentReturnUrl();
+    this.subscriptionService.createPaymentPreference(this.selectedPlan, backUrl).subscribe({
+      next: (res) => {
         this.closeUpgradeModal();
-        this.loadData();
-        alert('Plan actualizado exitosamente');
+        window.location.href = res.preference_url;
       },
       error: (error) => {
-        alert('Error al actualizar el plan: ' + (error.message || 'Error desconocido'));
+        this.isPaying = false;
+        const body = error.error;
+        if (body?.error === 'payment_not_configured') {
+          this.notification.error(body.message || 'Mercado Pago no está configurado. Contacte al administrador.');
+        } else {
+          this.notification.error(getErrorMessage(error, 'Error al iniciar el pago'));
+        }
       }
     });
   }
@@ -112,18 +174,23 @@ export class SubscriptionPageComponent implements OnInit {
   }
 
   closeCancelModal(): void {
-    this.showCancelModal = false;
+    if (!this.isCancelling) {
+      this.showCancelModal = false;
+    }
   }
 
   confirmCancel(): void {
+    this.isCancelling = true;
     this.subscriptionService.cancelSubscription().subscribe({
       next: () => {
-        this.closeCancelModal();
+        this.showCancelModal = false;
+        this.isCancelling = false;
         this.loadData();
-        alert('Suscripción cancelada. Tendrás acceso hasta el final del período pagado.');
+        this.notification.success('Suscripción cancelada. Tendrás acceso hasta el final del período.');
       },
       error: (error) => {
-        alert('Error al cancelar la suscripción: ' + (error.message || 'Error desconocido'));
+        this.notification.error(getErrorMessage(error, 'Error al cancelar la suscripción'));
+        this.isCancelling = false;
       }
     });
   }
