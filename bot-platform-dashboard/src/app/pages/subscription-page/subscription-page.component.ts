@@ -43,22 +43,61 @@ export class SubscriptionPageComponent implements OnInit {
     return `${window.location.origin}/subscription`;
   }
 
-  /** Revisa si el usuario vuelve de Mercado Pago (query params status). */
+  /** Revisa si el usuario vuelve de Mercado Pago (query params status, payment_id, preapproval_id). */
   private checkPaymentReturn(): void {
     this.route.queryParams.subscribe((params) => {
       const status = params['status'];
+      const paymentId = params['payment_id'] || params['collection_id'];
+      const preapprovalId = params['preapproval_id'];
+      const preferenceId = params['preference_id'];
       if (!status) return;
-      if (status === 'success') {
-        this.notification.success('Pago realizado. Tu suscripción se activará en breve.');
-        this.loadData();
+      if (status === 'success' || status === 'authorized') {
+        this.notification.success('Suscripción activada. Se cobrará automáticamente cada mes.');
+        const params = preapprovalId
+          ? { preapproval_id: preapprovalId }
+          : paymentId
+            ? { payment_id: paymentId, preference_id: preferenceId || '' }
+            : undefined;
+        if (params) {
+          this.subscriptionService.notifyPaymentReturn('success', params).subscribe({
+            next: () => this.loadDataWithRetry(3),
+            error: () => this.loadDataWithRetry(3)
+          });
+        } else {
+          this.loadDataWithRetry(3);
+        }
       } else if (status === 'failure') {
         this.notification.error('El pago no pudo completarse. Podés intentar de nuevo.');
       } else if (status === 'pending') {
         this.notification.info('Pago pendiente. Te avisaremos cuando se acredite.');
-        this.loadData();
+        this.loadDataWithRetry(2);
       }
       this.router.navigate([], { relativeTo: this.route, queryParams: {}, queryParamsHandling: '' });
     });
+  }
+
+  /** Recarga datos y reintenta si el webhook aún no procesó (para pagos recién completados). */
+  private loadDataWithRetry(maxRetries: number): void {
+    let attempt = 0;
+    const tryLoad = () => {
+      attempt++;
+      this.subscriptionService.getCurrentSubscription().subscribe({
+        next: (subscription) => {
+          this.currentSubscription = subscription;
+          this.isLoading = false;
+          if (attempt < maxRetries) {
+            setTimeout(tryLoad, 2000);
+          }
+        },
+        error: () => {
+          this.isLoading = false;
+          if (attempt < maxRetries) {
+            setTimeout(tryLoad, 2000);
+          }
+        }
+      });
+    };
+    tryLoad();
   }
 
   loadData(): void {

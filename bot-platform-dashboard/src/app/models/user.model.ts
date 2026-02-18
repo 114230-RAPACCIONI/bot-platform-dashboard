@@ -16,6 +16,8 @@ export interface AuthResponse {
   email: string;
   name: string;
   emailVerified: boolean;
+  /** Solo en registro; para que el monolito cree suscripción y envíe email */
+  verificationToken?: string;
 }
 
 export interface RegisterRequest {

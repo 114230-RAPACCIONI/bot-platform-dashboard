@@ -49,7 +49,7 @@
   - [x] Estado de suscripción
   - [x] Cambiar plan
   - [x] Cancelar suscripción
-- [ ] Integración con Mercado Pago (botón "Pagar") - **PENDIENTE**
+- [x] Integración con Mercado Pago (botón "Pagar", redirección, callback, retry) - **COMPLETADO**
 
 ### **Fase 4: Integración con Backend**
 - [x] Servicios de API (auth, bot, subscription, api-key, analytics)

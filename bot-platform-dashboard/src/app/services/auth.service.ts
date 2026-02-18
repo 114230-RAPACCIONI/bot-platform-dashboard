@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';
+import { Observable, throwError, of } from 'rxjs';
+import { tap, switchMap, catchError } from 'rxjs/operators';
+import { environment } from '../constants/environment';
 import { ApiService } from './api.service';
 import { AuthResponse, RegisterRequest, LoginRequest } from '../models/user.model';
 
@@ -8,36 +10,79 @@ import { AuthResponse, RegisterRequest, LoginRequest } from '../models/user.mode
   providedIn: 'root'
 })
 export class AuthService {
-  constructor(private apiService: ApiService) {}
+  private authApiUrl = environment.authApiUrl;
+
+  constructor(
+    private http: HttpClient,
+    private apiService: ApiService
+  ) {}
+
+  private authHeaders(): HttpHeaders {
+    const token = localStorage.getItem('authToken');
+    let headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    if (token) {
+      headers = headers.set('Authorization', `Bearer ${token}`);
+    }
+    return headers;
+  }
+
+  private handleAuthError(error: HttpErrorResponse) {
+    const msg = error.error?.error || error.message || 'Error en autenticación';
+    return throwError(() => new Error(msg));
+  }
 
   register(data: RegisterRequest): Observable<AuthResponse> {
-    return this.apiService.post<AuthResponse>('/api/auth/register', data).pipe(
-      tap(response => {
-        if (response.token) {
-          localStorage.setItem('authToken', response.token);
-        }
-         if (response.refreshToken) {
-          localStorage.setItem('refreshToken', response.refreshToken);
-        }
+    return this.http
+      .post<AuthResponse>(`${this.authApiUrl}/api/auth/register`, data, {
+        headers: this.authHeaders()
       })
-    );
+      .pipe(
+        catchError(this.handleAuthError),
+        tap(response => {
+          if (response.token) localStorage.setItem('authToken', response.token);
+          if (response.refreshToken) localStorage.setItem('refreshToken', response.refreshToken);
+        }),
+        switchMap(response => {
+          if (response.verificationToken && response.userId && response.email && response.name) {
+            return this.apiService
+              .post<{ status: string }>('/api/internal/on-user-registered', {
+                userId: response.userId,
+                email: response.email,
+                name: response.name,
+                verificationToken: response.verificationToken
+              })
+              .pipe(
+                switchMap(() => of(response)),
+                catchError(err => {
+                  return of(response);
+                })
+              );
+          }
+          return of(response);
+        })
+      );
   }
 
   login(data: LoginRequest): Observable<AuthResponse> {
-    return this.apiService.post<AuthResponse>('/api/auth/login', data).pipe(
-      tap(response => {
-        if (response.token) {
-          localStorage.setItem('authToken', response.token);
-        }
-        if (response.refreshToken) {
-          localStorage.setItem('refreshToken', response.refreshToken);
-        }
+    return this.http
+      .post<AuthResponse>(`${this.authApiUrl}/api/auth/login`, data, {
+        headers: this.authHeaders()
       })
-    );
+      .pipe(
+        catchError(this.handleAuthError),
+        tap(response => {
+          if (response.token) localStorage.setItem('authToken', response.token);
+          if (response.refreshToken) localStorage.setItem('refreshToken', response.refreshToken);
+        })
+      );
   }
 
   getCurrentUser(): Observable<AuthResponse> {
-    return this.apiService.get<AuthResponse>('/api/auth/me');
+    return this.http
+      .get<AuthResponse>(`${this.authApiUrl}/api/auth/me`, {
+        headers: this.authHeaders()
+      })
+      .pipe(catchError(this.handleAuthError));
   }
 
   logout(): void {
@@ -60,18 +105,18 @@ export class AuthService {
   refreshToken(): Observable<AuthResponse> {
     const refreshToken = localStorage.getItem('refreshToken');
     if (!refreshToken) {
-      throw new Error('No hay refresh token disponible');
+      return throwError(() => new Error('No hay refresh token disponible'));
     }
-
-    return this.apiService.post<AuthResponse>('/api/auth/refresh', { refreshToken }).pipe(
-      tap(response => {
-        if (response.token) {
-          localStorage.setItem('authToken', response.token);
-        }
-        if (response.refreshToken) {
-          localStorage.setItem('refreshToken', response.refreshToken);
-        }
+    return this.http
+      .post<AuthResponse>(`${this.authApiUrl}/api/auth/refresh`, { refreshToken }, {
+        headers: new HttpHeaders({ 'Content-Type': 'application/json' })
       })
-    );
+      .pipe(
+        catchError(this.handleAuthError),
+        tap(response => {
+          if (response.token) localStorage.setItem('authToken', response.token);
+          if (response.refreshToken) localStorage.setItem('refreshToken', response.refreshToken);
+        })
+      );
   }
 }
