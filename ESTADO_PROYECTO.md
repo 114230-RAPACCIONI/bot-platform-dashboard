@@ -49,7 +49,7 @@
   - [x] Estado de suscripción
   - [x] Cambiar plan
   - [x] Cancelar suscripción
-- [x] Integración con Mercado Pago (botón "Pagar", redirección, callback, retry) - **COMPLETADO**
+- [x] Integración con Mercado Pago (botón "Pagar", create-preference, redirección a MP, callback, retry) - **COMPLETADO**
 
 ### **Fase 4: Integración con Backend**
 - [x] Servicios de API (auth, bot, subscription, api-key, analytics)
@@ -86,21 +86,10 @@
   - [ ] Memoización donde sea necesario
   - [ ] Optimización de imágenes
 
-### **Fase 5: Integración de Pagos**
-- [ ] Botón "Pagar" en SubscriptionPage
-- [ ] Llamada a `/api/payments/create-preference`
-- [ ] Redirección a Mercado Pago
-- [ ] Manejo de callback después del pago
-- [ ] Actualización de UI después de pago exitoso
-
-### **Fase 6: Analytics Avanzado**
-- [ ] Página dedicada `/analytics`
-- [ ] Gráficos de uso (Chart.js o similar)
-  - [ ] Mensajes por día/semana/mes
-  - [ ] Uso por bot
-  - [ ] Tendencias
-- [ ] Reportes históricos
-- [ ] Exportación de datos (CSV, PDF)
+### **Fase 5: Analytics Avanzado**
+- [x] Página dedicada `/analytics` (uso general, mensajes por bot, conversaciones recientes)
+- [ ] Gráficos de uso (Chart.js o similar) – mensajes por día/semana/mes, tendencias
+- [ ] Reportes históricos y exportación (CSV, PDF)
 
 ## 📈 Progreso General
 
@@ -108,11 +97,11 @@
 |------|--------|-------------|
 | Setup y Autenticación | ✅ | 100% |
 | Dashboard y Bots | ✅ | 100% |
-| API Keys y Suscripciones | ✅ | 90% (falta integración MP) |
+| API Keys y Suscripciones | ✅ | 100% |
 | Mejoras y Pulido | ⏳ | 20% |
-| Analytics Avanzado | ⏳ | 10% |
+| Analytics Avanzado | ⏳ | 40% (página básica hecha) |
 
-**Progreso Total Frontend: ~75%**
+**Progreso Total Frontend: ~80%**
 
 ## 🔗 Endpoints Integrados
 
@@ -122,16 +111,15 @@
 - `/api/user/api-keys/*` - CRUD completo de API keys
 - `/api/subscriptions/*` - Gestión de suscripciones
 - `/api/analytics/*` - Analytics básico
+- `/api/payments/create-preference` - Crear preferencia de pago (Mercado Pago)
+- `/api/payments/callback` - Callback después del pago
 
 ### ⏳ Pendientes de Integrar
-- `/api/payments/create-preference` - Crear preferencia de pago
-- `/api/payments/callback` - Callback después del pago
-- `/api/payments/status/{paymentId}` - Consultar estado de pago
+- `/api/payments/status/{paymentId}` - Consultar estado de pago (opcional)
 
 ## 🎯 Próximos Pasos Recomendados
 
-1. **Implementar servicio de notificaciones/toasts** (prioridad alta)
-2. **Agregar loading states** en todos los componentes
-3. **Mejorar manejo de errores** con servicio centralizado
-4. **Integrar Mercado Pago** en la página de suscripción
-5. **Crear página de Analytics** con gráficos
+1. **Completar Analytics** con gráficos (Chart.js) y exportación (prioridad media)
+2. **Completar loading states** en todos los componentes
+3. **Mejorar manejo de errores** con servicio centralizado donde falte
+4. **Responsive y lazy loading** (sidebar colapsable, rutas lazy)

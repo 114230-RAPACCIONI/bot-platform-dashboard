@@ -3,7 +3,9 @@ import { Router, RouterModule } from '@angular/router';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BotService } from '../../services/bot.service';
+import { SubscriptionService } from '../../services/subscription.service';
 import { Bot, BotType } from '../../models/bot.model';
+import { SubscriptionPlan } from '../../models/subscription.model';
 import { NotificationService } from '../../services/notification.service';
 import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
 import { ConfirmModalComponent } from '../../components/common/confirm-modal/confirm-modal.component';
@@ -27,14 +29,57 @@ export class BotsPageComponent implements OnInit {
   botToDelete: Bot | null = null;
   isDeleting: boolean = false;
 
+  /** Límite de bots del plan actual (-1 = ilimitado). */
+  botLimit: number = -1;
+  /** Si el usuario puede crear más bots según su plan. */
+  canCreateMoreBots: boolean = true;
+  /** Mensaje cuando alcanzó el límite (para mostrar en la UI). */
+  botLimitMessage: string = '';
+
   constructor(
     private botService: BotService,
+    private subscriptionService: SubscriptionService,
     private router: Router,
     private notification: NotificationService
   ) {}
 
   ngOnInit(): void {
     this.loadBots();
+    this.loadSubscriptionForLimit();
+  }
+
+  private loadSubscriptionForLimit(): void {
+    this.subscriptionService.getCurrentSubscription().subscribe({
+      next: (sub) => {
+        this.botLimit = this.getBotLimitForPlan(sub.plan);
+        this.updateCanCreateMoreBots();
+      },
+      error: () => {
+        this.canCreateMoreBots = true;
+      }
+    });
+  }
+
+  private getBotLimitForPlan(plan: SubscriptionPlan): number {
+    switch (plan) {
+      case SubscriptionPlan.FREE: return 1;
+      case SubscriptionPlan.STARTER: return 3;
+      case SubscriptionPlan.PROFESSIONAL: return 10;
+      case SubscriptionPlan.ENTERPRISE: return -1;
+      default: return 1;
+    }
+  }
+
+  private updateCanCreateMoreBots(): void {
+    if (this.botLimit === -1) {
+      this.canCreateMoreBots = true;
+      this.botLimitMessage = '';
+      return;
+    }
+    this.canCreateMoreBots = this.bots.length < this.botLimit;
+    this.botLimitMessage = this.canCreateMoreBots
+      ? ''
+      : 'Has alcanzado el límite de bots de tu plan. Actualizá tu suscripción para crear más.';
   }
 
   loadBots(): void {
@@ -44,6 +89,7 @@ export class BotsPageComponent implements OnInit {
         this.bots = bots;
         this.filteredBots = bots;
         this.isLoading = false;
+        this.updateCanCreateMoreBots();
       },
       error: (error) => {
         this.errorMessage = getErrorMessage(error, 'Error al cargar los bots');

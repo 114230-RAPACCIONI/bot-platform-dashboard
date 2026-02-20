@@ -11,17 +11,21 @@
 - ✅ Dashboard Principal con métricas
 - ✅ Gestión completa de Bots (CRUD)
 - ✅ Gestión completa de API Keys (CRUD)
-- ✅ Página de Suscripción
+- ✅ Página de Suscripción e integración con Mercado Pago (create-preference, callback, retry)
 - ✅ Integración con Backend (servicios, interceptors, guards)
 - ✅ Refresh Token Automático
 
 ### ⏳ Pendiente
 
-- ⏳ Mejoras de UX (loading states, toasts, validaciones)
-- ⏳ Integración con Mercado Pago en frontend
-- ⏳ Analytics avanzado (gráficos, reportes)
+- ⏳ Mejoras de UX (loading states en todas las pantallas, validaciones)
+- ⏳ Analytics avanzado (página dedicada, gráficos, reportes)
 
 Ver `ESTADO_PROYECTO.md` para detalles completos.
+
+### Despliegue en producción
+
+- Build: `npm run build` (usa `environment.production.ts`).
+- Checklist y variables de entorno: ver **`PRODUCCION.md`** en la raíz del workspace.
 
 ---
 

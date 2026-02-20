@@ -958,7 +958,7 @@ Ver bots, crear nuevos, gestionar suscripción, etc.
 - [x] Ver plan actual
 - [x] Cambiar plan (integración con backend)
 - [x] Cancelar suscripción
-- [ ] Integración con Mercado Pago (botón "Pagar" en frontend) - PENDIENTE
+- [x] Integración con Mercado Pago (botón "Pagar", create-preference, redirección, callback, retry) - COMPLETADO
 
 ### **Fase 4: Mejoras y Pulido** ⏳ PENDIENTE
 - [ ] Loading states (spinners en componentes)
@@ -1023,10 +1023,10 @@ Ver bots, crear nuevos, gestionar suscripción, etc.
 - `POST /api/subscriptions/upgrade` - Cambiar plan ✅ (SubscriptionPageComponent)
 - `POST /api/subscriptions/cancel` - Cancelar ✅ (SubscriptionPageComponent)
 
-### **Pagos** ⏳ PARCIAL
-- `POST /api/payments/create-preference` - Crear preferencia ⏳ (pendiente integración en frontend)
-- `GET /api/payments/callback` - Callback después del pago ⏳ (pendiente)
-- `GET /api/payments/status/{paymentId}` - Consultar estado ⏳ (pendiente)
+### **Pagos** ✅ INTEGRADO
+- `POST /api/payments/create-preference` - Crear preferencia ✅ (SubscriptionPageComponent)
+- `GET /api/payments/callback` - Callback después del pago ✅ (notifyPaymentReturn + query params)
+- `GET /api/payments/status/{paymentId}` - Consultar estado (opcional)
 
 ### **Analytics** ✅ INTEGRADO (Básico)
 - `GET /api/analytics/usage` - Uso actual ✅ (DashboardPageComponent)

@@ -1,10 +1,16 @@
 <div class="bots-page">
   <div class="page-header">
     <h1 class="page-title">Mis Bots</h1>
-    <button routerLink="/bots/new" class="btn btn-primary">
+    <button
+      routerLink="/bots/new"
+      class="btn btn-primary"
+      [disabled]="!canCreateMoreBots"
+      [title]="botLimitMessage"
+    >
       ➕ Crear Bot
     </button>
   </div>
+  <p *ngIf="botLimitMessage" class="limit-banner">{{ botLimitMessage }} <a routerLink="/subscription" class="limit-link">Actualizar plan</a></p>
 
   <div class="filters">
     <div class="filter-group">
