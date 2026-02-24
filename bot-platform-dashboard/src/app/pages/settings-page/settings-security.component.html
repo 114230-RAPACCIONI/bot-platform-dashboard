@@ -1,0 +1,68 @@
+<div class="settings-section">
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Contraseña</h2>
+      <p class="card-desc">Actualizá tu contraseña de acceso. Te recomendamos usar una contraseña segura con al menos 8 caracteres.</p>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="changePasswordForm" (ngSubmit)="onSubmitChangePassword()" class="form">
+        <div class="form-group">
+          <label for="currentPassword" class="form-label">Contraseña actual</label>
+          <input
+            type="password"
+            id="currentPassword"
+            formControlName="currentPassword"
+            class="form-input"
+            [class.form-input--error]="changePasswordForm.get('currentPassword')?.invalid && changePasswordForm.get('currentPassword')?.touched"
+            placeholder="••••••••"
+            autocomplete="current-password"
+          />
+          <p *ngIf="changePasswordForm.get('currentPassword')?.invalid && changePasswordForm.get('currentPassword')?.touched" class="form-hint form-hint--error">
+            Ingresá tu contraseña actual
+          </p>
+        </div>
+        <div class="form-group">
+          <label for="newPassword" class="form-label">Nueva contraseña</label>
+          <input
+            type="password"
+            id="newPassword"
+            formControlName="newPassword"
+            class="form-input"
+            [class.form-input--error]="changePasswordForm.get('newPassword')?.invalid && changePasswordForm.get('newPassword')?.touched"
+            placeholder="Mínimo 8 caracteres"
+            autocomplete="new-password"
+          />
+          <p *ngIf="changePasswordForm.get('newPassword')?.invalid && changePasswordForm.get('newPassword')?.touched" class="form-hint form-hint--error">
+            {{ changePasswordForm.get('newPassword')?.errors?.['required'] ? 'Requerida' : 'Mínimo 8 caracteres' }}
+          </p>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Confirmar nueva contraseña</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            class="form-input"
+            [class.form-input--error]="changePasswordForm.get('confirmPassword')?.invalid && changePasswordForm.get('confirmPassword')?.touched"
+            placeholder="••••••••"
+            autocomplete="new-password"
+          />
+          <p *ngIf="changePasswordForm.get('confirmPassword')?.invalid && changePasswordForm.get('confirmPassword')?.touched" class="form-hint form-hint--error">
+            Confirmá la nueva contraseña
+          </p>
+        </div>
+        <div *ngIf="changePasswordError" class="alert alert--error" role="alert">{{ changePasswordError }}</div>
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="btn btn-primary btn--submit"
+            [disabled]="changePasswordForm.invalid || changePasswordLoading"
+          >
+            <span *ngIf="!changePasswordLoading">Actualizar contraseña</span>
+            <span *ngIf="changePasswordLoading" class="btn-with-spinner"><app-loading-spinner size="sm" /> Guardando...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

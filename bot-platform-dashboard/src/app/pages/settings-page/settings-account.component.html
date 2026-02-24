@@ -1,0 +1,44 @@
+<div class="settings-section">
+  <div *ngIf="isLoadingUser" class="panel-loading">
+    <app-loading-spinner size="lg" />
+    <span>Cargando datos de la cuenta...</span>
+  </div>
+  <div *ngIf="userError" class="panel-error" role="alert">{{ userError }}</div>
+  <div *ngIf="!isLoadingUser && !userError && user" class="card">
+    <div class="card-header">
+      <h2 class="card-title">Cuenta</h2>
+      <p class="card-desc">Información de tu perfil y estado de verificación</p>
+    </div>
+    <div class="card-body">
+      <dl class="info-list">
+        <div class="info-list__row">
+          <dt class="info-list__label">Email</dt>
+          <dd class="info-list__value">{{ user.email }}</dd>
+        </div>
+        <div class="info-list__row">
+          <dt class="info-list__label">Nombre</dt>
+          <dd class="info-list__value">{{ user.name }}</dd>
+        </div>
+        <div class="info-list__row">
+          <dt class="info-list__label">Estado del email</dt>
+          <dd class="info-list__value">
+            <span *ngIf="emailVerified" class="badge badge--success">Verificado</span>
+            <span *ngIf="!emailVerified" class="badge badge--warning">Sin verificar</span>
+          </dd>
+        </div>
+      </dl>
+      <div *ngIf="!emailVerified" class="alert alert--info">
+        <p class="alert__text">Tu email aún no está verificado. Revisá tu bandeja (y carpeta de spam) y hacé clic en el enlace del correo. Si no lo recibiste, podés solicitar que te reenviemos el enlace.</p>
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="resendLoading"
+          (click)="resendVerification()"
+        >
+          <span *ngIf="!resendLoading">Reenviar email de verificación</span>
+          <span *ngIf="resendLoading" class="btn-with-spinner"><app-loading-spinner size="sm" /> Enviando...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

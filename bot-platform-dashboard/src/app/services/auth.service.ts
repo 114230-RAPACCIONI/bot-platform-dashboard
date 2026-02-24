@@ -27,7 +27,7 @@ export class AuthService {
   }
 
   private handleAuthError(error: HttpErrorResponse) {
-    const msg = error.error?.error || error.message || 'Error en autenticación';
+    const msg = error.error?.message || error.error?.error || error.message || 'Error en autenticación';
     return throwError(() => new Error(msg));
   }
 
@@ -118,5 +118,45 @@ export class AuthService {
           if (response.refreshToken) localStorage.setItem('refreshToken', response.refreshToken);
         })
       );
+  }
+
+  forgotPassword(email: string): Observable<{ message: string }> {
+    return this.http
+      .post<{ message: string }>(`${this.authApiUrl}/api/auth/forgot-password`, { email }, {
+        headers: new HttpHeaders({ 'Content-Type': 'application/json' })
+      })
+      .pipe(catchError(this.handleAuthError));
+  }
+
+  resetPassword(token: string, newPassword: string, confirmPassword: string): Observable<{ status: string; message: string }> {
+    return this.http
+      .post<{ status: string; message: string }>(`${this.authApiUrl}/api/auth/reset-password`, {
+        token,
+        newPassword,
+        confirmPassword
+      }, {
+        headers: new HttpHeaders({ 'Content-Type': 'application/json' })
+      })
+      .pipe(catchError(this.handleAuthError));
+  }
+
+  resendVerification(email: string): Observable<{ status: string; message: string }> {
+    return this.http
+      .post<{ status: string; message: string }>(
+        `${this.authApiUrl}/api/auth/resend-verification?email=${encodeURIComponent(email)}`,
+        {},
+        { headers: this.authHeaders() }
+      )
+      .pipe(catchError(this.handleAuthError));
+  }
+
+  changePassword(currentPassword: string, newPassword: string): Observable<{ status: string; message: string }> {
+    return this.http
+      .post<{ status: string; message: string }>(
+        `${this.authApiUrl}/api/auth/change-password`,
+        { currentPassword, newPassword },
+        { headers: this.authHeaders() }
+      )
+      .pipe(catchError(this.handleAuthError));
   }
 }

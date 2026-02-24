@@ -23,6 +23,18 @@ export const routes: Routes = [
     canActivate: [guestGuard]
   },
   {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./pages/forgot-password-page/forgot-password-page.component').then(m => m.ForgotPasswordPageComponent),
+    canActivate: [guestGuard]
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./pages/reset-password-page/reset-password-page.component').then(m => m.ResetPasswordPageComponent),
+    canActivate: [guestGuard]
+  },
+  {
     path: '',
     component: MainLayoutComponent,
     canActivate: [authGuard],
@@ -66,6 +78,24 @@ export const routes: Routes = [
         path: 'analytics',
         loadComponent: () =>
           import('./pages/analytics-page/analytics-page.component').then(m => m.AnalyticsPageComponent)
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./pages/settings-page/settings-layout.component').then(m => m.SettingsLayoutComponent),
+        children: [
+          { path: '', redirectTo: 'account', pathMatch: 'full' },
+          {
+            path: 'account',
+            loadComponent: () =>
+              import('./pages/settings-page/settings-account.component').then(m => m.SettingsAccountComponent)
+          },
+          {
+            path: 'security',
+            loadComponent: () =>
+              import('./pages/settings-page/settings-security.component').then(m => m.SettingsSecurityComponent)
+          }
+        ]
       }
     ]
   },

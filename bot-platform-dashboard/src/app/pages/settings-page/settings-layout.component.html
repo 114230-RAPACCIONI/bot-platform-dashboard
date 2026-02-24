@@ -1,0 +1,20 @@
+<div class="settings-layout">
+  <header class="settings-layout__header">
+    <h1 class="settings-layout__title">Configuración</h1>
+    <p class="settings-layout__subtitle">Gestioná tu cuenta y preferencias</p>
+  </header>
+  <div class="settings-layout__body">
+    <nav class="settings-nav" aria-label="Secciones de configuración">
+      <a routerLink="/settings/account" routerLinkActive="settings-nav__item--active" class="settings-nav__item">
+        Cuenta
+      </a>
+      <a routerLink="/settings/security" routerLinkActive="settings-nav__item--active" class="settings-nav__item">
+        Seguridad
+      </a>
+      <!-- Más secciones: Notificaciones, Facturación, etc. -->
+    </nav>
+    <main class="settings-layout__content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
