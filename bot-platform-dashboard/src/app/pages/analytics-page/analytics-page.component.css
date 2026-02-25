@@ -34,7 +34,7 @@
 
 /* Usage card */
 .usage-card {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius-lg);
   padding: var(--spacing-2xl);
   box-shadow: var(--card-shadow);
@@ -99,7 +99,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-md);
-  background: #fff;
+  background: var(--surface-card);
   color: var(--gray-500);
   font-size: var(--text-sm);
   box-shadow: var(--card-shadow);
@@ -107,7 +107,7 @@
 }
 
 .state--empty {
-  background: #fff;
+  background: var(--surface-card);
   box-shadow: var(--card-shadow);
   border: 1px solid rgba(0, 0, 0, 0.04);
   color: var(--gray-600);
@@ -120,7 +120,7 @@
 
 /* Table */
 .table-wrap {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius-lg);
   overflow: hidden;
   box-shadow: var(--card-shadow);
@@ -146,8 +146,17 @@
   color: var(--gray-700);
 }
 
-.analytics-table tbody tr:hover {
+.analytics-table tbody tr.analytics-table--zebra {
   background: var(--gray-50);
+}
+
+.analytics-table tbody tr:hover {
+  background: var(--gray-100);
+}
+
+.state--loading.state--skeleton {
+  align-items: stretch;
+  text-align: left;
 }
 
 .col-num {

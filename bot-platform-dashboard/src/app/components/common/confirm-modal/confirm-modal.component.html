@@ -1,5 +1,5 @@
-<div class="modal-overlay" (click)="onOverlayClick()" role="dialog" aria-modal="true" [attr.aria-labelledby]="'confirm-title'">
-  <div class="modal-content" (click)="$event.stopPropagation()" [class.modal-danger]="type === 'danger'" [class.modal-warning]="type === 'warning'">
+<div class="modal-overlay modal-overlay--animate" (click)="onOverlayClick()" role="dialog" aria-modal="true" [attr.aria-labelledby]="'confirm-title'">
+  <div class="modal-content modal-content--animate" (click)="$event.stopPropagation()" [class.modal-danger]="type === 'danger'" [class.modal-warning]="type === 'warning'">
     <h2 class="modal-title" id="confirm-title">{{ title }}</h2>
     <p class="modal-message">{{ message }}</p>
     <div class="modal-actions">

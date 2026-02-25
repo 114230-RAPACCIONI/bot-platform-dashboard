@@ -1,24 +1,35 @@
 <header class="header">
   <div class="header-content">
-    <div class="breadcrumbs">
-      <ng-content select="[breadcrumbs]"></ng-content>
+    <div class="header-left">
+      <button *ngIf="isMobile" type="button" class="header-menu-btn" aria-label="Abrir menú" (click)="openSidebar()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+      </button>
+      <app-breadcrumb class="breadcrumbs" />
     </div>
     <div class="header-actions">
-      <button class="notification-btn" type="button" aria-label="Notificaciones">
-        <span class="icon">🔔</span>
+      <button type="button" class="theme-toggle" aria-label="Cambiar tema" (click)="themeService.toggle()">
+        <ng-container *ngIf="themeService.isDark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </ng-container>
+        <ng-container *ngIf="!themeService.isDark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </ng-container>
       </button>
+      <div class="notif-wrap" #notifRef>
+        <button class="notification-btn" type="button" aria-label="Notificaciones" [attr.aria-expanded]="isNotificationsOpen" (click)="toggleNotifications()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </button>
+        <div class="dropdown-menu dropdown-notifications" [class.open]="isNotificationsOpen">
+          <div class="dropdown-title">Notificaciones</div>
+          <div class="notif-empty">No hay notificaciones nuevas.</div>
+        </div>
+      </div>
       <div class="user-menu" #userMenuRef>
-        <button
-          class="user-avatar"
-          type="button"
-          aria-label="Menú de usuario"
-          [attr.aria-expanded]="isUserMenuOpen"
-          (click)="toggleUserMenu()"
-        >
-          <span class="avatar-circle">U</span>
+        <button class="user-avatar" type="button" aria-label="Menú de usuario" [attr.aria-expanded]="isUserMenuOpen" (click)="toggleUserMenu()">
+          <span class="avatar-circle">{{ userInitial }}</span>
         </button>
         <div class="dropdown-menu" [class.open]="isUserMenuOpen">
-          <a routerLink="/profile" class="dropdown-item" (click)="closeUserMenu()">Perfil</a>
+          <a routerLink="/settings/account" class="dropdown-item" (click)="closeUserMenu()">Cuenta</a>
           <a routerLink="/settings" class="dropdown-item" (click)="closeUserMenu()">Configuración</a>
           <button (click)="logout()" class="dropdown-item">Cerrar Sesión</button>
         </div>

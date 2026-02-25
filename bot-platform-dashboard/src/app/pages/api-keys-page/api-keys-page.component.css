@@ -25,7 +25,7 @@
   justify-content: center;
   gap: var(--spacing-lg);
   padding: var(--spacing-3xl);
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
   border: 1px solid rgba(0, 0, 0, 0.04);
@@ -36,13 +36,17 @@
 .empty-state {
   text-align: center;
   padding: var(--spacing-4xl);
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  color: var(--gray-600);
+  border: 1px solid var(--border-card);
+  color: var(--gray-900);
   font-size: var(--text-sm);
 }
+.empty-state__illus { color: var(--primary); opacity: 0.9; margin-bottom: var(--spacing-xl); }
+.empty-state__title { font-size: 1.25rem; font-weight: 600; color: var(--gray-900); margin: 0 0 var(--spacing-sm) 0; }
+.empty-state__p { margin: 0 0 var(--spacing-2xl) 0; color: var(--gray-600); }
+.loading--skeleton { align-items: stretch; }
 
 .api-keys-list {
   display: flex;
@@ -51,7 +55,7 @@
 }
 
 .api-key-card {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   padding: var(--spacing-2xl);
   box-shadow: var(--card-shadow);
@@ -117,7 +121,7 @@
 }
 
 .modal-content {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   padding: var(--spacing-3xl);
   max-width: 500px;

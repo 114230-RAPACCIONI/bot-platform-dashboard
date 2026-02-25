@@ -9,25 +9,51 @@
   padding: var(--spacing-3xl, 2rem);
 }
 
+.modal-overlay--animate {
+  animation: modal-overlay-in 0.2s ease-out;
+}
+
 .modal-content {
-  background: #fff;
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
   border-radius: var(--card-radius, 12px);
+  color: var(--gray-900);
   box-shadow: var(--card-shadow, 0 4px 12px rgba(0, 0, 0, 0.15));
   padding: var(--spacing-3xl, 2rem);
   max-width: 420px;
   width: 100%;
 }
 
+.modal-content--animate {
+  animation: modal-content-in 0.25s ease-out;
+}
+
+@keyframes modal-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-content-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
 .modal-title {
   font-size: var(--section-title-size, 1.125rem);
   font-weight: 600;
-  color: var(--gray-800, #1e293b);
+  color: var(--gray-900);
   margin-bottom: var(--spacing-lg, 1rem);
 }
 
 .modal-message {
   font-size: var(--text-base, 0.9375rem);
-  color: var(--gray-600, #475569);
+  color: var(--gray-600);
   line-height: var(--line-height-normal, 1.5);
   margin-bottom: var(--spacing-2xl, 1.5rem);
 }

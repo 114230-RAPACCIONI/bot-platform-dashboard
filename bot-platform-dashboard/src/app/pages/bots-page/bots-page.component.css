@@ -23,7 +23,7 @@
   gap: var(--spacing-lg);
   margin-bottom: var(--spacing-3xl);
   padding: var(--card-padding);
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
   border: 1px solid rgba(0, 0, 0, 0.04);
@@ -46,7 +46,7 @@
   border: 1px solid var(--gray-200);
   border-radius: 8px;
   font-size: var(--text-sm);
-  background: #fff;
+  background: var(--surface-card);
   color: var(--gray-800);
 }
 
@@ -71,17 +71,30 @@
 .empty-state {
   text-align: center;
   padding: var(--spacing-4xl);
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-card);
+  color: var(--gray-900);
 }
 
-.empty-state p {
-  margin-bottom: var(--spacing-lg);
+.empty-state__illus {
+  color: var(--primary);
+  opacity: 0.9;
+  margin-bottom: var(--spacing-xl);
+}
+.empty-state__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+.empty-state__p {
+  margin: 0 0 var(--spacing-2xl) 0;
   color: var(--gray-600);
   font-size: var(--text-sm);
 }
+.loading--skeleton { align-items: stretch; }
 
 .bots-grid {
   display: grid;
@@ -90,7 +103,7 @@
 }
 
 .bot-card {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   padding: var(--spacing-2xl);
   box-shadow: var(--card-shadow);

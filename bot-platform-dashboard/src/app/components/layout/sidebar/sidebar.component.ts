@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SubscriptionService } from '../../../services/subscription.service';
-import { Subscription, SubscriptionPlan } from '../../../models/subscription.model';
+import { SidebarService } from '../../../services/sidebar.service';
+import { SubscriptionPlan } from '../../../models/subscription.model';
 
 @Component({
   selector: 'app-sidebar',
@@ -11,16 +12,43 @@ import { Subscription, SubscriptionPlan } from '../../../models/subscription.mod
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css'
 })
-export class SidebarComponent implements OnInit {
+export class SidebarComponent implements OnInit, OnDestroy {
   currentPlan: SubscriptionPlan = SubscriptionPlan.FREE;
+  isOpen = false;
+  isMobile = false;
+  private resizeListener = (): void => this.checkMobile();
 
   constructor(
-    private router: Router,
-    private subscriptionService: SubscriptionService
+    private subscriptionService: SubscriptionService,
+    private sidebarService: SidebarService
   ) {}
 
   ngOnInit(): void {
     this.loadCurrentSubscription();
+    this.checkMobile();
+    window.addEventListener('resize', this.resizeListener);
+    this.sidebarService.openRequest$.subscribe(() => { this.isOpen = true; });
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('resize', this.resizeListener);
+  }
+
+  checkMobile(): void {
+    this.isMobile = window.innerWidth < 768;
+    if (!this.isMobile) this.isOpen = false;
+  }
+
+  toggleSidebar(): void {
+    this.isOpen = !this.isOpen;
+  }
+
+  closeSidebar(): void {
+    this.isOpen = false;
+  }
+
+  closeSidebarOnNav(): void {
+    if (this.isMobile) this.isOpen = false;
   }
 
   loadCurrentSubscription(): void {
@@ -28,9 +56,7 @@ export class SidebarComponent implements OnInit {
       next: (subscription) => {
         this.currentPlan = subscription.plan;
       },
-      error: () => {
-        // Si hay error, mantener el plan por defecto
-      }
+      error: () => {}
     });
   }
 }

@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { AnalyticsService } from '../../services/analytics.service';
 import { BotService } from '../../services/bot.service';
 import { NotificationService } from '../../services/notification.service';
-import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
 import {
   AnalyticsUsage,
   BotAnalytics,
@@ -35,7 +35,7 @@ export interface BotAnalyticsRow {
 @Component({
   selector: 'app-analytics-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, LoadingSpinnerComponent],
+  imports: [RouterModule, CommonModule, SkeletonBlocksComponent],
   templateUrl: './analytics-page.component.html',
   styleUrl: './analytics-page.component.css'
 })

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type ConfirmModalType = 'danger' | 'warning' | 'primary';
@@ -34,6 +34,13 @@ export class ConfirmModalComponent {
   }
 
   onOverlayClick(): void {
+    if (!this.loading) {
+      this.cancel.emit();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
     if (!this.loading) {
       this.cancel.emit();
     }

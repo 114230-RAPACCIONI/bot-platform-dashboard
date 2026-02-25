@@ -34,7 +34,7 @@
 }
 
 .current-plan-card {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   padding: var(--spacing-3xl);
   box-shadow: var(--card-shadow);
@@ -102,7 +102,7 @@
 .no-subscription {
   text-align: center;
   padding: var(--spacing-3xl);
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
   border: 1px solid rgba(0, 0, 0, 0.04);
@@ -117,7 +117,7 @@
 }
 
 .plan-card {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   padding: var(--spacing-2xl);
   box-shadow: var(--card-shadow);
@@ -185,7 +185,7 @@
 }
 
 .cancel-section {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   padding: var(--spacing-2xl);
   text-align: center;
@@ -213,7 +213,7 @@
 }
 
 .modal-content {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   padding: var(--spacing-3xl);
   max-width: 500px;

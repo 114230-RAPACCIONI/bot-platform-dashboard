@@ -5,7 +5,7 @@ import { BotService } from '../../services/bot.service';
 import { SubscriptionService } from '../../services/subscription.service';
 import { AnalyticsService } from '../../services/analytics.service';
 import { NotificationService } from '../../services/notification.service';
-import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
 import { Bot } from '../../models/bot.model';
 import { Subscription, SubscriptionStatus, SubscriptionPlan } from '../../models/subscription.model';
 import { AnalyticsUsage } from '../../models/analytics.model';
@@ -14,7 +14,7 @@ import { getErrorMessage } from '../../utils/error.utils';
 @Component({
   selector: 'app-dashboard-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, LoadingSpinnerComponent],
+  imports: [RouterModule, CommonModule, SkeletonBlocksComponent],
   templateUrl: './dashboard-page.component.html',
   styleUrl: './dashboard-page.component.css'
 })
@@ -136,6 +136,13 @@ export class DashboardPageComponent implements OnInit {
       default:
         return '∞';
     }
+  }
+
+  getUsageChartPercent(): number {
+    if (!this.usage || this.usage.messageLimit <= 0) return 0;
+    if (this.usage.messageLimit === -1) return 0;
+    const total = this.usage.totalMessagesThisMonth ?? 0;
+    return Math.min(100, Math.round((total / this.usage.messageLimit) * 100));
   }
 
   getApiUsageText(): string {

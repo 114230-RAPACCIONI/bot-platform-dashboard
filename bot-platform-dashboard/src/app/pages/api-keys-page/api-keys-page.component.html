@@ -6,13 +6,17 @@
     </button>
   </div>
 
-  <div *ngIf="isLoading" class="loading">
-    <app-loading-spinner size="lg" />
-    <span>Cargando API Keys...</span>
+  <div *ngIf="isLoading" class="loading loading--skeleton">
+    <app-skeleton-blocks variant="list" />
   </div>
 
   <div *ngIf="!isLoading && apiKeys.length === 0" class="empty-state">
-    <p>No tienes API Keys. Crea una para empezar a usar la API.</p>
+    <div class="empty-state__illus">
+      <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><path d="m4 22 5-5"/><path d="m9 17 4 4"/></svg>
+    </div>
+    <h3 class="empty-state__title">Sin API Keys</h3>
+    <p class="empty-state__p">Creá una API Key para integrar tus bots con tu aplicación.</p>
+    <button (click)="openCreateModal()" class="btn btn-primary">Crear Nueva API Key</button>
   </div>
 
   <div *ngIf="!isLoading && apiKeys.length > 0" class="api-keys-list">

@@ -30,7 +30,7 @@
   justify-content: center;
   gap: var(--spacing-lg);
   padding: var(--spacing-4xl);
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius-lg);
   color: var(--gray-500);
   font-size: var(--text-base);
@@ -40,7 +40,7 @@
 
 /* ========== Formulario (misma card que Dashboard) ========== */
 .bot-form.card {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius-lg);
   padding: var(--spacing-3xl);
   box-shadow: var(--card-shadow);

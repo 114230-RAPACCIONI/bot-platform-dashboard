@@ -7,14 +7,14 @@ import { SubscriptionService } from '../../services/subscription.service';
 import { Bot, BotType } from '../../models/bot.model';
 import { SubscriptionPlan } from '../../models/subscription.model';
 import { NotificationService } from '../../services/notification.service';
-import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
 import { ConfirmModalComponent } from '../../components/common/confirm-modal/confirm-modal.component';
 import { getErrorMessage } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-bots-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, FormsModule, DatePipe, LoadingSpinnerComponent, ConfirmModalComponent],
+  imports: [RouterModule, CommonModule, FormsModule, DatePipe, SkeletonBlocksComponent, ConfirmModalComponent],
   templateUrl: './bots-page.component.html',
   styleUrl: './bots-page.component.css'
 })

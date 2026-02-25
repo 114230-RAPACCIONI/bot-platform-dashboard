@@ -16,7 +16,7 @@
 }
 
 .bot-detail {
-  background: #fff;
+  background: var(--surface-card);
   border-radius: var(--card-radius);
   padding: var(--spacing-3xl);
   box-shadow: var(--card-shadow);

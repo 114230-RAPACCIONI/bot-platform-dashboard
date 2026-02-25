@@ -60,9 +60,8 @@
       <button (click)="goToBots()" class="btn btn-ghost">Ver todos →</button>
     </div>
 
-    <div *ngIf="isLoading" class="state state--loading">
-      <app-loading-spinner size="lg" />
-      <span>Cargando dashboard...</span>
+    <div *ngIf="isLoading" class="state state--loading state--skeleton">
+      <app-skeleton-blocks variant="cards" cardHeight="160px" />
     </div>
 
     <div *ngIf="!isLoading && errorMessage" class="state state--error">
@@ -97,6 +96,17 @@
           <a [routerLink]="['/bots', bot.id]" class="bot-card__link">Ver detalles →</a>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- Gráfico de uso (este mes) -->
+  <section class="section section--chart" *ngIf="!isLoading && usage">
+    <h2 class="section__title">Uso del mes</h2>
+    <div class="chart-card">
+      <div class="chart-bar-wrap">
+        <div class="chart-bar" [style.width.%]="getUsageChartPercent()"></div>
+      </div>
+      <p class="chart-legend">{{ getMessagesThisMonth() }} / {{ getMessageLimit() }} mensajes ({{ getUsageChartPercent() }}%)</p>
     </div>
   </section>
 

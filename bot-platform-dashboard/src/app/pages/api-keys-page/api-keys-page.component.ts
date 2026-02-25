@@ -8,13 +8,14 @@ import { NotificationService } from '../../services/notification.service';
 import { ApiKey, CreateApiKeyRequest } from '../../models/api-key.model';
 import { Bot } from '../../models/bot.model';
 import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
 import { ConfirmModalComponent } from '../../components/common/confirm-modal/confirm-modal.component';
 import { getErrorMessage } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-api-keys-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, ReactiveFormsModule, DatePipe, LoadingSpinnerComponent, ConfirmModalComponent],
+  imports: [RouterModule, CommonModule, ReactiveFormsModule, DatePipe, LoadingSpinnerComponent, SkeletonBlocksComponent, ConfirmModalComponent],
   templateUrl: './api-keys-page.component.html',
   styleUrl: './api-keys-page.component.css'
 })
