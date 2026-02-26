@@ -11,9 +11,9 @@
     
     <div *ngIf="!isLoading && currentSubscription" class="current-plan-card">
       <div class="plan-header">
-        <h3>{{ currentSubscription.plan }}</h3>
+        <h3>{{ currentSubscription.plan | planLabel }}</h3>
         <span class="status-badge" [class]="'status-' + currentSubscription.status.toLowerCase()">
-          {{ currentSubscription.status }}
+          {{ currentSubscription.status | subscriptionStatusLabel }}
         </span>
       </div>
       <div class="plan-details">
@@ -42,7 +42,7 @@
     <div class="plans-grid">
       <div *ngFor="let plan of availablePlans" class="plan-card" [class.current]="isCurrentPlan(plan)">
         <div class="plan-card-header">
-          <h3>{{ plan }}</h3>
+          <h3>{{ plan | planLabel }}</h3>
           <p class="plan-price">{{ getPlanPrice(plan) }}</p>
           <span *ngIf="isCurrentPlan(plan)" class="current-badge">Plan Actual</span>
         </div>
@@ -62,7 +62,7 @@
             (click)="openUpgradeModal(plan)"
             class="btn btn-primary"
           >
-            Actualizar a {{ plan }}
+            Actualizar a {{ plan | planLabel }}
           </button>
           <button
             *ngIf="!isCurrentPlan(plan) && !canUpgrade(plan)"
@@ -90,7 +90,7 @@
     <div class="modal-content" (click)="$event.stopPropagation()">
       <h2 class="modal-title">{{ isPaidPlan(selectedPlan) ? 'Pagar con Mercado Pago' : 'Actualizar Plan' }}</h2>
       <div *ngIf="selectedPlan">
-        <p>¿Querés {{ isPaidPlan(selectedPlan) ? 'suscribirte' : 'cambiar' }} a <strong>{{ selectedPlan }}</strong>?</p>
+        <p>¿Querés {{ isPaidPlan(selectedPlan) ? 'suscribirte' : 'cambiar' }} a <strong>{{ selectedPlan | planLabel }}</strong>?</p>
         <p>Precio: <strong>{{ getPlanPrice(selectedPlan) }}</strong></p>
         <div class="modal-actions">
           <button (click)="closeUpgradeModal()" class="btn btn-secondary" [disabled]="isPaying || isChangingPlan">Cancelar</button>

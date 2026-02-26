@@ -578,6 +578,20 @@ body.landing-page-active * {
   transition: transform 0.3s ease;
 }
 
+.bot-icon--svg {
+  font-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bot-icon--svg svg {
+  width: 48px;
+  height: 48px;
+  stroke: rgba(129, 140, 248, 0.95);
+  filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.5));
+}
+
 .bot-type-card:hover .bot-icon {
   transform: scale(1.1) rotate(5deg);
 }
@@ -844,6 +858,16 @@ body.landing-page-active * {
   transform: translateY(-10px);
   border-color: rgba(99, 102, 241, 0.5);
   box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+}
+
+.testimonial-icon--svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-icon--svg svg {
+  stroke: rgba(99, 102, 241, 0.8);
 }
 
 .testimonial-icon {

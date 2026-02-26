@@ -17,7 +17,7 @@
       <label for="type-filter">Tipo:</label>
       <select id="type-filter" [(ngModel)]="selectedType" (change)="onFilterChange()" class="filter-select">
         <option value="all">Todos</option>
-        <option *ngFor="let type of getBotTypeOptions()" [value]="type">{{ type }}</option>
+        <option *ngFor="let type of getBotTypeOptions()" [value]="type">{{ type === 'all' ? 'Todos' : (type | botTypeLabel) }}</option>
       </select>
     </div>
 
@@ -48,7 +48,7 @@
     <div *ngFor="let bot of filteredBots" class="bot-card">
       <div class="bot-header">
         <h3 class="bot-name">{{ bot.name }}</h3>
-        <span class="bot-type-badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type }}</span>
+        <span class="bot-type-badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type | botTypeLabel }}</span>
       </div>
       <p class="bot-description">{{ bot.description || 'Sin descripción' }}</p>
       <div class="bot-meta">

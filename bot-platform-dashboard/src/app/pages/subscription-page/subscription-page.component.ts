@@ -6,11 +6,13 @@ import { NotificationService } from '../../services/notification.service';
 import { Subscription, SubscriptionPlan, SubscriptionStatus, ChangePlanRequest } from '../../models/subscription.model';
 import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
 import { getErrorMessage } from '../../utils/error.utils';
+import { PlanLabelPipe } from '../../pipes/plan-label.pipe';
+import { SubscriptionStatusLabelPipe } from '../../pipes/subscription-status-label.pipe';
 
 @Component({
   selector: 'app-subscription-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, DatePipe, LoadingSpinnerComponent],
+  imports: [RouterModule, CommonModule, DatePipe, LoadingSpinnerComponent, PlanLabelPipe, SubscriptionStatusLabelPipe],
   templateUrl: './subscription-page.component.html',
   styleUrl: './subscription-page.component.css'
 })

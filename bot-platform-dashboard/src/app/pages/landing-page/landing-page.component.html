@@ -1,13 +1,15 @@
 <div class="landing-page">
-  <!-- Canvas para partículas animadas -->
   <canvas id="particles-canvas" class="particles-canvas"></canvas>
 
-  <!-- Header con efecto glassmorphism -->
   <header class="landing-header">
     <div class="container">
       <div class="header-content">
         <div class="logo">
-          <span class="logo-icon">🤖</span>
+          <span class="logo-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+            </svg>
+          </span>
           <span class="logo-text">Bot<span class="logo-ai">AI</span> Platform</span>
         </div>
         <nav class="header-nav">
@@ -21,7 +23,6 @@
     </div>
   </header>
 
-  <!-- Hero Section con efectos futuristas -->
   <section class="hero-section">
     <div class="hero-background">
       <div class="gradient-orb orb-1"></div>
@@ -73,7 +74,6 @@
     </div>
   </section>
 
-  <!-- Tipos de Bots con diseño futurista -->
   <section class="bot-types-section">
     <div class="container">
       <div class="section-header animate-on-scroll">
@@ -88,10 +88,20 @@
         <div class="bot-type-card animate-on-scroll" *ngFor="let bot of botTypes; let i = index" [style.animation-delay]="i * 0.1 + 's'">
           <div class="card-glow"></div>
           <div class="bot-icon-wrapper">
-            <div class="bot-icon">{{ bot.icon }}</div>
+            <div class="bot-icon bot-icon--svg">
+              <!-- Iconos alineados con el dashboard (stroke, 24x24) -->
+              <ng-container [ngSwitch]="bot.type">
+                <svg *ngSwitchCase="'SALES'" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+                <svg *ngSwitchCase="'CUSTOMER_SERVICE'" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <svg *ngSwitchCase="'COLLECTIONS'" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                <svg *ngSwitchCase="'APPOINTMENTS'" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <svg *ngSwitchCase="'TECH_SUPPORT'" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg *ngSwitchDefault xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+              </ng-container>
+            </div>
             <div class="icon-pulse"></div>
           </div>
-          <h3>{{ bot.name }}</h3>
+          <h3>{{ bot.name | botTypeLabel }}</h3>
           <p>{{ bot.description }}</p>
           <div class="bot-features">
             <span class="feature-tag" *ngFor="let feature of bot.features">{{ feature }}</span>
@@ -107,7 +117,6 @@
     </div>
   </section>
 
-  <!-- Planes y Precios con diseño moderno tipo cards -->
   <section id="pricing" class="pricing-section">
     <div class="container">
       <div class="section-header animate-on-scroll">
@@ -123,7 +132,7 @@
           <div class="card-glow" *ngIf="plan.featured"></div>
           <div class="plan-badge" *ngIf="plan.badge">{{ plan.badge }}</div>
           <div class="plan-header">
-            <h3 class="plan-name">{{ plan.name }}</h3>
+            <h3 class="plan-name">{{ plan.name | planLabel }}</h3>
             <div class="plan-price">
               <span class="price-amount">${{ plan.price }}</span>
               <span class="price-period">/mes</span>
@@ -145,7 +154,6 @@
     </div>
   </section>
 
-  <!-- Casos de Uso / Testimonios -->
   <section class="testimonials-section">
     <div class="container">
       <div class="section-header animate-on-scroll">
@@ -158,7 +166,14 @@
       </div>
       <div class="testimonials-grid">
         <div class="testimonial-card animate-on-scroll" *ngFor="let testimonial of testimonials; let i = index" [style.animation-delay]="i * 0.1 + 's'">
-          <div class="testimonial-icon">{{ testimonial.icon }}</div>
+          <div class="testimonial-icon testimonial-icon--svg">
+            <ng-container [ngSwitch]="testimonial.icon">
+              <svg *ngSwitchCase="'briefcase'" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+              <svg *ngSwitchCase="'chart'" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+              <svg *ngSwitchCase="'message'" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <svg *ngSwitchDefault xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </ng-container>
+          </div>
           <div class="testimonial-content">
             <p class="testimonial-text">"{{ testimonial.text }}"</p>
             <div class="testimonial-author">
@@ -171,7 +186,6 @@
     </div>
   </section>
 
-  <!-- CTA Final con efecto llamativo -->
   <section class="cta-section">
     <div class="cta-background">
       <div class="cta-gradient"></div>
@@ -186,18 +200,21 @@
             <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
-        <p class="cta-note">✨ Sin tarjeta de crédito • Prueba de 14 días • Cancela cuando quieras</p>
+        <p class="cta-note">Sin tarjeta de crédito • Prueba de 14 días • Cancela cuando quieras</p>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="landing-footer">
     <div class="container">
       <div class="footer-content">
         <div class="footer-brand">
           <div class="logo">
-            <span class="logo-icon">🤖</span>
+            <span class="logo-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+              </svg>
+            </span>
             <span class="logo-text">Bot<span class="logo-ai">AI</span> Platform</span>
           </div>
           <p class="footer-tagline">La plataforma de bots con IA más avanzada del mercado</p>

@@ -37,8 +37,8 @@
       </div>
       <div class="metric-card__content">
         <span class="metric-card__label">Suscripción</span>
-        <span class="metric-card__value">{{ subscription?.plan || subscription?.status || 'N/A' }}</span>
-        <p *ngIf="subscription?.status === 'TRIAL'" class="metric-card__subtext">{{ getDaysRemaining() }} días de trial</p>
+        <span class="metric-card__value">{{ (subscription?.plan | planLabel) || (subscription?.status | subscriptionStatusLabel) || 'N/A' }}</span>
+        <p *ngIf="subscription?.status === 'TRIAL'" class="metric-card__subtext">{{ getDaysRemaining() }} días de prueba</p>
       </div>
     </div>
 
@@ -86,7 +86,7 @@
       <article *ngFor="let bot of bots" class="bot-card">
         <div class="bot-card__header">
           <h3 class="bot-card__name">{{ bot.name }}</h3>
-          <span class="bot-card__badge" [class]="'badge--' + bot.type.toLowerCase()">{{ bot.type }}</span>
+          <span class="bot-card__badge" [class]="'badge--' + bot.type.toLowerCase()">{{ bot.type | botTypeLabel }}</span>
         </div>
         <p class="bot-card__description">{{ bot.description || 'Sin descripción' }}</p>
         <div class="bot-card__footer">

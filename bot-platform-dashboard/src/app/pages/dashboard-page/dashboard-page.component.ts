@@ -10,11 +10,14 @@ import { Bot } from '../../models/bot.model';
 import { Subscription, SubscriptionStatus, SubscriptionPlan } from '../../models/subscription.model';
 import { AnalyticsUsage } from '../../models/analytics.model';
 import { getErrorMessage } from '../../utils/error.utils';
+import { BotTypeLabelPipe } from '../../pipes/bot-type-label.pipe';
+import { PlanLabelPipe } from '../../pipes/plan-label.pipe';
+import { SubscriptionStatusLabelPipe } from '../../pipes/subscription-status-label.pipe';
 
 @Component({
   selector: 'app-dashboard-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, SkeletonBlocksComponent],
+  imports: [RouterModule, CommonModule, SkeletonBlocksComponent, BotTypeLabelPipe, PlanLabelPipe, SubscriptionStatusLabelPipe],
   templateUrl: './dashboard-page.component.html',
   styleUrl: './dashboard-page.component.css'
 })

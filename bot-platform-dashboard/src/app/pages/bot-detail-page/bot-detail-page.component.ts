@@ -7,11 +7,12 @@ import { Bot, BotType } from '../../models/bot.model';
 import { getErrorMessage } from '../../utils/error.utils';
 import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
 import { ConfirmModalComponent } from '../../components/common/confirm-modal/confirm-modal.component';
+import { BotTypeLabelPipe } from '../../pipes/bot-type-label.pipe';
 
 @Component({
   selector: 'app-bot-detail-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, DatePipe, LoadingSpinnerComponent, ConfirmModalComponent],
+  imports: [RouterModule, CommonModule, DatePipe, LoadingSpinnerComponent, ConfirmModalComponent, BotTypeLabelPipe],
   templateUrl: './bot-detail-page.component.html',
   styleUrl: './bot-detail-page.component.css'
 })

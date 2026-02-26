@@ -10,11 +10,12 @@ import { NotificationService } from '../../services/notification.service';
 import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
 import { ConfirmModalComponent } from '../../components/common/confirm-modal/confirm-modal.component';
 import { getErrorMessage } from '../../utils/error.utils';
+import { BotTypeLabelPipe } from '../../pipes/bot-type-label.pipe';
 
 @Component({
   selector: 'app-bots-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, FormsModule, DatePipe, SkeletonBlocksComponent, ConfirmModalComponent],
+  imports: [RouterModule, CommonModule, FormsModule, DatePipe, SkeletonBlocksComponent, ConfirmModalComponent, BotTypeLabelPipe],
   templateUrl: './bots-page.component.html',
   styleUrl: './bots-page.component.css'
 })

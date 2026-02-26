@@ -7,11 +7,12 @@ import { NotificationService } from '../../services/notification.service';
 import { Bot, BotType, CreateBotRequest, UpdateBotRequest } from '../../models/bot.model';
 import { getErrorMessage } from '../../utils/error.utils';
 import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { BotTypeLabelPipe } from '../../pipes/bot-type-label.pipe';
 
 @Component({
   selector: 'app-bot-form-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent],
+  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent, BotTypeLabelPipe],
   templateUrl: './bot-form-page.component.html',
   styleUrl: './bot-form-page.component.css'
 })

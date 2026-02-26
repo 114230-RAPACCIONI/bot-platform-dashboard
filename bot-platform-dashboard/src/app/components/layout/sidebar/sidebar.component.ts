@@ -4,11 +4,12 @@ import { CommonModule } from '@angular/common';
 import { SubscriptionService } from '../../../services/subscription.service';
 import { SidebarService } from '../../../services/sidebar.service';
 import { SubscriptionPlan } from '../../../models/subscription.model';
+import { PlanLabelPipe } from '../../../pipes/plan-label.pipe';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [RouterModule, CommonModule],
+  imports: [RouterModule, CommonModule, PlanLabelPipe],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css'
 })

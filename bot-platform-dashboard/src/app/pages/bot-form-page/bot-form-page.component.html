@@ -63,7 +63,7 @@
               [class.form-input--error]="botForm.get('type')?.invalid && botForm.get('type')?.touched"
             >
               <option value="">Selecciona un tipo</option>
-              <option *ngFor="let type of botTypes" [value]="type">{{ type }}</option>
+              <option *ngFor="let type of botTypes" [value]="type">{{ type | botTypeLabel }}</option>
             </select>
             <div *ngIf="botForm.get('type')?.invalid && botForm.get('type')?.touched" class="form-error">
               Tipo requerido

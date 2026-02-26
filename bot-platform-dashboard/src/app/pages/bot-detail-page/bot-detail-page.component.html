@@ -10,7 +10,7 @@
       <div class="header-info">
         <h1 class="bot-name">{{ bot.name }}</h1>
         <div class="bot-badges">
-          <span class="bot-type-badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type }}</span>
+          <span class="bot-type-badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type | botTypeLabel }}</span>
           <span class="bot-status" [class.active]="bot.active" [class.inactive]="!bot.active">
             {{ bot.active ? 'Activo' : 'Inactivo' }}
           </span>
@@ -53,7 +53,7 @@
             </div>
             <div class="info-item">
               <label>Tipo</label>
-              <p>{{ bot.type }}</p>
+              <p>{{ bot.type | botTypeLabel }}</p>
             </div>
             <div class="info-item">
               <label>Estado</label>
