@@ -1,0 +1,13 @@
+.usage-page { max-width: 1200px; margin: 0 auto; }
+.page-header { margin-bottom: var(--spacing-xl); }
+.page-title { font-size: var(--page-title-size); font-weight: 600; margin: 0; }
+.page-subtitle { margin: 0.25rem 0 0 0; color: var(--gray-600); font-size: var(--text-sm); }
+.loading { padding: var(--spacing-xl); }
+.usage-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--spacing-lg); }
+.usage-card { padding: var(--spacing-xl); background: var(--surface-card); border-radius: var(--card-radius); border: 1px solid var(--border-card); }
+.usage-card h3 { margin: 0 0 var(--spacing-md) 0; font-size: 1rem; color: var(--gray-700); }
+.usage-value { font-size: 1.5rem; font-weight: 600; margin: 0 0 var(--spacing-md) 0; }
+.progress-bar { height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
+.usage-warning { margin: var(--spacing-md) 0 0 0; font-size: var(--text-sm); color: var(--warning, #856404); }
+.state--error { text-align: center; padding: var(--spacing-4xl); }

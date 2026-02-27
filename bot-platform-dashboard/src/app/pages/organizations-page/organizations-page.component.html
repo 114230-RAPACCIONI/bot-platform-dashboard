@@ -1,0 +1,30 @@
+<div class="organizations-page pages-common">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Organizaciones</h1>
+      <p class="page-subtitle">Tus workspaces y equipos</p>
+    </div>
+  </header>
+
+  <div *ngIf="isLoading" class="loading">
+    <app-skeleton-blocks variant="list" />
+  </div>
+
+  <div *ngIf="!isLoading && errorMessage" class="state state--error">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadOrganizations()" class="btn btn-secondary">Reintentar</button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && organizations.length === 0" class="empty-state">
+    <h3 class="empty-state__title">Sin organizaciones</h3>
+    <p class="empty-state__p">Aun no perteneces a ninguna organizacion.</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && organizations.length > 0" class="org-list">
+    <div *ngFor="let org of organizations" class="org-card" (click)="goToDetail(org.id)">
+      <h3 class="org-card__name">{{ org.name }}</h3>
+      <p class="org-card__slug">{{ org.slug }}</p>
+      <p class="org-card__meta">Creada: {{ org.createdAt | date:'short' }}</p>
+    </div>
+  </div>
+</div>

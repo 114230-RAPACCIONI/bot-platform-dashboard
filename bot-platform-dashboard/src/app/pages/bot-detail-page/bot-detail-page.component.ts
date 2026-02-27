@@ -23,6 +23,9 @@ export class BotDetailPageComponent implements OnInit {
   activeTab: string = 'info';
   showDeleteModal: boolean = false;
   isDeleting: boolean = false;
+  versions: Array<{ id: number; versionNumber: number; status: string; createdAt: string }> = [];
+  loadingVersions = false;
+  isPublishing = false;
 
   constructor(
     private botService: BotService,
@@ -78,6 +81,50 @@ export class BotDetailPageComponent implements OnInit {
     }
   }
 
+  setActiveTab(tab: string): void {
+    this.activeTab = tab;
+    if (tab === 'versions' && this.bot) this.loadVersions();
+  }
+
+  loadVersions(): void {
+    if (!this.bot) return;
+    this.loadingVersions = true;
+    this.botService.listVersions(this.bot.id).subscribe({
+      next: (list) => {
+        this.versions = list;
+        this.loadingVersions = false;
+      },
+      error: () => { this.loadingVersions = false; }
+    });
+  }
+
+  publishVersion(): void {
+    if (!this.bot) return;
+    this.isPublishing = true;
+    this.botService.publishVersion(this.bot.id).subscribe({
+      next: () => {
+        this.notification.success('Versión publicada. El runtime usará esta versión.');
+        this.isPublishing = false;
+        this.loadVersions();
+      },
+      error: (err) => {
+        this.notification.error(getErrorMessage(err, 'Error al publicar'));
+        this.isPublishing = false;
+      }
+    });
+  }
+
+  useVersion(versionId: number): void {
+    if (!this.bot) return;
+    this.botService.setPublishedVersion(this.bot.id, versionId).subscribe({
+      next: () => {
+        this.notification.success('Versión actualizada (rollback).');
+        this.loadVersions();
+      },
+      error: (err) => this.notification.error(getErrorMessage(err, 'Error al cambiar versión'))
+    });
+  }
+
   confirmDeleteBot(): void {
     if (!this.bot) return;
     this.isDeleting = true;
@@ -93,9 +140,9 @@ export class BotDetailPageComponent implements OnInit {
     });
   }
 
-  setActiveTab(tab: string): void {
-    this.activeTab = tab;
-  }
+  // setActiveTab(tab: string): void {
+  //   this.activeTab = tab;
+  // }
 
   get deleteBotMessage(): string {
     return this.bot

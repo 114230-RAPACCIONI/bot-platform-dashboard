@@ -1,0 +1,84 @@
+<div class="audit-page pages-common">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Registro de actividad</h1>
+      <p class="page-subtitle">Eventos de auditoría de tu cuenta</p>
+    </div>
+    <div class="header-actions">
+      <div class="export-dropdown">
+        <button type="button" class="btn btn-secondary btn-export" [disabled]="isExporting" (click)="exportMenuOpen = !exportMenuOpen">
+          Exportar
+        </button>
+        <div class="export-menu" *ngIf="exportMenuOpen">
+          <button type="button" (click)="exportAndClose('csv')" class="export-menu__item">CSV</button>
+          <button type="button" (click)="exportAndClose('pdf')" class="export-menu__item">PDF</button>
+          <button type="button" (click)="exportAndClose('xlsx')" class="export-menu__item">Excel</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="audit-filters">
+    <div class="audit-filters__group">
+      <label class="audit-filters__label">Desde</label>
+      <input type="date" [(ngModel)]="fromDate" class="audit-filters__input" />
+    </div>
+    <div class="audit-filters__group">
+      <label class="audit-filters__label">Hasta</label>
+      <input type="date" [(ngModel)]="toDate" class="audit-filters__input" />
+    </div>
+    <div class="audit-filters__group">
+      <label class="audit-filters__label">Acción</label>
+      <select [(ngModel)]="actionFilter" class="audit-filters__input audit-filters__select" (ngModelChange)="applyFilters()">
+        <option value="">Todas</option>
+        <option *ngFor="let a of actionOptions" [value]="a">{{ actionLabels[a] || a }}</option>
+      </select>
+    </div>
+    <div class="audit-filters__actions">
+      <button type="button" (click)="clearFilters()" class="btn btn-ghost">Limpiar</button>
+      <button type="button" (click)="applyFilters()" class="btn btn-primary">Aplicar</button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <app-skeleton-blocks variant="list"/>
+  </div>
+
+  <div *ngIf="!isLoading && errorMessage" class="state state--error">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadEvents()" class="btn btn-secondary">Reintentar</button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && events.length === 0" class="empty-state">
+    <h3 class="empty-state__title">Sin eventos</h3>
+    <p class="empty-state__p">No hay registros de actividad para el rango seleccionado.</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && events.length > 0" class="table-wrap">
+    <table class="data-table">
+      <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Acción</th>
+        <th>Recurso</th>
+        <th>ID</th>
+        <th>Metadatos</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let e of events">
+        <td>{{ e.createdAt | date:'short' }}</td>
+        <td><span class="badge badge--action">{{ e.action }}</span></td>
+        <td>{{ e.resourceType || '—' }}</td>
+        <td>{{ e.resourceId || '—' }}</td>
+        <td class="cell-meta">{{ (e.metadata || '—') | slice:0:60 }}{{ (e.metadata?.length || 0) > 60 ? '…' : '' }}</td>
+      </tr>
+      </tbody>
+    </table>
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button (click)="goToPage(page - 1)" [disabled]="page <= 0" class="btn btn-sm">Anterior</button>
+      <span>Página {{ page + 1 }} de {{ totalPages }}</span>
+      <button (click)="goToPage(page + 1)" [disabled]="page >= totalPages - 1" class="btn btn-sm">Siguiente</button>
+    </div>
+  </div>
+</div>

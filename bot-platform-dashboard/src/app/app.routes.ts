@@ -80,6 +80,36 @@ export const routes: Routes = [
           import('./pages/analytics-page/analytics-page.component').then(m => m.AnalyticsPageComponent)
       },
       {
+        path: 'organizations',
+        loadComponent: () =>
+          import('./pages/organizations-page/organizations-page.component').then(m => m.OrganizationsPageComponent)
+      },
+      {
+        path: 'organizations/:id',
+        loadComponent: () =>
+          import('./pages/organization-detail-page/organization-detail-page.component').then(m => m.OrganizationDetailPageComponent)
+      },
+      {
+        path: 'billing',
+        loadComponent: () =>
+          import('./pages/invoices-page/invoices-page.component').then(m => m.InvoicesPageComponent)
+      },
+      {
+        path: 'usage',
+        loadComponent: () =>
+          import('./pages/usage-page/usage-page.component').then(m => m.UsagePageComponent)
+      },
+      {
+        path: 'webhooks',
+        loadComponent: () =>
+          import('./pages/webhooks-page/webhooks-page.component').then(m => m.WebhooksPageComponent)
+      },
+      {
+        path: 'audit',
+        loadComponent: () =>
+          import('./pages/audit-page/audit-page.component').then(m => m.AuditPageComponent)
+      },
+      {
         path: 'settings',
         loadComponent: () =>
           import('./pages/settings-page/settings-layout.component').then(m => m.SettingsLayoutComponent),

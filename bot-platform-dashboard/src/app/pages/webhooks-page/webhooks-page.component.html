@@ -1,0 +1,91 @@
+<div class="webhooks-page pages-common">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Webhooks</h1>
+      <p class="page-subtitle">Configurá endpoints para recibir eventos en tiempo real</p>
+    </div>
+    <button (click)="openCreateModal()" class="btn btn-primary">Crear webhook</button>
+  </header>
+
+  <div *ngIf="isLoading" class="loading">
+    <app-skeleton-blocks variant="list" />
+  </div>
+
+  <div *ngIf="!isLoading && webhooks.length === 0" class="empty-state">
+    <h3 class="empty-state__title">Sin webhooks</h3>
+    <p class="empty-state__p">Creá un webhook para recibir eventos.</p>
+    <button (click)="openCreateModal()" class="btn btn-primary">Crear webhook</button>
+  </div>
+
+  <div *ngIf="!isLoading && webhooks.length > 0" class="webhook-list">
+    <div *ngFor="let w of webhooks" class="webhook-card">
+      <div class="webhook-card__main">
+        <span class="webhook-card__url">{{ w.url }}</span>
+        <span class="webhook-card__status" [class.active]="w.active">{{ w.active ? 'Activo' : 'Inactivo' }}</span>
+      </div>
+      <div class="webhook-card__events">
+        <span *ngFor="let e of w.events" class="badge badge--event">{{ e }}</span>
+      </div>
+      <div class="webhook-card__meta">Creado: {{ w.createdAt | date:'short' }}</div>
+      <div class="webhook-card__actions">
+        <button (click)="openDeliveries(w)" class="btn btn-sm btn-secondary">Ver entregas</button>
+        <button (click)="openDeleteModal(w)" class="btn btn-sm btn-danger">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showCreateModal" class="modal-overlay" (click)="closeCreateModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2 class="modal-title">Nuevo webhook</h2>
+      <form [formGroup]="createForm" (ngSubmit)="onCreate()" class="modal-form">
+        <div class="form-group">
+          <label for="wh-url">URL</label>
+          <input id="wh-url" formControlName="url" class="form-input" placeholder="https://tu-servidor.com/webhook" />
+        </div>
+        <div class="form-group">
+          <label for="wh-secret">Secret (opcional)</label>
+          <input id="wh-secret" type="password" formControlName="secret" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Eventos</label>
+          <label *ngFor="let ev of eventOptions" class="checkbox-label">
+            <input type="checkbox" [checked]="createForm.get('events')?.value?.includes(ev)" (change)="toggleEvent(ev)" />
+            {{ ev }}
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" (click)="closeCreateModal()" class="btn btn-secondary" [disabled]="isCreating">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="createForm.invalid || isCreating">Crear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div *ngIf="deliveriesFor" class="modal-overlay" (click)="closeDeliveries()">
+    <div class="modal-content modal-content--wide" (click)="$event.stopPropagation()">
+      <h2 class="modal-title">Ultimas entregas</h2>
+      <div *ngIf="loadingDeliveries">Cargando...</div>
+      <div *ngIf="!loadingDeliveries && deliveries.length === 0" class="empty-state empty-state--small">Sin entregas recientes</div>
+      <div *ngIf="!loadingDeliveries && deliveries.length > 0" class="deliveries-table">
+        <div *ngFor="let d of deliveries" class="delivery-row">
+          <span>{{ d.deliveredAt | date:'short' }}</span>
+          <span>{{ d.eventType }}</span>
+          <span [class.status-ok]="d.status === 'DELIVERED'" [class.status-fail]="d.status !== 'DELIVERED'">{{ d.status }}</span>
+          <span>{{ d.responseCode ?? '-' }}</span>
+        </div>
+      </div>
+      <button type="button" (click)="closeDeliveries()" class="btn btn-secondary">Cerrar</button>
+    </div>
+  </div>
+
+  <div *ngIf="deleteTarget" class="modal-overlay" (click)="closeDeleteModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2 class="modal-title">Eliminar webhook</h2>
+      <p>{{ deleteMessage }}</p>
+      <div class="modal-actions">
+        <button type="button" (click)="closeDeleteModal()" class="btn btn-secondary" [disabled]="isDeleting">Cancelar</button>
+        <button type="button" (click)="confirmDelete()" class="btn btn-danger" [disabled]="isDeleting">{{ isDeleting ? 'Eliminando...' : 'Eliminar' }}</button>
+      </div>
+    </div>
+  </div>
+</div>

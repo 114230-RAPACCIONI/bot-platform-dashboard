@@ -8,6 +8,7 @@ import {
   SubscribeRequest,
   PaymentPreferenceResponse
 } from '../models/subscription.model';
+import { Invoice } from '../models/invoice.model';
 
 @Injectable({
   providedIn: 'root'
@@ -60,5 +61,25 @@ export class SubscriptionService {
 
   cancelSubscription(): Observable<Subscription> {
     return this.apiService.post<Subscription>('/api/subscriptions/cancel', {});
+  }
+
+  /** Uso detallado: mensajes, bots, límites, porcentaje (Fase 9). */
+  getUsage(): Observable<{
+    currentCount: number;
+    messageLimit: number;
+    botCount: number;
+    botLimit: number;
+    usagePercentage: number;
+    plan: string;
+  }> {
+    return this.apiService.get('/api/subscriptions/usage');
+  }
+
+  getInvoices(): Observable<Invoice[]> {
+    return this.apiService.get<Invoice[]>('/api/subscriptions/invoices');
+  }
+
+  getInvoice(id: number): Observable<Invoice> {
+    return this.apiService.get<Invoice>(`/api/subscriptions/invoices/${id}`);
   }
 }

@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
 import { AuthService } from './auth.service';
+import { NotificationService } from './notification.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -18,7 +19,8 @@ export class AuthInterceptor implements HttpInterceptor {
 
   constructor(
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private notification: NotificationService
   ) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
@@ -70,6 +72,15 @@ export class AuthInterceptor implements HttpInterceptor {
         if (error.status === 401 && this.isAuthEndpoint(req.url)) {
           this.authService.logout();
           this.router.navigate(['/login']);
+        }
+
+        // 403, 429, 500: notificación al usuario (Fase 9)
+        if (error.status === 403) {
+          this.notification.warning(error.error?.error || 'No tenés permiso para esta acción');
+        } else if (error.status === 429) {
+          this.notification.warning(error.error?.message || 'Demasiadas peticiones. Esperá un momento.');
+        } else if (error.status >= 500) {
+          this.notification.error(error.error?.error || 'Error del servidor. Intentá más tarde.');
         }
 
         return throwError(() => error);

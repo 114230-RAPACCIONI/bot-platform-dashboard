@@ -32,4 +32,17 @@ export class BotService {
   setBotActive(botId: string, active: boolean): Observable<Bot> {
     return this.apiService.patch<Bot>(`/api/user/bots/${botId}/active`, { active });
   }
+
+  /** Fase 9: versionado. Publicar versión actual. */
+  publishVersion(botId: string): Observable<{ id: number; versionNumber: number; status: string; createdAt: string }> {
+    return this.apiService.post(`/api/user/bots/${botId}/versions/publish`, {});
+  }
+
+  listVersions(botId: string): Observable<Array<{ id: number; versionNumber: number; status: string; createdAt: string }>> {
+    return this.apiService.get(`/api/user/bots/${botId}/versions`);
+  }
+
+  setPublishedVersion(botId: string, versionId: number): Observable<unknown> {
+    return this.apiService.put(`/api/user/bots/${botId}/versions/published`, { versionId });
+  }
 }

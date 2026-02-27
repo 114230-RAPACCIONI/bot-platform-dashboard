@@ -1,0 +1,43 @@
+<div class="invoices-page pages-common">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Facturación</h1>
+      <p class="page-subtitle">Historial de facturas de tu suscripción</p>
+    </div>
+  </header>
+
+  <div *ngIf="isLoading" class="loading">
+    <app-skeleton-blocks variant="list" />
+  </div>
+
+  <div *ngIf="!isLoading && errorMessage" class="state state--error">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadInvoices()" class="btn btn-secondary">Reintentar</button>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && invoices.length === 0" class="empty-state">
+    <h3 class="empty-state__title">Sin facturas</h3>
+    <p class="empty-state__p">Aún no tenés facturas emitidas.</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && invoices.length > 0" class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Período</th>
+          <th>Monto</th>
+          <th>Estado</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let inv of invoices">
+          <td>{{ inv.periodStart }} - {{ inv.periodEnd }}</td>
+          <td>{{ inv.currency }} {{ inv.amount }}</td>
+          <td><span class="badge" [ngClass]="getStatusClass(inv.status)">{{ getStatusLabel(inv.status) }}</span></td>
+          <td>{{ inv.createdAt | date:'short' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

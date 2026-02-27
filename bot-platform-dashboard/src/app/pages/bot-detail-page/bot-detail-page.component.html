@@ -35,6 +35,9 @@
       <button (click)="setActiveTab('api-keys')" class="tab" [class.active]="activeTab === 'api-keys'">
         🔑 API Keys
       </button>
+      <button (click)="setActiveTab('versions')" class="tab" [class.active]="activeTab === 'versions'">
+        📦 Versiones
+      </button>
     </div>
 
     <div class="tab-content">
@@ -112,6 +115,25 @@
           <h2>API Keys</h2>
           <p>Las API Keys asociadas a este bot se gestionan en la página de API Keys.</p>
           <button routerLink="/api-keys" class="btn btn-primary">Ir a API Keys</button>
+        </div>
+      </div>
+
+      <!-- Versiones (Fase 9) -->
+      <div *ngIf="activeTab === 'versions'" class="tab-panel">
+        <div class="versions-section">
+          <h2>Versiones</h2>
+          <p>El runtime usa la versión publicada. Publicá los cambios para que entren en producción.</p>
+          <button (click)="publishVersion()" class="btn btn-primary" [disabled]="isPublishing">{{ isPublishing ? 'Publicando...' : 'Publicar versión actual' }}</button>
+          <div *ngIf="loadingVersions" class="loading-versions">Cargando versiones...</div>
+          <div *ngIf="!loadingVersions && versions.length > 0" class="versions-list">
+            <div *ngFor="let v of versions" class="version-row">
+              <span>v{{ v.versionNumber }}</span>
+              <span class="version-status">{{ v.status }}</span>
+              <span>{{ v.createdAt | date:'short' }}</span>
+              <button (click)="useVersion(v.id)" class="btn btn-sm btn-secondary">Usar esta versión</button>
+            </div>
+          </div>
+          <div *ngIf="!loadingVersions && versions.length === 0" class="no-versions">Aún no hay versiones publicadas.</div>
         </div>
       </div>
     </div>

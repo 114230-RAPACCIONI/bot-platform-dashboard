@@ -1,0 +1,17 @@
+.org-detail-page { max-width: 900px; margin: 0 auto; }
+.back-link { display: inline-block; margin-bottom: var(--spacing-md); font-size: var(--text-sm); color: var(--primary); }
+.page-header { margin-bottom: var(--spacing-xl); }
+.page-title { font-size: var(--page-title-size); font-weight: 600; margin: 0; }
+.page-subtitle { margin: 0.25rem 0 0 0; color: var(--gray-600); }
+.section { margin-top: var(--spacing-xl); }
+.section h2 { margin: 0 0 var(--spacing-md) 0; }
+.members-list { margin-top: var(--spacing-md); }
+.member-row { display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); border-bottom: 1px solid var(--border-card); }
+.member-role { font-size: var(--text-sm); color: var(--gray-600); }
+.member-date { font-size: var(--text-sm); color: var(--gray-500); margin-left: auto; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: var(--surface-card); border-radius: var(--card-radius); padding: var(--spacing-xl); max-width: 400px; width: 100%; }
+.modal-form .form-group { margin-bottom: var(--spacing-md); }
+.form-input { width: 100%; padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--border-input); border-radius: var(--radius-md); }
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--spacing-sm); margin-top: var(--spacing-lg); }
+.loading { padding: var(--spacing-xl); }
