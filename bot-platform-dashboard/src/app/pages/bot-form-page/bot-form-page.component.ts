@@ -43,7 +43,9 @@ export class BotFormPageComponent implements OnInit {
       systemPrompt: [''],
       temperature: [0.7, [Validators.min(0), Validators.max(1)]],
       maxTokens: [1000, [Validators.min(1)]],
-      model: ['gpt-3.5-turbo']
+      model: ['gpt-3.5-turbo'],
+      ragEnabled: [false],
+      ragTopK: [5, [Validators.min(1), Validators.max(20)]]
     });
   }
 
@@ -73,7 +75,9 @@ export class BotFormPageComponent implements OnInit {
           systemPrompt: bot.config?.systemPrompt || '',
           temperature: bot.config?.temperature || 0.7,
           maxTokens: bot.config?.maxTokens || 1000,
-          model: bot.config?.model || 'gpt-3.5-turbo'
+          model: bot.config?.model || 'gpt-3.5-turbo',
+          ragEnabled: bot.config?.ragEnabled ?? false,
+          ragTopK: bot.config?.ragTopK ?? 5
         });
         this.isInitialLoading = false;
       },
@@ -98,7 +102,9 @@ export class BotFormPageComponent implements OnInit {
         systemPrompt: formValue.systemPrompt,
         temperature: formValue.temperature,
         maxTokens: formValue.maxTokens,
-        model: formValue.model
+        model: formValue.model,
+        ragEnabled: formValue.ragEnabled ?? false,
+        ragTopK: formValue.ragEnabled ? (formValue.ragTopK ?? 5) : undefined
       };
 
       if (this.isEditMode && this.botId) {

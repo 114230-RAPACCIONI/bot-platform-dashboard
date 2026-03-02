@@ -1,0 +1,44 @@
+/**
+ * Page shell: container + header + title + subtitle
+ * Use on list/detail pages (organizations, bots, api-keys, etc.)
+ */
+.page-shell {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.page-shell .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.page-shell .page-header .btn {
+  flex-shrink: 0;
+}
+
+.page-shell .page-title {
+  font-size: var(--page-title-size);
+  font-weight: 700;
+  color: var(--gray-900);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: var(--line-height-tight);
+}
+
+.page-shell .page-subtitle {
+  margin: var(--space-1) 0 0 0;
+  color: var(--gray-600);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .page-shell .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

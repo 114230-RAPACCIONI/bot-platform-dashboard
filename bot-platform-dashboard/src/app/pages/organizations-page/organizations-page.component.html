@@ -1,30 +1,58 @@
-<div class="organizations-page pages-common">
+<div class="page-shell organizations-page">
   <header class="page-header">
     <div>
       <h1 class="page-title">Organizaciones</h1>
-      <p class="page-subtitle">Tus workspaces y equipos</p>
+      <p class="page-subtitle">Tus workspaces y equipos. Creá una para trabajar con tu empresa.</p>
     </div>
+    <button type="button" class="btn btn-primary" (click)="openCreateModal()">Crear organización</button>
   </header>
 
-  <div *ngIf="isLoading" class="loading">
+  <div *ngIf="isLoading" class="state-loading">
     <app-skeleton-blocks variant="list" />
   </div>
 
-  <div *ngIf="!isLoading && errorMessage" class="state state--error">
+  <div *ngIf="!isLoading && errorMessage" class="state-error">
     <p>{{ errorMessage }}</p>
-    <button (click)="loadOrganizations()" class="btn btn-secondary">Reintentar</button>
+    <button type="button" (click)="loadOrganizations()" class="btn btn-secondary">Reintentar</button>
   </div>
 
-  <div *ngIf="!isLoading && !errorMessage && organizations.length === 0" class="empty-state">
+  <div *ngIf="!isLoading && !errorMessage && organizations.length === 0" class="state-empty">
     <h3 class="empty-state__title">Sin organizaciones</h3>
-    <p class="empty-state__p">Aun no perteneces a ninguna organizacion.</p>
+    <p class="empty-state__p">Creá tu primera organización (empresa o equipo) para gestionar bots y miembros.</p>
+    <button type="button" class="btn btn-primary" (click)="openCreateModal()">Crear mi primera organización</button>
   </div>
 
   <div *ngIf="!isLoading && !errorMessage && organizations.length > 0" class="org-list">
-    <div *ngFor="let org of organizations" class="org-card" (click)="goToDetail(org.id)">
+    <article *ngFor="let org of organizations" class="org-card" (click)="goToDetail(org.id)">
       <h3 class="org-card__name">{{ org.name }}</h3>
       <p class="org-card__slug">{{ org.slug }}</p>
       <p class="org-card__meta">Creada: {{ org.createdAt | date:'short' }}</p>
+    </article>
+  </div>
+
+  <div *ngIf="showCreateModal" class="modal-overlay" (click)="closeCreateModal()">
+    <div class="modal-content modal-content--narrow" (click)="$event.stopPropagation()">
+      <h2 class="modal-title">Crear organización</h2>
+      <p class="modal-subtitle">La organización (empresa o equipo) te permite invitar miembros y gestionar bots en conjunto.</p>
+      <form [formGroup]="createForm" (ngSubmit)="onCreate()" class="modal-form">
+        <div class="form-group">
+          <label for="org-name">Nombre de la organización *</label>
+          <input id="org-name" type="text" formControlName="name" class="form-input" placeholder="Mi Empresa S.A." (input)="onNameChange()" />
+          <div *ngIf="createForm.get('name')?.invalid && createForm.get('name')?.touched" class="form-error">
+            {{ createForm.get('name')?.errors?.['required'] ? 'El nombre es obligatorio' : 'Mínimo 2 caracteres' }}
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="org-slug">Slug (opcional)</label>
+          <input id="org-slug" type="text" formControlName="slug" class="form-input" placeholder="mi-empresa" />
+          <span class="form-hint">Solo letras minúsculas, números y guiones. Se genera solo si lo dejás vacío.</span>
+          <div *ngIf="createForm.get('slug')?.invalid && createForm.get('slug')?.touched" class="form-error">Solo minúsculas, números y guiones.</div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" (click)="closeCreateModal()" [disabled]="isCreating">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="createForm.invalid || isCreating">{{ isCreating ? 'Creando...' : 'Crear organización' }}</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>

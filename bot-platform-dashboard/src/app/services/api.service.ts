@@ -44,6 +44,19 @@ export class ApiService {
     );
   }
 
+  /** GET que devuelve Blob (ej. PDF). */
+  getBlob(endpoint: string): Observable<Blob> {
+    const token = localStorage.getItem('authToken');
+    let headers = new HttpHeaders();
+    if (token) headers = headers.set('Authorization', `Bearer ${token}`);
+    return this.http.get(`${this.baseUrl}${endpoint}`, {
+      headers,
+      responseType: 'blob'
+    }).pipe(
+      catchError(this.handleError)
+    );
+  }
+
   post<T>(endpoint: string, body: any): Observable<T> {
     return this.http.post<T>(`${this.baseUrl}${endpoint}`, body, {
       headers: this.getHeaders()

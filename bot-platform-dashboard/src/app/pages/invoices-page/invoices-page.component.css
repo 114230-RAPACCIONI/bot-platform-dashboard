@@ -1,14 +1,39 @@
-.invoices-page { max-width: 1200px; margin: 0 auto; }
-.page-header { margin-bottom: var(--spacing-xl); }
-.page-title { font-size: var(--page-title-size); font-weight: 600; margin: 0; }
-.page-subtitle { margin: 0.25rem 0 0 0; color: var(--gray-600); font-size: var(--text-sm); }
-.loading { padding: var(--spacing-xl); }
-.empty-state, .state--error { text-align: center; padding: var(--spacing-4xl); background: var(--surface-card); border-radius: var(--card-radius); }
-.table-wrap { background: var(--surface-card); border-radius: var(--card-radius); border: 1px solid var(--border-card); overflow: hidden; }
-.data-table { width: 100%; border-collapse: collapse; }
-.data-table th, .data-table td { padding: var(--spacing-md); text-align: left; border-bottom: 1px solid var(--border-card); }
-.data-table th { background: var(--gray-50); font-weight: 600; font-size: var(--text-sm); }
-.badge { font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); }
-.status-paid { background: var(--success-light, #d4edda); color: var(--success, #155724); }
-.status-pending { background: #fff3cd; color: #856404; }
-.status-failed { background: #f8d7da; color: #721c24; }
+/* Facturación: solo estilos específicos. Page shell, estados, table, badge vienen del sistema. */
+
+.billing-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.billing-summary .usage-card {
+  background: var(--surface-card);
+  border-radius: var(--card-radius);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.billing-summary .usage-card h3 {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--gray-600);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.billing-summary .usage-value {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--gray-900);
+  margin: 0;
+}
+
+.billing-summary .btn {
+  flex-shrink: 0;
+}
+
+.status-paid { background: var(--success-light); color: var(--success-text); }
+.status-pending { background: var(--warning-light); color: var(--warning-text); }
+.status-failed { background: var(--error-light); color: var(--error-text); }

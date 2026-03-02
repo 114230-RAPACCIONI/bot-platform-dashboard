@@ -1,4 +1,4 @@
-<div class="dashboard-page">
+<div class="page-shell dashboard-page">
   <header class="page-header">
     <div>
       <h1 class="page-title">Dashboard</h1>
@@ -60,23 +60,22 @@
       <button (click)="goToBots()" class="btn btn-ghost">Ver todos →</button>
     </div>
 
-    <div *ngIf="isLoading" class="state state--loading state--skeleton">
+    <div *ngIf="isLoading" class="state-loading">
       <app-skeleton-blocks variant="cards" cardHeight="160px" />
     </div>
 
-    <div *ngIf="!isLoading && errorMessage" class="state state--error">
-      <div class="state-error__icon">⚠️</div>
+    <div *ngIf="!isLoading && errorMessage" class="state-error">
       <p class="state-error__text">{{ errorMessage }}</p>
-      <button (click)="retryLoad()" class="btn btn-secondary">Reintentar</button>
+      <button type="button" (click)="retryLoad()" class="btn btn-secondary">Reintentar</button>
     </div>
 
-    <div *ngIf="!isLoading && !errorMessage && bots.length === 0" class="state state--empty">
+    <div *ngIf="!isLoading && !errorMessage && bots.length === 0" class="state-empty">
       <div class="empty-illustration">
         <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/></svg>
       </div>
-      <h3 class="empty-title">Aún no tenés bots</h3>
-      <p class="empty-desc">Creá tu primer bot en un minuto y empezá a automatizar conversaciones.</p>
-      <button (click)="goToCreateBot()" class="btn btn-primary btn--lg">
+      <h3 class="empty-state__title">Aún no tenés bots</h3>
+      <p class="empty-state__p">Creá tu primer bot en un minuto y empezá a automatizar conversaciones.</p>
+      <button type="button" (click)="goToCreateBot()" class="btn btn-primary">
         <span class="btn-icon">+</span>
         Crear mi primer bot
       </button>

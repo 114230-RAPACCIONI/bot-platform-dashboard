@@ -1,12 +1,45 @@
-.organizations-page { max-width: 1200px; margin: 0 auto; }
-.page-header { margin-bottom: var(--spacing-xl); }
-.page-title { font-size: var(--page-title-size); font-weight: 600; margin: 0; }
-.page-subtitle { margin: 0.25rem 0 0 0; color: var(--gray-600); font-size: var(--text-sm); }
-.loading { padding: var(--spacing-xl); }
-.empty-state, .state--error { text-align: center; padding: var(--spacing-4xl); background: var(--surface-card); border-radius: var(--card-radius); }
-.org-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--spacing-lg); }
-.org-card { padding: var(--spacing-xl); background: var(--surface-card); border-radius: var(--card-radius); border: 1px solid var(--border-card); cursor: pointer; }
-.org-card:hover { border-color: var(--primary); }
-.org-card__name { margin: 0 0 var(--spacing-sm) 0; font-size: 1.25rem; }
-.org-card__slug { margin: 0; font-size: var(--text-sm); color: var(--gray-600); }
-.org-card__meta { margin: var(--spacing-md) 0 0 0; font-size: var(--text-sm); color: var(--gray-500); }
+/* Organizations page: only page-specific layout and cards. */
+/* Page shell, header, states, modal, buttons come from global design system. */
+
+.state-loading {
+  padding: var(--spacing-xl);
+}
+
+.org-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.org-card {
+  padding: var(--spacing-xl);
+  background: var(--surface-card);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border-card);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.org-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.org-card__name {
+  margin: 0 0 var(--spacing-sm) 0;
+  font-size: var(--heading-h2);
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.org-card__slug {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+
+.org-card__meta {
+  margin: var(--spacing-md) 0 0 0;
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}

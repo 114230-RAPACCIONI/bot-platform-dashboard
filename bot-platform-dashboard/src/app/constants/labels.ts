@@ -27,6 +27,20 @@ export const LABELS_SUBSCRIPTION_STATUS: Record<string, string> = {
   [SubscriptionStatus.EXPIRED]: 'Vencida',
 };
 
+/** Etiquetas para estado de entrega de webhook. */
+export const LABELS_DELIVERY_STATUS: Record<string, string> = {
+  SENT: 'Enviado',
+  FAILED: 'Fallido',
+  PENDING: 'Pendiente',
+};
+
+/** Etiquetas para estado de versión de bot. */
+export const LABELS_VERSION_STATUS: Record<string, string> = {
+  PENDING: 'Pendiente',
+  PUBLISHED: 'Publicada',
+  FAILED: 'Fallida',
+};
+
 export function getBotTypeLabel(value: string): string {
   return LABELS_BOT_TYPE[value] ?? value;
 }
@@ -37,4 +51,12 @@ export function getPlanLabel(value: string): string {
 
 export function getSubscriptionStatusLabel(value: string): string {
   return LABELS_SUBSCRIPTION_STATUS[value] ?? value;
+}
+
+export function getDeliveryStatusLabel(value: string): string {
+  return LABELS_DELIVERY_STATUS[value] ?? value;
+}
+
+export function getVersionStatusLabel(value: string): string {
+  return LABELS_VERSION_STATUS[value] ?? value;
 }

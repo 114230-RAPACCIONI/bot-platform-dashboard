@@ -11,3 +11,6 @@
 .progress-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
 .usage-warning { margin: var(--spacing-md) 0 0 0; font-size: var(--text-sm); color: var(--warning, #856404); }
 .state--error { text-align: center; padding: var(--spacing-4xl); }
+
+.section-title { font-size: var(--section-title-size); font-weight: 600; color: var(--gray-800); margin: 0 0 var(--spacing-lg) 0; }
+.section-title--spaced { margin-top: var(--spacing-2xl); }

@@ -1,18 +1,28 @@
+/* Layout: fijo al viewport para que solo content-area haga scroll (evita salto del header) */
 .main-layout {
+  position: fixed;
+  inset: 0;
   display: flex;
   min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .main-content {
   flex: 1;
-  margin-left: 260px;
+  margin-left: var(--sidebar-width);
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .content-area {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: var(--spacing-3xl);
   background-color: var(--gray-50);
 }

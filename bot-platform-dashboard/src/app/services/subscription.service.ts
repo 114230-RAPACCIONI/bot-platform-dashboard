@@ -63,7 +63,7 @@ export class SubscriptionService {
     return this.apiService.post<Subscription>('/api/subscriptions/cancel', {});
   }
 
-  /** Uso detallado: mensajes, bots, límites, porcentaje (Fase 9). */
+  /** Uso detallado: mensajes, bots, límites, porcentaje y desglose (Fase 9). */
   getUsage(): Observable<{
     currentCount: number;
     messageLimit: number;
@@ -71,6 +71,8 @@ export class SubscriptionService {
     botLimit: number;
     usagePercentage: number;
     plan: string;
+    byBot?: Array<{ botId: string; messages: number }>;
+    byApiKey?: Array<{ keyId: string; calls: number }>;
   }> {
     return this.apiService.get('/api/subscriptions/usage');
   }
@@ -81,5 +83,10 @@ export class SubscriptionService {
 
   getInvoice(id: number): Observable<Invoice> {
     return this.apiService.get<Invoice>(`/api/subscriptions/invoices/${id}`);
+  }
+
+  /** Descarga el PDF de una factura (blob). */
+  getInvoicePdf(id: number): Observable<Blob> {
+    return this.apiService.getBlob(`/api/subscriptions/invoices/${id}/pdf`);
   }
 }

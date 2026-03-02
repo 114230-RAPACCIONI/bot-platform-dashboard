@@ -1,28 +1,14 @@
-/* ========== Dashboard - Layout ========== */
-.dashboard-page {
-  max-width: var(--content-max-width);
-  margin: 0 auto;
-}
+/* Dashboard: solo estilos específicos. Page shell, estados, btn vienen del sistema. */
 
-.page-header {
+.dashboard-page .page-header {
   margin-bottom: var(--spacing-3xl);
 }
 
-.page-title {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--gray-900);
-  letter-spacing: -0.03em;
-  margin: 0 0 var(--spacing-xs) 0;
+.dashboard-page .state-loading {
+  align-items: stretch;
+  text-align: left;
 }
 
-.page-subtitle {
-  font-size: var(--text-base);
-  color: var(--gray-500);
-  margin: 0;
-}
-
-/* ========== Métricas ========== */
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -56,14 +42,14 @@
 }
 
 .metric-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--card-shadow-hover);
   transform: translateY(-2px);
 }
 
 .metric-card__icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -71,23 +57,23 @@
 }
 
 .metric-card--bots .metric-card__icon {
-  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  background: var(--primary-light-bg);
   color: var(--primary);
 }
 
 .metric-card--messages .metric-card__icon {
-  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-  color: #059669;
+  background: var(--success-bg);
+  color: var(--success);
 }
 
 .metric-card--subscription .metric-card__icon {
-  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-  color: #b45309;
+  background: var(--warning-bg);
+  color: var(--warning);
 }
 
 .metric-card--api .metric-card__icon {
-  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
-  color: #7c3aed;
+  background: var(--secondary-light-bg);
+  color: var(--secondary);
 }
 
 .metric-card__content {
@@ -98,7 +84,7 @@
 .metric-card__label {
   display: block;
   font-size: var(--text-sm);
-  color: var(--gray-500);
+  color: var(--gray-600);
   font-weight: 500;
   margin-bottom: 2px;
 }
@@ -116,16 +102,15 @@
 
 .metric-card__limit {
   font-weight: 500;
-  color: var(--gray-500);
+  color: var(--gray-600);
 }
 
 .metric-card__subtext {
   font-size: var(--text-xs);
-  color: var(--warning);
+  color: var(--warning-text);
   margin: var(--spacing-xs) 0 0 0;
 }
 
-/* ========== Secciones ========== */
 .section {
   margin-bottom: var(--spacing-4xl);
 }
@@ -138,9 +123,9 @@
 }
 
 .section__title {
-  font-size: 1.25rem;
+  font-size: var(--section-title-size);
   font-weight: 600;
-  color: var(--gray-900);
+  color: var(--gray-800);
   margin: 0;
 }
 
@@ -158,32 +143,6 @@
   text-decoration: underline;
 }
 
-/* ========== Estados: loading, error, empty ========== */
-.state {
-  border-radius: var(--card-radius-lg);
-  padding: var(--spacing-4xl);
-  text-align: center;
-}
-
-.state--loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-lg);
-  background: var(--surface-card);
-  color: var(--gray-500);
-  font-size: var(--text-sm);
-  box-shadow: var(--card-shadow);
-  border: 1px solid var(--border-card);
-}
-
-.state--loading.state--skeleton {
-  align-items: stretch;
-  text-align: left;
-}
-
-/* ========== Gráfico de uso ========== */
 .section--chart .chart-card {
   background: var(--surface-card);
   border-radius: var(--card-radius-lg);
@@ -203,74 +162,17 @@
 
 .chart-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary) 0%, #818cf8 100%);
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
   border-radius: 9999px;
   transition: width 0.4s ease;
 }
 
 .chart-legend {
   font-size: var(--text-sm);
-  color: var(--gray-500);
+  color: var(--gray-600);
   margin: 0;
 }
 
-.state--error {
-  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-  border: 1px solid #fecaca;
-}
-
-.state-error__icon {
-  font-size: 2rem;
-  margin-bottom: var(--spacing-md);
-}
-
-.state-error__text {
-  color: #b91c1c;
-  font-size: var(--text-sm);
-  margin: 0 0 var(--spacing-lg) 0;
-}
-
-.state--empty {
-  background: var(--surface-card);
-  box-shadow: var(--card-shadow);
-  border: 1px solid var(--border-card);
-  color: var(--gray-900);
-}
-
-.empty-illustration {
-  color: var(--primary);
-  margin-bottom: var(--spacing-xl);
-  opacity: 0.9;
-}
-
-.empty-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--gray-900);
-  margin: 0 0 var(--spacing-sm) 0;
-}
-
-.empty-desc {
-  font-size: var(--text-base);
-  color: var(--gray-600);
-  margin: 0 0 var(--spacing-2xl) 0;
-  max-width: 320px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.btn--lg {
-  padding: var(--spacing-md) var(--spacing-2xl);
-  font-size: var(--text-base);
-}
-
-.btn-icon {
-  margin-right: var(--spacing-sm);
-  font-weight: 700;
-  font-size: 1.125rem;
-}
-
-/* ========== Bot cards ========== */
 .bots-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -282,12 +184,12 @@
   border-radius: var(--card-radius-lg);
   padding: var(--spacing-2xl);
   box-shadow: var(--card-shadow);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-card);
   transition: box-shadow 0.2s, transform 0.2s;
 }
 
 .bot-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--card-shadow-hover);
   transform: translateY(-2px);
 }
 
@@ -309,18 +211,18 @@
 
 .bot-card__badge {
   font-size: var(--text-xs);
-  padding: 4px 10px;
+  padding: var(--spacing-xs) var(--spacing-md);
   border-radius: 9999px;
   font-weight: 500;
   flex-shrink: 0;
 }
 
-.badge--sales { background: #dbeafe; color: #1e40af; }
-.badge--customer_service { background: #d1fae5; color: #065f46; }
-.badge--collections { background: #fef3c7; color: #92400e; }
-.badge--appointments { background: #e0e7ff; color: #3730a3; }
-.badge--tech_support { background: #fce7f3; color: #831843; }
-.badge--general { background: var(--gray-100); color: var(--gray-700); }
+.bot-card .badge--sales { background: var(--badge-sales-bg); color: var(--badge-sales-text); }
+.bot-card .badge--customer_service { background: var(--badge-customer_service-bg); color: var(--badge-customer_service-text); }
+.bot-card .badge--collections { background: var(--badge-collections-bg); color: var(--badge-collections-text); }
+.bot-card .badge--appointments { background: var(--badge-appointments-bg); color: var(--badge-appointments-text); }
+.bot-card .badge--tech_support { background: var(--badge-tech_support-bg); color: var(--badge-tech_support-text); }
+.bot-card .badge--general { background: var(--badge-general-bg); color: var(--badge-general-text); }
 
 .bot-card__description {
   color: var(--gray-600);
@@ -339,13 +241,13 @@
 
 .bot-card__status {
   font-size: var(--text-xs);
-  padding: 4px 10px;
+  padding: var(--spacing-xs) var(--spacing-md);
   border-radius: 9999px;
   font-weight: 500;
 }
 
-.bot-card__status.is-active { background: #d1fae5; color: #065f46; }
-.bot-card__status.is-inactive { background: #fee2e2; color: #991b1b; }
+.bot-card__status.is-active { background: var(--success-light); color: var(--success-text); }
+.bot-card__status.is-inactive { background: var(--error-light); color: var(--error-text); }
 
 .bot-card__link {
   color: var(--primary);
@@ -358,7 +260,6 @@
   text-decoration: underline;
 }
 
-/* ========== Acciones rápidas ========== */
 .actions-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -381,12 +282,12 @@
 
 .action-card:hover {
   border-color: var(--primary);
-  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
+  box-shadow: var(--card-shadow-hover);
   transform: translateY(-2px);
 }
 
 .action-card--primary {
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: var(--primary);
   background: linear-gradient(180deg, var(--gray-50) 0%, var(--surface-card) 100%);
 }
 
@@ -398,8 +299,8 @@
 .action-card__icon {
   width: 52px;
   height: 52px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+  border-radius: var(--radius-lg);
+  background: var(--primary-light-bg);
   color: var(--primary);
   display: flex;
   align-items: center;
@@ -407,7 +308,7 @@
 }
 
 .action-card--primary .action-card__icon {
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  background: var(--primary);
   color: #fff;
 }
 
@@ -419,36 +320,5 @@
 
 .action-card__hint {
   font-size: var(--text-sm);
-  color: var(--gray-500);
-}
-
-/* ========== Botones ========== */
-.btn {
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border-radius: 10px;
-  border: none;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
-}
-
-.btn-primary:hover {
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
-  transform: translateY(-1px);
-}
-
-.btn-secondary {
-  background: var(--gray-100);
-  color: var(--gray-700);
-}
-
-.btn-secondary:hover {
-  background: var(--gray-200);
+  color: var(--gray-600);
 }

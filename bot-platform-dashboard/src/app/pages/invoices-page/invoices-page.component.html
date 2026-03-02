@@ -1,4 +1,4 @@
-<div class="invoices-page pages-common">
+<div class="page-shell invoices-page">
   <header class="page-header">
     <div>
       <h1 class="page-title">Facturación</h1>
@@ -6,16 +6,28 @@
     </div>
   </header>
 
-  <div *ngIf="isLoading" class="loading">
+  <div *ngIf="isLoading" class="state-loading">
     <app-skeleton-blocks variant="list" />
   </div>
 
-  <div *ngIf="!isLoading && errorMessage" class="state state--error">
+  <div *ngIf="!isLoading && errorMessage" class="state-error">
     <p>{{ errorMessage }}</p>
-    <button (click)="loadInvoices()" class="btn btn-secondary">Reintentar</button>
+    <button type="button" (click)="loadInvoices()" class="btn btn-secondary">Reintentar</button>
   </div>
 
-  <div *ngIf="!isLoading && !errorMessage && invoices.length === 0" class="empty-state">
+  <div *ngIf="subscription" class="billing-summary">
+    <div class="usage-card" *ngIf="subscription.nextBillingDate">
+      <h3>Próximo cobro</h3>
+      <p class="usage-value">{{ subscription.nextBillingDate | date:'longDate' }}</p>
+    </div>
+    <div class="usage-card" *ngIf="subscription.plan">
+      <h3>Plan actual</h3>
+      <p class="usage-value">{{ subscription.plan | planLabel }}</p>
+    </div>
+    <a routerLink="/subscription" class="btn btn-secondary">Gestionar suscripción</a>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && invoices.length === 0" class="state-empty">
     <h3 class="empty-state__title">Sin facturas</h3>
     <p class="empty-state__p">Aún no tenés facturas emitidas.</p>
   </div>
@@ -28,6 +40,7 @@
           <th>Monto</th>
           <th>Estado</th>
           <th>Fecha</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -36,6 +49,11 @@
           <td>{{ inv.currency }} {{ inv.amount }}</td>
           <td><span class="badge" [ngClass]="getStatusClass(inv.status)">{{ getStatusLabel(inv.status) }}</span></td>
           <td>{{ inv.createdAt | date:'short' }}</td>
+          <td>
+            <button type="button" class="btn btn-sm btn-secondary" (click)="downloadPdf(inv)" [disabled]="isDownloading(inv)">
+              {{ getDownloadButtonLabel(inv) }}
+            </button>
+          </td>
         </tr>
       </tbody>
     </table>

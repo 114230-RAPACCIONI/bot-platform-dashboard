@@ -1,0 +1,11 @@
+/**
+ * Design token: Layout
+ * Content width, sidebar, card padding.
+ * Breakpoints (use in media queries): 640px, 768px, 1024px, 1280px
+ */
+:root {
+  --content-max-width: 1200px;
+  --sidebar-width: 260px;
+  --card-padding: var(--space-5);
+  --header-height: 64px;
+}

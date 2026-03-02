@@ -12,6 +12,7 @@ import {
 } from '../../models/analytics.model';
 import { Bot } from '../../models/bot.model';
 import { getErrorMessage } from '../../utils/error.utils';
+import { BotTypeLabelPipe } from '../../pipes/bot-type-label.pipe';
 
 /** Vista de una conversación con fecha formateada para el template */
 export interface ConversationRow {
@@ -35,7 +36,7 @@ export interface BotAnalyticsRow {
 @Component({
   selector: 'app-analytics-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, SkeletonBlocksComponent],
+  imports: [RouterModule, CommonModule, SkeletonBlocksComponent, BotTypeLabelPipe],
   templateUrl: './analytics-page.component.html',
   styleUrl: './analytics-page.component.css'
 })

@@ -1,15 +1,4 @@
-.subscription-page {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.page-title {
-  font-size: var(--page-title-size);
-  font-weight: 600;
-  margin-bottom: var(--spacing-3xl);
-  color: var(--gray-900);
-  letter-spacing: -0.02em;
-}
+/* Subscription: solo estilos específicos. Page shell, page-header, state-loading, btn vienen del sistema. */
 
 .section {
   margin-bottom: var(--spacing-4xl);
@@ -19,18 +8,7 @@
   font-size: var(--section-title-size);
   font-weight: 600;
   margin-bottom: var(--spacing-2xl);
-  color: var(--gray-900);
-}
-
-.loading {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-3xl);
-  color: var(--gray-500);
-  font-size: var(--text-sm);
+  color: var(--gray-800);
 }
 
 .current-plan-card {
@@ -38,7 +16,7 @@
   border-radius: var(--card-radius);
   padding: var(--spacing-3xl);
   box-shadow: var(--card-shadow);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-card);
 }
 
 .plan-header {
@@ -62,9 +40,9 @@
   font-weight: 500;
 }
 
-.status-trial { background-color: #fef3c7; color: #92400e; }
-.status-active { background-color: #d1fae5; color: #065f46; }
-.status-cancelled { background-color: #fee2e2; color: #991b1b; }
+.status-trial { background: var(--warning-light); color: var(--warning-text); }
+.status-active { background: var(--success-light); color: var(--success-text); }
+.status-cancelled { background: var(--error-light); color: var(--error-text); }
 
 .plan-details {
   margin-bottom: var(--spacing-md);
@@ -77,10 +55,10 @@
 }
 
 .trial-banner {
-  background-color: #fef3c7;
+  background: var(--warning-light);
   padding: var(--spacing-lg);
-  border-radius: 8px;
-  color: #92400e;
+  border-radius: var(--radius-md);
+  color: var(--warning-text);
   font-size: var(--text-sm);
 }
 
@@ -105,7 +83,7 @@
   background: var(--surface-card);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-card);
   color: var(--gray-600);
   font-size: var(--text-sm);
 }
@@ -172,7 +150,7 @@
 .plan-features li {
   padding: var(--spacing-sm) 0;
   color: var(--gray-600);
-  border-bottom: 1px solid var(--gray-100);
+  border-bottom: 1px solid var(--gray-200);
   font-size: var(--text-sm);
 }
 
@@ -190,7 +168,7 @@
   padding: var(--spacing-2xl);
   text-align: center;
   box-shadow: var(--card-shadow);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-card);
 }
 
 .cancel-section p {
@@ -205,7 +183,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--overlay-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -219,7 +197,7 @@
   max-width: 500px;
   width: 90%;
   box-shadow: var(--card-shadow-hover);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-card);
 }
 
 .modal-title {

@@ -1,9 +1,11 @@
-<div class="bot-detail-page">
-  <div *ngIf="isLoading" class="loading">
+<div class="page-shell bot-detail-page">
+  <div *ngIf="isLoading" class="state-loading">
     <app-loading-spinner size="lg" />
     <span>Cargando bot...</span>
   </div>
-  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  <div *ngIf="errorMessage" class="state-error">
+    <p class="state-error__text">{{ errorMessage }}</p>
+  </div>
 
   <div *ngIf="!isLoading && bot" class="bot-detail">
     <div class="bot-header">
@@ -25,54 +27,89 @@
       </div>
     </div>
 
-    <div class="tabs">
-      <button (click)="setActiveTab('info')" class="tab" [class.active]="activeTab === 'info'">
-        📋 Información General
-      </button>
-      <button (click)="setActiveTab('config')" class="tab" [class.active]="activeTab === 'config'">
-        ⚙️ Configuración
-      </button>
-      <button (click)="setActiveTab('api-keys')" class="tab" [class.active]="activeTab === 'api-keys'">
-        🔑 API Keys
-      </button>
-      <button (click)="setActiveTab('versions')" class="tab" [class.active]="activeTab === 'versions'">
-        📦 Versiones
-      </button>
-    </div>
-
-    <div class="tab-content">
+    <div class="bot-detail__body">
+      <nav class="bot-detail-nav" aria-label="Secciones del bot">
+        <button type="button" (click)="setActiveTab('info')" class="bot-detail-nav__item" [class.bot-detail-nav__item--active]="activeTab === 'info'">
+          <svg class="bot-detail-nav__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+            <path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>
+          </svg>
+          <span>Información general</span>
+        </button>
+        <button type="button" (click)="setActiveTab('config')" class="bot-detail-nav__item" [class.bot-detail-nav__item--active]="activeTab === 'config'">
+          <svg class="bot-detail-nav__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>Configuración</span>
+        </button>
+        <button type="button" (click)="setActiveTab('api-keys')" class="bot-detail-nav__item" [class.bot-detail-nav__item--active]="activeTab === 'api-keys'">
+          <svg class="bot-detail-nav__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/>
+            <path d="m21 2-9.6 9.6"/><path d="m4 22 5-5"/><path d="m9 17 4 4"/>
+          </svg>
+          <span>API Keys</span>
+        </button>
+        <button type="button" (click)="setActiveTab('versions')" class="bot-detail-nav__item" [class.bot-detail-nav__item--active]="activeTab === 'versions'">
+          <svg class="bot-detail-nav__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+            <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+            <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+          </svg>
+          <span>Versiones</span>
+        </button>
+        <button type="button" (click)="setActiveTab('knowledge')" class="bot-detail-nav__item" [class.bot-detail-nav__item--active]="activeTab === 'knowledge'">
+          <svg class="bot-detail-nav__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <path d="M8 7h8"/><path d="M8 11h8"/>
+          </svg>
+          <span>Conocimiento</span>
+        </button>
+      </nav>
+      <div class="tab-content">
       <!-- Información General -->
       <div *ngIf="activeTab === 'info'" class="tab-panel">
-        <div class="info-section">
-          <h2>Información General</h2>
-          <div class="info-grid">
-            <div class="info-item">
-              <label>ID del Bot</label>
-              <p>{{ bot.id }}</p>
-            </div>
-            <div class="info-item">
-              <label>Nombre</label>
-              <p>{{ bot.name }}</p>
-            </div>
-            <div class="info-item">
-              <label>Tipo</label>
-              <p>{{ bot.type | botTypeLabel }}</p>
-            </div>
-            <div class="info-item">
-              <label>Estado</label>
-              <p>{{ bot.active ? 'Activo' : 'Inactivo' }}</p>
-            </div>
-            <div class="info-item">
-              <label>Descripción</label>
-              <p>{{ bot.description || 'Sin descripción' }}</p>
-            </div>
-            <div class="info-item" *ngIf="bot.createdAt">
-              <label>Fecha de creación</label>
-              <p>{{ bot.createdAt | date:'short' }}</p>
-            </div>
-            <div class="info-item" *ngIf="bot.updatedAt">
-              <label>Última actualización</label>
-              <p>{{ bot.updatedAt | date:'short' }}</p>
+        <div class="card info-general-card">
+          <div class="card-header">
+            <h2 class="card-title">Información general</h2>
+            <p class="card-desc">Datos del bot y estado actual</p>
+          </div>
+          <div class="card-body">
+            <div class="info-blocks">
+              <div class="info-block">
+                <span class="info-block__label">ID del bot</span>
+                <span class="info-block__value info-block__value--mono">{{ bot.id }}</span>
+              </div>
+              <div class="info-block">
+                <span class="info-block__label">Nombre</span>
+                <span class="info-block__value">{{ bot.name }}</span>
+              </div>
+              <div class="info-block">
+                <span class="info-block__label">Tipo</span>
+                <span class="info-block__value">
+                  <span class="badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type | botTypeLabel }}</span>
+                </span>
+              </div>
+              <div class="info-block">
+                <span class="info-block__label">Estado</span>
+                <span class="info-block__value">
+                  <span class="badge" [class.badge--success]="bot.active" [class.badge--warning]="!bot.active">{{ bot.active ? 'Activo' : 'Inactivo' }}</span>
+                </span>
+              </div>
+              <div class="info-block info-block--full">
+                <span class="info-block__label">Descripción</span>
+                <span class="info-block__value">{{ bot.description || 'Sin descripción' }}</span>
+              </div>
+              <div class="info-block" *ngIf="bot.createdAt">
+                <span class="info-block__label">Fecha de creación</span>
+                <span class="info-block__value">{{ bot.createdAt | date:'short' }}</span>
+              </div>
+              <div class="info-block" *ngIf="bot.updatedAt">
+                <span class="info-block__label">Última actualización</span>
+                <span class="info-block__value">{{ bot.updatedAt | date:'short' }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -80,30 +117,34 @@
 
       <!-- Configuración -->
       <div *ngIf="activeTab === 'config'" class="tab-panel">
-        <div class="config-section">
-          <h2>Configuración</h2>
-          <div class="config-info">
-            <p>Para editar la configuración, haz clic en el botón "Editar" en la parte superior.</p>
-            <div *ngIf="bot.config" class="config-details">
-              <div class="config-item" *ngIf="bot.config.model">
-                <label>Modelo:</label>
-                <p>{{ bot.config.model }}</p>
+        <div class="card info-general-card">
+          <div class="card-header">
+            <h2 class="card-title">Configuración</h2>
+            <p class="card-desc">Parámetros del modelo y prompt. Usá el botón "Editar" arriba para cambiarlos.</p>
+          </div>
+          <div class="card-body">
+            <div *ngIf="bot.config" class="info-blocks">
+              <div class="info-block" *ngIf="bot.config.model">
+                <span class="info-block__label">Modelo</span>
+                <span class="info-block__value">{{ bot.config.model }}</span>
               </div>
-              <div class="config-item" *ngIf="bot.config.temperature !== undefined">
-                <label>Temperature:</label>
-                <p>{{ bot.config.temperature }}</p>
+              <div class="info-block" *ngIf="bot.config.temperature !== undefined">
+                <span class="info-block__label">Temperature</span>
+                <span class="info-block__value">{{ bot.config.temperature }}</span>
               </div>
-              <div class="config-item" *ngIf="bot.config.maxTokens">
-                <label>Max Tokens:</label>
-                <p>{{ bot.config.maxTokens }}</p>
+              <div class="info-block" *ngIf="bot.config.maxTokens">
+                <span class="info-block__label">Max Tokens</span>
+                <span class="info-block__value">{{ bot.config.maxTokens }}</span>
               </div>
-              <div class="config-item" *ngIf="bot.config.systemPrompt">
-                <label>System Prompt:</label>
-                <p class="system-prompt">{{ bot.config.systemPrompt }}</p>
+              <div class="info-block info-block--full" *ngIf="bot.config.systemPrompt">
+                <span class="info-block__label">System Prompt</span>
+                <pre class="info-block__value info-block__value--pre">{{ bot.config.systemPrompt }}</pre>
               </div>
             </div>
-            <div *ngIf="!bot.config" class="no-config">
-              <p>No hay configuración personalizada.</p>
+            <div *ngIf="!bot.config" class="state-empty state-empty--inline">
+              <svg class="state-empty__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              <h3 class="empty-state__title">Sin configuración personalizada</h3>
+              <p class="empty-state__p">Editá el bot para definir modelo, temperature y prompt.</p>
             </div>
           </div>
         </div>
@@ -111,30 +152,124 @@
 
       <!-- API Keys -->
       <div *ngIf="activeTab === 'api-keys'" class="tab-panel">
-        <div class="api-keys-section">
-          <h2>API Keys</h2>
-          <p>Las API Keys asociadas a este bot se gestionan en la página de API Keys.</p>
-          <button routerLink="/api-keys" class="btn btn-primary">Ir a API Keys</button>
+        <div class="card info-general-card">
+          <div class="card-header">
+            <h2 class="card-title">API Keys</h2>
+            <p class="card-desc">Las API Keys vinculadas a este bot se crean y gestionan en la página de API Keys.</p>
+          </div>
+          <div class="card-body">
+            <div class="state-empty state-empty--inline state-empty--cta">
+              <svg class="state-empty__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/>
+                <path d="m21 2-9.6 9.6"/><path d="m4 22 5-5"/><path d="m9 17 4 4"/>
+              </svg>
+              <h3 class="empty-state__title">Gestionar API Keys</h3>
+              <p class="empty-state__p">Creá y revocá claves para integrar este bot con tu aplicación desde la página dedicada.</p>
+              <button routerLink="/api-keys" class="btn btn-primary">Ir a API Keys</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Versiones (Fase 9) -->
+      <!-- Versiones -->
       <div *ngIf="activeTab === 'versions'" class="tab-panel">
-        <div class="versions-section">
-          <h2>Versiones</h2>
-          <p>El runtime usa la versión publicada. Publicá los cambios para que entren en producción.</p>
-          <button (click)="publishVersion()" class="btn btn-primary" [disabled]="isPublishing">{{ isPublishing ? 'Publicando...' : 'Publicar versión actual' }}</button>
-          <div *ngIf="loadingVersions" class="loading-versions">Cargando versiones...</div>
-          <div *ngIf="!loadingVersions && versions.length > 0" class="versions-list">
-            <div *ngFor="let v of versions" class="version-row">
-              <span>v{{ v.versionNumber }}</span>
-              <span class="version-status">{{ v.status }}</span>
-              <span>{{ v.createdAt | date:'short' }}</span>
-              <button (click)="useVersion(v.id)" class="btn btn-sm btn-secondary">Usar esta versión</button>
+        <div class="card info-general-card">
+          <div class="card-header">
+            <h2 class="card-title">Versiones</h2>
+            <p class="card-desc">El runtime usa la versión publicada. Publicá los cambios para que entren en producción.</p>
+          </div>
+          <div class="card-body">
+            <div class="versions-actions">
+              <button (click)="publishVersion()" class="btn btn-primary" [disabled]="isPublishing">
+                <span *ngIf="!isPublishing">Publicar versión actual</span>
+                <span *ngIf="isPublishing">Publicando...</span>
+              </button>
+            </div>
+            <div *ngIf="loadingVersions" class="panel-loading">
+              <app-loading-spinner size="md" />
+              <span>Cargando versiones...</span>
+            </div>
+            <div *ngIf="!loadingVersions && versions.length > 0" class="versions-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Versión</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let v of versions">
+                    <td><strong>v{{ v.versionNumber }}</strong></td>
+                    <td><span class="badge version-status-badge" [class.version-status-badge--published]="v.status === 'PUBLISHED'">{{ v.status | versionStatusLabel }}</span></td>
+                    <td>{{ v.createdAt | date:'short' }}</td>
+                    <td>
+                      <button (click)="useVersion(v.id)" class="btn btn-sm btn-secondary">Usar esta versión</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div *ngIf="!loadingVersions && versions.length === 0" class="state-empty state-empty--inline">
+              <svg class="state-empty__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+                <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+                <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+              </svg>
+              <h3 class="empty-state__title">Sin versiones publicadas</h3>
+              <p class="empty-state__p">Publicá una versión desde el botón de arriba para que el bot use los cambios en producción.</p>
             </div>
           </div>
-          <div *ngIf="!loadingVersions && versions.length === 0" class="no-versions">Aún no hay versiones publicadas.</div>
         </div>
+      </div>
+
+      <!-- Conocimiento (RAG) -->
+      <div *ngIf="activeTab === 'knowledge'" class="tab-panel">
+        <div class="card info-general-card knowledge-card">
+          <div class="card-header">
+            <h2 class="card-title">Agregar conocimiento</h2>
+            <p class="card-desc">El bot usará este texto como base para responder. Agregá fragmentos y se indexarán automáticamente.</p>
+          </div>
+          <div class="card-body">
+            <div class="knowledge-form">
+              <label class="form-label" for="knowledge-textarea">Texto para el bot</label>
+              <textarea id="knowledge-textarea" [(ngModel)]="addKnowledgeText" placeholder="Pegá o escribí el texto que querés que el bot conozca..." rows="5" class="form-input form-input--textarea"></textarea>
+              <button (click)="addKnowledge()" class="btn btn-primary" [disabled]="!canAddKnowledge">{{ addKnowledgeButtonLabel }}</button>
+            </div>
+          </div>
+        </div>
+        <div class="card info-general-card knowledge-list-card">
+          <div class="card-header">
+            <h2 class="card-title">Fragmentos de conocimiento</h2>
+            <p class="card-desc">Fragmentos indexados que el bot puede usar en las respuestas.</p>
+          </div>
+          <div class="card-body">
+            <div *ngIf="loadingChunks" class="panel-loading">
+              <app-loading-spinner size="md" />
+              <span>Cargando fragmentos...</span>
+            </div>
+            <div *ngIf="!loadingChunks && chunks.length === 0" class="state-empty state-empty--inline">
+              <svg class="state-empty__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                <path d="M8 7h8"/><path d="M8 11h8"/>
+              </svg>
+              <h3 class="empty-state__title">Sin fragmentos aún</h3>
+              <p class="empty-state__p">Agregá texto en el bloque de arriba y hacé clic en "Agregar conocimiento" para crear el primer fragmento.</p>
+            </div>
+            <div *ngIf="!loadingChunks && chunks.length > 0" class="chunks-list">
+              <div *ngFor="let c of chunks" class="chunk-row">
+                <p class="chunk-preview">{{ c.preview }}</p>
+                <button (click)="deleteChunk(c.id)" class="btn btn-sm btn-danger btn-with-icon">
+                  <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                  <span>Eliminar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       </div>
     </div>
   </div>

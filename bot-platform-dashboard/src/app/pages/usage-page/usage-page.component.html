@@ -1,32 +1,69 @@
-<div class="usage-page pages-common">
+<div class="page-shell usage-page">
   <header class="page-header">
-    <h1 class="page-title">Uso y limites</h1>
-    <p class="page-subtitle">Consumo de mensajes y bots segun tu plan</p>
+    <div>
+      <h1 class="page-title">Uso y límites</h1>
+      <p class="page-subtitle">Consumo de mensajes y bots según tu plan</p>
+    </div>
   </header>
 
-  <div *ngIf="isLoading" class="loading">
+  <div *ngIf="isLoading" class="state-loading">
     <app-skeleton-blocks variant="cards" />
   </div>
 
-  <div *ngIf="!isLoading && errorMessage" class="state state--error">
+  <div *ngIf="!isLoading && errorMessage" class="state-error">
     <p>{{ errorMessage }}</p>
-    <button (click)="loadUsage()" class="btn btn-secondary">Reintentar</button>
+    <button type="button" (click)="loadUsage()" class="btn btn-secondary">Reintentar</button>
   </div>
 
   <div *ngIf="!isLoading && usage" class="usage-cards">
     <div class="usage-card">
       <h3>Mensajes este periodo</h3>
-      <p class="usage-value">{{ usage.currentCount }} / {{ usage.messageLimit === -1 ? 'Ilimitado' : usage.messageLimit }}</p>
+      <p class="usage-value">{{ usage.currentCount }} / {{ messageLimitLabel(usage.messageLimit) }}</p>
       <div class="progress-bar"><div class="progress-fill" [style.width.%]="messagePercent"></div></div>
       <p *ngIf="isNearLimit" class="usage-warning">Te acercas al 80% del limite.</p>
     </div>
     <div class="usage-card">
       <h3>Bots</h3>
-      <p class="usage-value">{{ usage.botCount }} / {{ usage.botLimit === -1 ? 'Ilimitado' : usage.botLimit }}</p>
+      <p class="usage-value">{{ usage.botCount }} / {{ messageLimitLabel(usage.botLimit) }}</p>
     </div>
     <div class="usage-card">
       <h3>Plan actual</h3>
-      <p class="usage-value">{{ usage.plan }}</p>
+      <p class="usage-value">{{ usage.plan | planLabel }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && usage" class="usage-breakdown">
+    <h2 class="section-title section-title--spaced">Desglose</h2>
+    <div *ngIf="usage.byBot?.length" class="usage-table-wrap">
+      <h3>Por bot</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>Bot</th><th>Mensajes</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of usage.byBot">
+            <td>{{ row.botId }}</td>
+            <td>{{ row.messages }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="usage.byApiKey?.length" class="usage-table-wrap">
+      <h3>Por API Key</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>API Key</th><th>Llamadas</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of usage.byApiKey">
+            <td>{{ row.keyId }}</td>
+            <td>{{ row.calls }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="hasNoBreakdown" class="empty-state empty-state--small">
+      <p>No hay desglose disponible para este periodo.</p>
     </div>
   </div>
 </div>

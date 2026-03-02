@@ -1,4 +1,4 @@
-<div class="analytics-page">
+<div class="page-shell analytics-page">
   <header class="page-header">
     <div>
       <h1 class="page-title">Analytics</h1>
@@ -9,7 +9,7 @@
   <!-- Uso general -->
   <section class="section">
     <h2 class="section__title">Uso este mes</h2>
-    <div *ngIf="isLoadingUsage" class="state state--loading state--skeleton">
+    <div *ngIf="isLoadingUsage" class="state-loading">
       <app-skeleton-blocks variant="default" />
     </div>
     <div *ngIf="!isLoadingUsage && usage" class="usage-card">
@@ -28,19 +28,19 @@
         <span class="usage-card__value">{{ usage.activeBots }}</span>
       </div>
     </div>
-    <div *ngIf="!isLoadingUsage && !usage" class="state state--empty">
-      <p>No hay datos de uso disponibles.</p>
+    <div *ngIf="!isLoadingUsage && !usage" class="state-empty">
+      <p class="empty-state__p">No hay datos de uso disponibles.</p>
     </div>
   </section>
 
   <!-- Uso por bot -->
   <section class="section">
     <h2 class="section__title">Mensajes por bot</h2>
-    <div *ngIf="isLoadingBots" class="state state--loading state--skeleton">
+    <div *ngIf="isLoadingBots" class="state-loading">
       <app-skeleton-blocks variant="table" [tableRows]="[1,2,3,4]" />
     </div>
-    <div *ngIf="!isLoadingBots && botsForView.length === 0" class="state state--empty">
-      <p>Aún no hay actividad por bot. Los mensajes aparecerán cuando uses tus bots.</p>
+    <div *ngIf="!isLoadingBots && botsForView.length === 0" class="state-empty">
+      <p class="empty-state__p">Aún no hay actividad por bot. Los mensajes aparecerán cuando uses tus bots.</p>
     </div>
     <div *ngIf="!isLoadingBots && botsForView.length > 0" class="table-wrap">
       <table class="analytics-table">
@@ -57,7 +57,7 @@
             <td>
               <a [routerLink]="['/bots', b.botId]" class="link-bot">{{ b.name }}</a>
             </td>
-            <td><span class="badge badge--type">{{ b.type }}</span></td>
+            <td><span class="badge badge--type">{{ b.type | botTypeLabel }}</span></td>
             <td>
               <span class="status-dot" [class.status-dot--active]="b.active" [class.status-dot--inactive]="!b.active">
                 {{ b.statusLabel }}

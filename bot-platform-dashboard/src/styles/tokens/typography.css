@@ -1,0 +1,26 @@
+/**
+ * Design token: Typography
+ * Font family, sizes, weights, line-heights
+ */
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.0625rem;
+
+  --heading-h1: 1.5rem;
+  --heading-h2: 1.25rem;
+  --heading-h3: 1.125rem;
+  --heading-h4: 1rem;
+
+  --line-height-tight: 1.35;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+
+  /* Page/section (semantic aliases) */
+  --page-title-size: var(--heading-h1);
+  --section-title-size: var(--heading-h3);
+}

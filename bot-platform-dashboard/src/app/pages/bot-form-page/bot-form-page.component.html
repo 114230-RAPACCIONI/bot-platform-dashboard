@@ -1,12 +1,14 @@
-<div class="bot-form-page">
+<div class="page-shell bot-form-page">
   <header class="page-header">
-    <h1 class="page-title">{{ isEditMode ? 'Editar Bot' : 'Crear Bot' }}</h1>
-    <p class="page-subtitle">
-      {{ isEditMode ? 'Actualizá la configuración de tu bot.' : 'Configurá nombre, tipo y comportamiento en pocos pasos.' }}
-    </p>
+    <div>
+      <h1 class="page-title">{{ isEditMode ? 'Editar Bot' : 'Crear Bot' }}</h1>
+      <p class="page-subtitle">
+        {{ isEditMode ? 'Actualizá la configuración de tu bot.' : 'Configurá nombre, tipo y comportamiento en pocos pasos.' }}
+      </p>
+    </div>
   </header>
 
-  <div *ngIf="isEditMode && isInitialLoading" class="state state--loading">
+  <div *ngIf="isEditMode && isInitialLoading" class="state-loading">
     <app-loading-spinner size="lg" />
     <span>Cargando bot...</span>
   </div>
@@ -154,6 +156,18 @@
                 <option value="gpt-4-turbo">gpt-4-turbo</option>
               </select>
             </div>
+          </div>
+          <div class="form-group form-group--inline">
+            <label class="form-checkbox">
+              <input type="checkbox" formControlName="ragEnabled" />
+              <span class="form-checkbox__box"></span>
+              <span class="form-checkbox__label">Activar RAG (base de conocimiento)</span>
+            </label>
+          </div>
+          <div class="form-group" *ngIf="botForm.get('ragEnabled')?.value">
+            <label for="ragTopK" class="form-label">Top K (fragmentos a inyectar)</label>
+            <input type="number" id="ragTopK" formControlName="ragTopK" class="form-input" min="1" max="20" />
+            <div *ngIf="botForm.get('ragTopK')?.invalid && botForm.get('ragTopK')?.touched" class="form-error">Entre 1 y 20</div>
           </div>
         </div>
       </div>

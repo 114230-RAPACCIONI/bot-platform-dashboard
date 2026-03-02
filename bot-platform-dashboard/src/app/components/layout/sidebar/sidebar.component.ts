@@ -10,8 +10,7 @@ import { PlanLabelPipe } from '../../../pipes/plan-label.pipe';
   selector: 'app-sidebar',
   standalone: true,
   imports: [RouterModule, CommonModule, PlanLabelPipe],
-  templateUrl: './sidebar.component.html',
-  styleUrl: './sidebar.component.css'
+  templateUrl: './sidebar.component.html'
 })
 export class SidebarComponent implements OnInit, OnDestroy {
   currentPlan: SubscriptionPlan = SubscriptionPlan.FREE;

@@ -1,20 +1,20 @@
-<div class="webhooks-page pages-common">
+<div class="page-shell webhooks-page">
   <header class="page-header">
     <div>
       <h1 class="page-title">Webhooks</h1>
       <p class="page-subtitle">Configurá endpoints para recibir eventos en tiempo real</p>
     </div>
-    <button (click)="openCreateModal()" class="btn btn-primary">Crear webhook</button>
+    <button type="button" (click)="openCreateModal()" class="btn btn-primary">Crear webhook</button>
   </header>
 
-  <div *ngIf="isLoading" class="loading">
+  <div *ngIf="isLoading" class="state-loading">
     <app-skeleton-blocks variant="list" />
   </div>
 
-  <div *ngIf="!isLoading && webhooks.length === 0" class="empty-state">
+  <div *ngIf="!isLoading && webhooks.length === 0" class="state-empty">
     <h3 class="empty-state__title">Sin webhooks</h3>
     <p class="empty-state__p">Creá un webhook para recibir eventos.</p>
-    <button (click)="openCreateModal()" class="btn btn-primary">Crear webhook</button>
+    <button type="button" (click)="openCreateModal()" class="btn btn-primary">Crear webhook</button>
   </div>
 
   <div *ngIf="!isLoading && webhooks.length > 0" class="webhook-list">
@@ -68,11 +68,19 @@
       <div *ngIf="!loadingDeliveries && deliveries.length === 0" class="empty-state empty-state--small">Sin entregas recientes</div>
       <div *ngIf="!loadingDeliveries && deliveries.length > 0" class="deliveries-table">
         <div *ngFor="let d of deliveries" class="delivery-row">
-          <span>{{ d.deliveredAt | date:'short' }}</span>
+          <span>{{ getDeliveryDate(d) ? (getDeliveryDate(d) | date:'short') : '-' }}</span>
           <span>{{ d.eventType }}</span>
-          <span [class.status-ok]="d.status === 'DELIVERED'" [class.status-fail]="d.status !== 'DELIVERED'">{{ d.status }}</span>
+          <span [class.status-ok]="d.status === 'SENT'" [class.status-fail]="d.status === 'FAILED'">{{ d.status | deliveryStatusLabel }}</span>
           <span>{{ d.responseCode ?? '-' }}</span>
+          <span *ngIf="d.status === 'FAILED'">
+            <button type="button" class="btn btn-sm btn-secondary" (click)="requestRetry(d)" [disabled]="isRetrying(d)">Reintentar</button>
+          </span>
         </div>
+      </div>
+      <div *ngIf="confirmRetryDelivery" class="modal-actions modal-actions--top">
+        <p>¿Reintentar envío de esta entrega?</p>
+        <button type="button" (click)="cancelRetry()" class="btn btn-secondary">Cancelar</button>
+        <button type="button" (click)="confirmRetry()" class="btn btn-primary" [disabled]="isRetryConfirmDisabled">{{ retryConfirmButtonLabel }}</button>
       </div>
       <button type="button" (click)="closeDeliveries()" class="btn btn-secondary">Cerrar</button>
     </div>

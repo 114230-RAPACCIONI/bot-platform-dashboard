@@ -21,6 +21,8 @@ export interface WebhookDelivery {
   eventType: string;
   status: string;
   responseCode?: number;
-  deliveredAt: string;
+  createdAt?: string;
+  sentAt?: string;
+  deliveredAt?: string;
   errorMessage?: string;
 }

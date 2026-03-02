@@ -7,6 +7,8 @@ import { NotificationService } from '../../services/notification.service';
 import { WebhookEndpoint, CreateWebhookRequest, WebhookDelivery } from '../../models/webhook.model';
 import { getErrorMessage } from '../../utils/error.utils';
 import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
+import { DeliveryStatusLabelPipe } from '../../pipes/delivery-status-label.pipe';
+
 const EVENT_OPTIONS: Array<'message_processed' | 'conversation_closed' | 'limit_reached'> = [
   'message_processed',
   'conversation_closed',
@@ -16,7 +18,7 @@ const EVENT_OPTIONS: Array<'message_processed' | 'conversation_closed' | 'limit_
 @Component({
   selector: 'app-webhooks-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, ReactiveFormsModule, DatePipe, SkeletonBlocksComponent],
+  imports: [RouterModule, CommonModule, ReactiveFormsModule, DatePipe, SkeletonBlocksComponent, DeliveryStatusLabelPipe],
   templateUrl: './webhooks-page.component.html',
   styleUrl: './webhooks-page.component.css'
 })
@@ -31,6 +33,8 @@ export class WebhooksPageComponent implements OnInit {
   deliveriesFor: WebhookEndpoint | null = null;
   deliveries: WebhookDelivery[] = [];
   loadingDeliveries = false;
+  retryingDeliveryId: number | null = null;
+  confirmRetryDelivery: WebhookDelivery | null = null;
 
   eventOptions = EVENT_OPTIONS;
 
@@ -153,9 +157,59 @@ export class WebhooksPageComponent implements OnInit {
 
   closeDeliveries(): void {
     this.deliveriesFor = null;
+    this.confirmRetryDelivery = null;
+  }
+
+  requestRetry(d: WebhookDelivery): void {
+    this.confirmRetryDelivery = d;
+  }
+
+  cancelRetry(): void {
+    this.confirmRetryDelivery = null;
+  }
+
+  confirmRetry(): void {
+    const d = this.confirmRetryDelivery;
+    if (!d || !this.deliveriesFor) return;
+    this.retryingDeliveryId = d.id;
+    this.webhookService.retryDelivery(d.id).subscribe({
+      next: () => {
+        this.notification.success('Reintento programado');
+        this.confirmRetryDelivery = null;
+        this.retryingDeliveryId = null;
+        this.loadDeliveriesAgain();
+      },
+      error: (err) => {
+        this.notification.error(getErrorMessage(err, 'Error al reintentar'));
+        this.retryingDeliveryId = null;
+      }
+    });
+  }
+
+  private loadDeliveriesAgain(): void {
+    if (!this.deliveriesFor) return;
+    this.webhookService.getDeliveries(this.deliveriesFor.id).subscribe({
+      next: (list) => { this.deliveries = list; }
+    });
   }
 
   get deleteMessage(): string {
     return this.deleteTarget ? '¿Eliminar este webhook? La URL dejará de recibir eventos.' : '';
+  }
+
+  isRetrying(d: WebhookDelivery): boolean {
+    return this.retryingDeliveryId === d.id;
+  }
+
+  get retryConfirmButtonLabel(): string {
+    return this.retryingDeliveryId !== null ? 'Enviando...' : 'Reintentar';
+  }
+
+  get isRetryConfirmDisabled(): boolean {
+    return this.retryingDeliveryId !== null;
+  }
+
+  getDeliveryDate(d: WebhookDelivery): string | undefined {
+    return d.sentAt ?? d.createdAt;
   }
 }

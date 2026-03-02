@@ -10,8 +10,7 @@ import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
   selector: 'app-header',
   standalone: true,
   imports: [RouterModule, CommonModule, BreadcrumbComponent],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
+  templateUrl: './header.component.html'
 })
 export class HeaderComponent implements OnInit {
   isUserMenuOpen = false;

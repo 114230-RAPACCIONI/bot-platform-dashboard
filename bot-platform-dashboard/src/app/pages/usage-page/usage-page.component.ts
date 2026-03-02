@@ -5,11 +5,12 @@ import { SubscriptionService } from '../../services/subscription.service';
 import { NotificationService } from '../../services/notification.service';
 import { getErrorMessage } from '../../utils/error.utils';
 import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
+import { PlanLabelPipe } from '../../pipes/plan-label.pipe';
 
 @Component({
   selector: 'app-usage-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, SkeletonBlocksComponent],
+  imports: [RouterModule, CommonModule, SkeletonBlocksComponent, PlanLabelPipe],
   templateUrl: './usage-page.component.html',
   styleUrl: './usage-page.component.css'
 })
@@ -21,6 +22,8 @@ export class UsagePageComponent implements OnInit {
     botLimit: number;
     usagePercentage: number;
     plan: string;
+    byBot?: Array<{ botId: string; messages: number }>;
+    byApiKey?: Array<{ keyId: string; calls: number }>;
   } | null = null;
   isLoading = true;
   errorMessage = '';
@@ -56,5 +59,16 @@ export class UsagePageComponent implements OnInit {
 
   get isNearLimit(): boolean {
     return (this.usage?.usagePercentage ?? 0) >= 80;
+  }
+
+  get hasNoBreakdown(): boolean {
+    if (!this.usage) return true;
+    const byBot = this.usage.byBot?.length ?? 0;
+    const byApiKey = this.usage.byApiKey?.length ?? 0;
+    return byBot === 0 && byApiKey === 0;
+  }
+
+  messageLimitLabel(limit: number): string {
+    return limit === -1 ? 'Ilimitado' : String(limit);
   }
 }

@@ -1,0 +1,99 @@
+/**
+ * Buttons: alineados con landing/settings (primary con sombra, secondary con borde).
+ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-xl);
+  min-height: 40px;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-dark);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.btn-secondary {
+  background: var(--surface-card);
+  color: var(--gray-700);
+  border-color: var(--gray-300);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--gray-50);
+  border-color: var(--gray-400);
+}
+
+.btn-danger {
+  background: var(--btn-danger-bg);
+  color: var(--btn-danger-text);
+  border-color: var(--btn-danger-border);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--error-light);
+  border-color: var(--btn-danger-border);
+}
+
+.btn-success {
+  background: var(--btn-success-bg);
+  color: var(--btn-success-text);
+  border-color: var(--btn-success-border);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: var(--success-light);
+  border-color: var(--btn-success-border);
+}
+
+.btn-warning {
+  background: var(--btn-warning-bg);
+  color: var(--btn-warning-text);
+  border-color: var(--btn-warning-border);
+}
+
+.btn-warning:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: var(--primary-dark);
+  color: var(--primary-dark);
+}
+
+.btn-sm {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  min-height: 32px;
+  font-size: var(--text-xs);
+}
+
+.btn-with-spinner {
+  gap: var(--spacing-sm);
+}
+
+.btn-with-icon {
+  gap: var(--spacing-sm);
+}
+
+.btn-icon {
+  flex-shrink: 0;
+  color: currentColor;
+}

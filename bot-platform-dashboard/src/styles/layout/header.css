@@ -1,11 +1,16 @@
 .header {
+  flex-shrink: 0;
+  min-height: var(--header-height);
+  width: 100%;
   background: var(--surface-card);
   border-bottom: 1px solid var(--gray-200);
-  padding: var(--spacing-lg) var(--spacing-3xl);
+  padding: 0 var(--spacing-3xl);
   position: sticky;
   top: 0;
   z-index: 100;
   box-shadow: var(--card-shadow);
+  display: flex;
+  align-items: center;
 }
 
 .header-content {
@@ -13,6 +18,8 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--spacing-lg);
+  width: 100%;
+  min-width: 0;
 }
 
 .header-left {
@@ -20,6 +27,7 @@
   align-items: center;
   gap: var(--spacing-md);
   min-width: 0;
+  flex-shrink: 0;
 }
 
 .header-menu-btn {
@@ -31,29 +39,31 @@
   cursor: pointer;
   border-radius: var(--card-radius);
 }
-.header-menu-btn:hover { background: var(--gray-100); color: var(--gray-800); }
+
+.header-menu-btn:hover {
+  background: var(--gray-100);
+  color: var(--gray-800);
+}
 
 .breadcrumbs { min-width: 0; }
 
 @media (max-width: 768px) {
-  .header-menu-btn { display: flex; align-items: center; justify-content: center; }
+  .header-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 .header-actions {
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
-.notification-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--card-radius);
-  transition: background-color 0.2s;
-}
-
+.notification-btn,
 .theme-toggle {
   background: none;
   border: none;
@@ -65,10 +75,11 @@
   align-items: center;
   justify-content: center;
 }
-.theme-toggle:hover { background-color: var(--gray-100); color: var(--gray-800); }
 
+.theme-toggle:hover,
 .notification-btn:hover {
   background-color: var(--gray-100);
+  color: var(--gray-800);
 }
 
 .user-menu {
@@ -90,7 +101,7 @@
   height: 2.25rem;
   border-radius: 50%;
   background-color: var(--primary);
-  color: white;
+  color: #fff;
   font-weight: 600;
   font-size: var(--text-sm);
 }

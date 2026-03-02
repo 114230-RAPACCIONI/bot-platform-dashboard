@@ -1,0 +1,66 @@
+/**
+ * Dark theme: only variable overrides.
+ * Bordes muy sutiles para evitar "bordes blancos".
+ */
+body.theme-dark {
+  --gray-50: #0f172a;
+  --gray-100: #1e293b;
+  --gray-200: #334155;
+  --gray-300: #475569;
+  --gray-400: #94a3b8;
+  --gray-500: #cbd5e1;
+  --gray-600: #e2e8f0;
+  --gray-700: #e2e8f0;
+  --gray-800: #e2e8f0;
+  --gray-900: #f8fafc;
+  --surface: #0f172a;
+  --surface-card: #1e293b;
+  --border-card: rgba(255, 255, 255, 0.05);
+  --border-input: rgba(255, 255, 255, 0.1);
+  --sidebar-bg: #1e293b;
+  --sidebar-border: rgba(255, 255, 255, 0.05);
+  --sidebar-text: var(--gray-900);
+  --sidebar-text-muted: var(--gray-400);
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.06);
+  --sidebar-active-bg: var(--primary);
+  --sidebar-footer-bg: #334155;
+  --sidebar-plan-text: #cbd5e1;
+  --warning-light: rgba(245, 158, 11, 0.18);
+  --warning-text: #fcd34d;
+  --error-light: rgba(239, 68, 68, 0.2);
+  --error-text: #fca5a5;
+  --success-light: rgba(13, 148, 136, 0.25);
+  --success-text: #5eead4;
+  --btn-danger-border: rgba(248, 113, 113, 0.9);
+  --btn-danger-text: #fca5a5;
+  --btn-success-border: rgba(94, 234, 212, 0.6);
+  --btn-success-text: #5eead4;
+  --btn-warning-border: var(--primary);
+  --btn-warning-text: #a5b4fc;
+
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+/* Bordes sutiles en dark (evitar bordes blancos) */
+body.theme-dark .card,
+body.theme-dark .app-card {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+body.theme-dark .info-block {
+  border-color: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+}
+body.theme-dark .header {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+body.theme-dark .bot-card .bot-meta {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Banner de límite (Mis Bots): más integrado en dark */
+body.theme-dark .limit-banner {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fcd34d;
+}

@@ -13,6 +13,8 @@ export interface BotConfig {
   maxTokens?: number;
   model?: string;
   integrations?: string[];
+  ragEnabled?: boolean;
+  ragTopK?: number;
 }
 
 export interface Bot {

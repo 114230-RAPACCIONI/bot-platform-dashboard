@@ -5,12 +5,13 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractContro
 import { AuthService } from '../../services/auth.service';
 import { NotificationService } from '../../services/notification.service';
 import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { PlanLabelPipe } from '../../pipes/plan-label.pipe';
 import { getErrorMessage } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-register-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent],
+  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent, PlanLabelPipe],
   templateUrl: './register-page.component.html',
   styleUrl: './register-page.component.css'
 })
@@ -46,14 +47,14 @@ export class RegisterPageComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.authService.isAuthenticated()) {
       this.router.navigate(['/dashboard']);
     }
-    
+
     // Leer query param del plan
     this.route.queryParams.subscribe(params => {
       if (params['plan']) {
         this.selectedPlan = params['plan'];
       }
     });
-    
+
     // Forzar fondo oscuro en el body
     this.renderer.setStyle(document.body, 'background-color', '#050508');
     this.renderer.setStyle(document.body, 'color', '#ffffff');
@@ -96,7 +97,7 @@ export class RegisterPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       particles.forEach((particle, i) => {
         particle.x += particle.vx;
         particle.y += particle.vy;
@@ -139,10 +140,10 @@ export class RegisterPageComponent implements OnInit, AfterViewInit, OnDestroy {
   passwordValidator(control: AbstractControl): ValidationErrors | null {
     const value = control.value;
     if (!value) return null;
-    
+
     const hasUpperCase = /[A-Z]/.test(value);
     const hasNumber = /[0-9]/.test(value);
-    
+
     if (!hasUpperCase || !hasNumber) {
       return { passwordRequirements: true };
     }
@@ -152,7 +153,7 @@ export class RegisterPageComponent implements OnInit, AfterViewInit, OnDestroy {
   passwordMatchValidator(group: AbstractControl): ValidationErrors | null {
     const password = group.get('password')?.value;
     const confirmPassword = group.get('confirmPassword')?.value;
-    
+
     if (password && confirmPassword && password !== confirmPassword) {
       return { passwordMismatch: true };
     }

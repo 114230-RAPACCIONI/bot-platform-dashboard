@@ -7,7 +7,6 @@ import { SidebarComponent } from '../sidebar/sidebar.component';
   selector: 'app-main-layout',
   standalone: true,
   imports: [RouterModule, HeaderComponent, SidebarComponent],
-  templateUrl: './main-layout.component.html',
-  styleUrl: './main-layout.component.css'
+  templateUrl: './main-layout.component.html'
 })
 export class MainLayoutComponent {}

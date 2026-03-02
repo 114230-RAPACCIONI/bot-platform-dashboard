@@ -6,11 +6,12 @@ import { NotificationService } from '../../services/notification.service';
 import { Invoice } from '../../models/invoice.model';
 import { getErrorMessage } from '../../utils/error.utils';
 import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
+import { PlanLabelPipe } from '../../pipes/plan-label.pipe';
 
 @Component({
   selector: 'app-invoices-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, DatePipe, SkeletonBlocksComponent],
+  imports: [RouterModule, CommonModule, DatePipe, SkeletonBlocksComponent, PlanLabelPipe],
   templateUrl: './invoices-page.component.html',
   styleUrl: './invoices-page.component.css'
 })
@@ -18,6 +19,7 @@ export class InvoicesPageComponent implements OnInit {
   invoices: Invoice[] = [];
   isLoading = true;
   errorMessage = '';
+  subscription: { nextBillingDate?: string; plan?: string; status?: string } | null = null;
 
   constructor(
     private subscriptionService: SubscriptionService,
@@ -26,6 +28,16 @@ export class InvoicesPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadInvoices();
+    this.subscriptionService.getCurrentSubscription().subscribe({
+      next: (sub) => {
+        this.subscription = {
+          nextBillingDate: sub.nextBillingDate,
+          plan: sub.plan,
+          status: sub.status
+        };
+      },
+      error: () => {}
+    });
   }
 
   loadInvoices(): void {
@@ -54,5 +66,35 @@ export class InvoicesPageComponent implements OnInit {
     if (status === 'PENDING') return 'Pendiente';
     if (status === 'FAILED') return 'Fallida';
     return status;
+  }
+
+  downloadingId: number | null = null;
+
+  isDownloading(inv: Invoice): boolean {
+    return this.downloadingId === inv.id;
+  }
+
+  getDownloadButtonLabel(inv: Invoice): string {
+    return this.isDownloading(inv) ? 'Descargando...' : 'Descargar PDF';
+  }
+
+  downloadPdf(inv: Invoice): void {
+    this.downloadingId = inv.id;
+    this.subscriptionService.getInvoicePdf(inv.id).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `factura-${inv.id}.pdf`;
+        a.click();
+        window.URL.revokeObjectURL(url);
+        this.notification.success('Descarga iniciada');
+        this.downloadingId = null;
+      },
+      error: (err) => {
+        this.notification.error(getErrorMessage(err, 'Error al descargar el PDF'));
+        this.downloadingId = null;
+      }
+    });
   }
 }

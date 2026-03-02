@@ -30,4 +30,8 @@ export class WebhookService {
   getDeliveries(id: number, limit = 20): Observable<WebhookDelivery[]> {
     return this.apiService.get<WebhookDelivery[]>(`/api/webhooks/${id}/deliveries?limit=${limit}`);
   }
+
+  retryDelivery(deliveryId: number): Observable<{ status: string }> {
+    return this.apiService.post<{ status: string }>(`/api/webhooks/deliveries/${deliveryId}/retry`, {});
+  }
 }
