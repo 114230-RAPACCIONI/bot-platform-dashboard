@@ -1,0 +1,74 @@
+<div class="page-shell crm-page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">CRM</h1>
+      <p class="page-subtitle">Contactos y leads de tus conversaciones</p>
+      <p class="page-description">Los contactos se crean cuando se vinculan conversaciones del bot. Acá podés ver contactos, leads y su historial.</p>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button type="button" class="tab" [class.tab--active]="activeTab === 'contacts'" (click)="setTab('contacts')">Contactos</button>
+    <button type="button" class="tab" [class.tab--active]="activeTab === 'leads'" (click)="setTab('leads')">Leads</button>
+  </div>
+
+  <!-- Contactos -->
+  <section *ngIf="activeTab === 'contacts'" class="tab-content">
+    <div *ngIf="isLoadingContacts" class="state-loading">
+      <app-skeleton-blocks variant="list" />
+    </div>
+    <div *ngIf="!isLoadingContacts && errorContacts" class="state-error">
+      <p>{{ errorContacts }}</p>
+      <button type="button" class="btn btn-secondary" (click)="loadContacts()">Reintentar</button>
+    </div>
+    <div *ngIf="!isLoadingContacts && !errorContacts && contacts.length === 0" class="state-empty">
+      <h3 class="empty-state__title">Sin contactos</h3>
+      <p class="empty-state__p">Los contactos aparecen cuando se vinculan conversaciones del bot con un identificador externo.</p>
+    </div>
+    <div *ngIf="!isLoadingContacts && !errorContacts && contacts.length > 0" class="data-section">
+      <div class="card-list">
+        <article *ngFor="let c of contacts" class="card-item">
+          <h3 class="card-item__title">{{ displayContactName(c) }}</h3>
+          <p *ngIf="c.email" class="card-item__meta">{{ c.email }}</p>
+          <p *ngIf="c.botId" class="card-item__meta">Bot: {{ c.botId }}</p>
+          <p class="card-item__date">Creado: {{ c.createdAt | date:'short' }}</p>
+        </article>
+      </div>
+      <div *ngIf="contactsTotalPages > 1" class="pagination">
+        <button type="button" class="btn btn-sm" (click)="goToContactsPage(contactsPageNumber - 1)" [disabled]="contactsPageNumber <= 0">Anterior</button>
+        <span>Página {{ contactsPageNumber + 1 }} de {{ contactsTotalPages }}</span>
+        <button type="button" class="btn btn-sm" (click)="goToContactsPage(contactsPageNumber + 1)" [disabled]="contactsPageNumber >= contactsTotalPages - 1">Siguiente</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leads -->
+  <section *ngIf="activeTab === 'leads'" class="tab-content">
+    <div *ngIf="isLoadingLeads" class="state-loading">
+      <app-skeleton-blocks variant="list" />
+    </div>
+    <div *ngIf="!isLoadingLeads && errorLeads" class="state-error">
+      <p>{{ errorLeads }}</p>
+      <button type="button" class="btn btn-secondary" (click)="loadLeads()">Reintentar</button>
+    </div>
+    <div *ngIf="!isLoadingLeads && !errorLeads && leads.length === 0" class="state-empty">
+      <h3 class="empty-state__title">Sin leads</h3>
+      <p class="empty-state__p">Los leads se crean desde contactos o mediante automatizaciones (por ejemplo, cuando el bot responde).</p>
+    </div>
+    <div *ngIf="!isLoadingLeads && !errorLeads && leads.length > 0" class="data-section">
+      <div class="card-list">
+        <article *ngFor="let l of leads" class="card-item">
+          <h3 class="card-item__title">Lead #{{ l.id }}</h3>
+          <p *ngIf="l.stage" class="card-item__meta">Etapa: {{ l.stage }}</p>
+          <p *ngIf="l.source" class="card-item__meta">Origen: {{ l.source }}</p>
+          <p class="card-item__date">Creado: {{ l.createdAt | date:'short' }}</p>
+        </article>
+      </div>
+      <div *ngIf="leadsTotalPages > 1" class="pagination">
+        <button type="button" class="btn btn-sm" (click)="goToLeadsPage(leadsPageNumber - 1)" [disabled]="leadsPageNumber <= 0">Anterior</button>
+        <span>Página {{ leadsPageNumber + 1 }} de {{ leadsTotalPages }}</span>
+        <button type="button" class="btn btn-sm" (click)="goToLeadsPage(leadsPageNumber + 1)" [disabled]="leadsPageNumber >= leadsTotalPages - 1">Siguiente</button>
+      </div>
+    </div>
+  </section>
+</div>

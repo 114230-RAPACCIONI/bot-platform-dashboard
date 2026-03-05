@@ -1,0 +1,110 @@
+<div class="page-shell integrations-page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Integraciones</h1>
+      <p class="page-subtitle">Conectá Zapier u otros sistemas para recibir eventos de la plataforma</p>
+    </div>
+    <button type="button" (click)="openCreateModal()" class="btn btn-primary">Conectar integración</button>
+  </header>
+
+  <div *ngIf="isLoading" class="state-loading">
+    <app-skeleton-blocks variant="list" />
+  </div>
+
+  <div *ngIf="!isLoading && integrations.length === 0" class="state-empty">
+    <h3 class="empty-state__title">Sin integraciones</h3>
+    <p class="empty-state__p">Conectá Zapier con la URL de tu Zap para recibir mensajes, conversaciones y otros eventos.</p>
+    <button type="button" (click)="openCreateModal()" class="btn btn-primary">Conectar Zapier</button>
+  </div>
+
+  <div *ngIf="!isLoading && integrations.length > 0" class="integration-list">
+    <div *ngFor="let i of integrations" class="integration-card">
+      <div class="integration-card__main">
+        <span class="integration-card__type">{{ getIntegrationLabel(i.type) }}</span>
+        <span class="integration-card__name" *ngIf="i.name">{{ i.name }}</span>
+        <span class="integration-card__status" [class.active]="i.active">{{ i.active ? 'Activo' : 'Inactivo' }}</span>
+      </div>
+      <div class="integration-card__config" *ngIf="i.configMasked">
+        <span class="integration-card__url">{{ i.configMasked }}</span>
+      </div>
+      <div class="integration-card__events">
+        <span *ngFor="let e of getEventsFromConfig(i.configMasked)" class="badge badge--event">{{ e }}</span>
+      </div>
+      <div class="integration-card__meta">Creado: {{ i.createdAt | date:'short' }}</div>
+      <div class="integration-card__actions">
+        <button (click)="openEditModal(i)" class="btn btn-sm btn-secondary">Editar</button>
+        <button (click)="openDeleteModal(i)" class="btn btn-sm btn-danger">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal crear integración (Zapier) -->
+  <div *ngIf="showCreateModal" class="modal-overlay" (click)="closeCreateModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2 class="modal-title">Conectar Zapier</h2>
+      <p class="modal-desc">En Zapier, creá un Zap que comience con <strong>Webhooks by Zapier → Catch Hook</strong> y pegá la URL aquí.</p>
+      <form [formGroup]="createForm" (ngSubmit)="onCreate()" class="modal-form">
+        <div class="form-group">
+          <label for="int-name">Nombre (opcional)</label>
+          <input id="int-name" formControlName="name" class="form-input" placeholder="Ej. Mi Zap ventas" />
+        </div>
+        <div class="form-group">
+          <label for="int-url">URL del webhook</label>
+          <input id="int-url" formControlName="url" class="form-input" placeholder="https://hooks.zapier.com/hooks/catch/..." />
+        </div>
+        <div class="form-group">
+          <label for="int-secret">Secret (opcional, para firma HMAC)</label>
+          <input id="int-secret" type="password" formControlName="secret" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Eventos a enviar</label>
+          <div class="checkbox-group">
+            <label *ngFor="let ev of eventOptions" class="checkbox-label">
+              <input type="checkbox" [checked]="createForm.get('events')?.value?.includes(ev)" (change)="toggleCreateEvent(ev)" />
+              {{ ev }}
+            </label>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" (click)="closeCreateModal()" class="btn btn-secondary" [disabled]="isCreating">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="createForm.invalid || isCreating">Conectar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal editar -->
+  <div *ngIf="editTarget" class="modal-overlay" (click)="closeEditModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2 class="modal-title">Editar integración</h2>
+      <form [formGroup]="editForm" (ngSubmit)="onUpdate()" class="modal-form">
+        <div class="form-group">
+          <label for="edit-name">Nombre</label>
+          <input id="edit-name" formControlName="name" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="active" />
+            Activo (recibe eventos)
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" (click)="closeEditModal()" class="btn btn-secondary" [disabled]="isUpdating">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="isUpdating">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal eliminar -->
+  <div *ngIf="deleteTarget" class="modal-overlay" (click)="closeDeleteModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2 class="modal-title">Eliminar integración</h2>
+      <p>{{ deleteMessage }}</p>
+      <div class="modal-actions">
+        <button type="button" (click)="closeDeleteModal()" class="btn btn-secondary" [disabled]="isDeleting">Cancelar</button>
+        <button type="button" (click)="confirmDelete()" class="btn btn-danger" [disabled]="isDeleting">{{ isDeleting ? 'Eliminando...' : 'Eliminar' }}</button>
+      </div>
+    </div>
+  </div>
+</div>

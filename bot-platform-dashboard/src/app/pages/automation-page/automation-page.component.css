@@ -1,0 +1,84 @@
+.page-description {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  margin-top: var(--spacing-xs);
+  max-width: 560px;
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.rule-card {
+  padding: var(--spacing-lg);
+  background: var(--surface-card);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border-card);
+}
+
+.rule-card__main {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.rule-card__name {
+  font-size: var(--text-base);
+  margin: 0;
+}
+
+.rule-card__badge {
+  font-size: var(--text-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background: var(--gray-200);
+  color: var(--gray-600);
+}
+
+.rule-card__badge--active {
+  background: var(--success-light);
+  color: var(--success-text);
+}
+
+.rule-card__trigger {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  margin: var(--spacing-sm) 0 0 0;
+}
+
+.rule-card__meta {
+  font-size: var(--text-xs);
+  color: var(--gray-500);
+  margin: var(--spacing-xs) 0 0 0;
+}
+
+.rule-card__actions {
+  margin-top: var(--spacing-md);
+}
+
+.form-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.checkbox-group {
+  margin-top: var(--spacing-sm);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.form-hint {
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+  margin-top: var(--spacing-xs);
+  display: block;
+}

@@ -105,9 +105,24 @@ export const routes: Routes = [
           import('./pages/webhooks-page/webhooks-page.component').then(m => m.WebhooksPageComponent)
       },
       {
+        path: 'integrations',
+        loadComponent: () =>
+          import('./pages/integrations-page/integrations-page.component').then(m => m.IntegrationsPageComponent)
+      },
+      {
         path: 'audit',
         loadComponent: () =>
           import('./pages/audit-page/audit-page.component').then(m => m.AuditPageComponent)
+      },
+      {
+        path: 'crm',
+        loadComponent: () =>
+          import('./pages/crm-page/crm-page.component').then(m => m.CrmPageComponent)
+      },
+      {
+        path: 'automation',
+        loadComponent: () =>
+          import('./pages/automation-page/automation-page.component').then(m => m.AutomationPageComponent)
       },
       {
         path: 'settings',

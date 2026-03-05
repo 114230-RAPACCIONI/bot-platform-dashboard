@@ -6,6 +6,7 @@ import { WebhookService } from '../../services/webhook.service';
 import { NotificationService } from '../../services/notification.service';
 import { WebhookEndpoint, CreateWebhookRequest, WebhookDelivery } from '../../models/webhook.model';
 import { getErrorMessage } from '../../utils/error.utils';
+import { getWebhookEventLabel } from '../../constants/labels';
 import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
 import { DeliveryStatusLabelPipe } from '../../pipes/delivery-status-label.pipe';
 
@@ -211,5 +212,10 @@ export class WebhooksPageComponent implements OnInit {
 
   getDeliveryDate(d: WebhookDelivery): string | undefined {
     return d.sentAt ?? d.createdAt;
+  }
+
+  /** User-friendly label for webhook event type (non-technical). */
+  getEventLabel(eventType: string): string {
+    return getWebhookEventLabel(eventType);
   }
 }

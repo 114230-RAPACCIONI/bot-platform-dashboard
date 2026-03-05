@@ -1,0 +1,103 @@
+/* Integraciones page — reutiliza page-shell, modal, btn de global */
+
+.state-loading {
+  padding: var(--spacing-xl);
+}
+
+.integration-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.integration-card {
+  padding: var(--spacing-lg);
+  background: var(--surface-card);
+  border-radius: var(--card-radius);
+  border: 1px solid var(--border-card);
+}
+
+.integration-card__main {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.integration-card__type {
+  font-weight: 600;
+  font-size: var(--text-base);
+}
+
+.integration-card__name {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+
+.integration-card__status {
+  font-size: var(--text-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+}
+
+.integration-card__status.active {
+  background: var(--success-light);
+  color: var(--success-text);
+}
+
+.integration-card__config {
+  margin-top: var(--spacing-sm);
+}
+
+.integration-card__url {
+  font-family: monospace;
+  font-size: var(--text-sm);
+  word-break: break-all;
+  color: var(--gray-600);
+}
+
+.integration-card__events {
+  margin-top: var(--spacing-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.integration-card__meta {
+  margin-top: var(--spacing-sm);
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+
+.integration-card__actions {
+  margin-top: var(--spacing-md);
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.modal-desc {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  margin-bottom: var(--spacing-md);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.badge--event {
+  font-size: var(--text-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--gray-100);
+  border-radius: var(--radius-sm);
+}

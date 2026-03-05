@@ -41,6 +41,17 @@ export const LABELS_VERSION_STATUS: Record<string, string> = {
   FAILED: 'Fallida',
 };
 
+/** Etiquetas para tipos de evento de webhook (UI orientada a usuario no técnico). */
+export const LABELS_WEBHOOK_EVENT: Record<string, string> = {
+  message_processed: 'Mensaje respondido',
+  conversation_closed: 'Conversación cerrada',
+  limit_reached: 'Límite de mensajes alcanzado',
+  plan_upgraded: 'Plan actualizado',
+  bot_published: 'Bot publicado',
+  bot_version_rollback: 'Versión de bot revertida',
+  payment_failed: 'Pago fallido',
+};
+
 export function getBotTypeLabel(value: string): string {
   return LABELS_BOT_TYPE[value] ?? value;
 }
@@ -59,4 +70,8 @@ export function getDeliveryStatusLabel(value: string): string {
 
 export function getVersionStatusLabel(value: string): string {
   return LABELS_VERSION_STATUS[value] ?? value;
+}
+
+export function getWebhookEventLabel(value: string): string {
+  return LABELS_WEBHOOK_EVENT[value] ?? value;
 }

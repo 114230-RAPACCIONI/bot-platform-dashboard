@@ -1,5 +1,19 @@
 /* Webhooks page: only page-specific. Page shell, states, modal, btn from global. */
 
+.page-description {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  margin-top: var(--spacing-xs);
+  max-width: 560px;
+}
+
+.form-hint {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+  margin-top: var(--spacing-xs);
+}
+
 .state-loading {
   padding: var(--spacing-xl);
 }
