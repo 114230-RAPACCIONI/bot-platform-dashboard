@@ -18,6 +18,8 @@ export interface AuthResponse {
   emailVerified: boolean;
   /** Solo en registro; para que el monolito cree suscripción y envíe email */
   verificationToken?: string;
+  /** Si true, el usuario puede acceder al panel de super admin (/admin). */
+  superAdmin?: boolean;
 }
 
 export interface RegisterRequest {

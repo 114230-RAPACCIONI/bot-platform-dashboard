@@ -50,6 +50,8 @@
             <th>Tipo</th>
             <th>Estado</th>
             <th class="col-num">Mensajes este mes</th>
+            <th class="col-num">Latencia (ms)</th>
+            <th>Top intents</th>
           </tr>
         </thead>
         <tbody>
@@ -64,6 +66,8 @@
               </span>
             </td>
             <td class="col-num">{{ b.messagesThisMonth }}</td>
+            <td class="col-num">{{ b.avgLatencyMs ?? '-' }}</td>
+            <td><span class="intents-list">{{ (b.topIntents || []).join(', ') || '-' }}</span></td>
           </tr>
         </tbody>
       </table>

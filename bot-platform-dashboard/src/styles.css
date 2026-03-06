@@ -24,6 +24,7 @@
 @import 'styles/components/badge.css';
 @import 'styles/components/empty-state.css';
 @import 'styles/components/table.css';
+@import 'styles/components/admin.css';
 
 /* ========== 5. Themes ========== */
 @import 'styles/themes/dark.css';

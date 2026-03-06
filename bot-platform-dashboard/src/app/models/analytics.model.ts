@@ -12,6 +12,8 @@ export interface BotAnalytics {
   type: string;
   active: boolean;
   messagesThisMonth: number;
+  avgLatencyMs?: number | null;
+  topIntents?: string[] | null;
 }
 
 export interface ConversationSummary {
@@ -20,5 +22,13 @@ export interface ConversationSummary {
   userId: string;
   messageCount: number;
   lastActivity: string;
+}
+
+export interface ConversationMessage {
+  id: number;
+  content: string;
+  role: string;
+  sender: string | null;
+  timestamp: string;
 }
 

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth.guard';
 import { guestGuard } from './guards/guest.guard';
+import { superAdminGuard } from './guards/super-admin.guard';
 import { LandingPageComponent } from './pages/landing-page/landing-page.component';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
 import { RegisterPageComponent } from './pages/register-page/register-page.component';
@@ -80,6 +81,11 @@ export const routes: Routes = [
           import('./pages/analytics-page/analytics-page.component').then(m => m.AnalyticsPageComponent)
       },
       {
+        path: 'inbox',
+        loadComponent: () =>
+          import('./pages/inbox-page/inbox-page.component').then(m => m.InboxPageComponent)
+      },
+      {
         path: 'organizations',
         loadComponent: () =>
           import('./pages/organizations-page/organizations-page.component').then(m => m.OrganizationsPageComponent)
@@ -123,6 +129,48 @@ export const routes: Routes = [
         path: 'automation',
         loadComponent: () =>
           import('./pages/automation-page/automation-page.component').then(m => m.AutomationPageComponent)
+      },
+      {
+        path: 'admin',
+        canActivate: [superAdminGuard],
+        loadComponent: () =>
+          import('./pages/admin/admin-overview-page.component').then(m => m.AdminOverviewPageComponent)
+      },
+      {
+        path: 'admin/users',
+        canActivate: [superAdminGuard],
+        loadComponent: () =>
+          import('./pages/admin/admin-users-page.component').then(m => m.AdminUsersPageComponent)
+      },
+      {
+        path: 'admin/users/:id',
+        canActivate: [superAdminGuard],
+        loadComponent: () =>
+          import('./pages/admin/admin-user-detail-page.component').then(m => m.AdminUserDetailPageComponent)
+      },
+      {
+        path: 'admin/organizations',
+        canActivate: [superAdminGuard],
+        loadComponent: () =>
+          import('./pages/admin/admin-organizations-page.component').then(m => m.AdminOrganizationsPageComponent)
+      },
+      {
+        path: 'admin/subscriptions',
+        canActivate: [superAdminGuard],
+        loadComponent: () =>
+          import('./pages/admin/admin-subscriptions-page.component').then(m => m.AdminSubscriptionsPageComponent)
+      },
+      {
+        path: 'admin/bots',
+        canActivate: [superAdminGuard],
+        loadComponent: () =>
+          import('./pages/admin/admin-bots-page.component').then(m => m.AdminBotsPageComponent)
+      },
+      {
+        path: 'admin/payments',
+        canActivate: [superAdminGuard],
+        loadComponent: () =>
+          import('./pages/admin/admin-payments-page.component').then(m => m.AdminPaymentsPageComponent)
       },
       {
         path: 'settings',

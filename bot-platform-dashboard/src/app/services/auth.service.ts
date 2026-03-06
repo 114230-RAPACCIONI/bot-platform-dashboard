@@ -41,6 +41,7 @@ export class AuthService {
         tap(response => {
           if (response.token) localStorage.setItem('authToken', response.token);
           if (response.refreshToken) localStorage.setItem('refreshToken', response.refreshToken);
+          if (response.superAdmin !== undefined) localStorage.setItem('superAdmin', response.superAdmin ? 'true' : 'false');
         }),
         switchMap(response => {
           if (response.verificationToken && response.userId && response.email && response.name) {
@@ -73,6 +74,7 @@ export class AuthService {
         tap(response => {
           if (response.token) localStorage.setItem('authToken', response.token);
           if (response.refreshToken) localStorage.setItem('refreshToken', response.refreshToken);
+          if (response.superAdmin !== undefined) localStorage.setItem('superAdmin', response.superAdmin ? 'true' : 'false');
         })
       );
   }
@@ -82,12 +84,22 @@ export class AuthService {
       .get<AuthResponse>(`${this.authApiUrl}/api/auth/me`, {
         headers: this.authHeaders()
       })
-      .pipe(catchError(this.handleAuthError));
+      .pipe(
+        catchError(this.handleAuthError),
+        tap(response => {
+          if (response?.superAdmin !== undefined) localStorage.setItem('superAdmin', response.superAdmin ? 'true' : 'false');
+        })
+      );
   }
 
   logout(): void {
     localStorage.removeItem('authToken');
     localStorage.removeItem('refreshToken');
+    localStorage.removeItem('superAdmin');
+  }
+
+  isSuperAdmin(): boolean {
+    return localStorage.getItem('superAdmin') === 'true';
   }
 
   isAuthenticated(): boolean {
@@ -116,6 +128,7 @@ export class AuthService {
         tap(response => {
           if (response.token) localStorage.setItem('authToken', response.token);
           if (response.refreshToken) localStorage.setItem('refreshToken', response.refreshToken);
+          if (response.superAdmin !== undefined) localStorage.setItem('superAdmin', response.superAdmin ? 'true' : 'false');
         })
       );
   }

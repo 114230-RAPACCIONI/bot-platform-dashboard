@@ -31,6 +31,8 @@ export interface BotAnalyticsRow {
   active: boolean;
   messagesThisMonth: number;
   statusLabel: string;
+  avgLatencyMs?: number | null;
+  topIntents?: string[] | null;
 }
 
 @Component({
@@ -183,7 +185,9 @@ export class AnalyticsPageComponent implements OnInit {
       type: b.type,
       active: b.active,
       messagesThisMonth: b.messagesThisMonth,
-      statusLabel: b.active ? 'Activo' : 'Inactivo'
+      statusLabel: b.active ? 'Activo' : 'Inactivo',
+      avgLatencyMs: b.avgLatencyMs ?? undefined,
+      topIntents: b.topIntents ?? undefined
     }));
   }
 

@@ -3,6 +3,7 @@ import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SubscriptionService } from '../../../services/subscription.service';
 import { SidebarService } from '../../../services/sidebar.service';
+import { AuthService } from '../../../services/auth.service';
 import { SubscriptionPlan } from '../../../models/subscription.model';
 import { PlanLabelPipe } from '../../../pipes/plan-label.pipe';
 
@@ -20,7 +21,8 @@ export class SidebarComponent implements OnInit, OnDestroy {
 
   constructor(
     private subscriptionService: SubscriptionService,
-    private sidebarService: SidebarService
+    private sidebarService: SidebarService,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {

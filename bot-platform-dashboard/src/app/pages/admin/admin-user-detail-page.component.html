@@ -1,0 +1,51 @@
+<div class="page-shell admin-page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Usuario #{{ userId }}</h1>
+      <p class="page-subtitle" *ngIf="user">Detalle y acciones de admin</p>
+    </div>
+    <a routerLink="/admin/users" class="btn btn-secondary">Volver a usuarios</a>
+  </header>
+
+  <div *ngIf="isLoading" class="state-loading"><p>Cargando...</p></div>
+  <div *ngIf="!isLoading && errorMessage" class="state-error"><p>{{ errorMessage }}</p></div>
+
+  <div *ngIf="!isLoading && user" class="admin-detail">
+    <section class="admin-detail-section">
+      <h2>Datos</h2>
+      <dl class="admin-dl">
+        <dt>ID</dt><dd>{{ user.id }}</dd>
+        <dt>Email</dt><dd>{{ user.email }}</dd>
+        <dt>Nombre</dt><dd>{{ user.name }}</dd>
+        <dt>Empresa</dt><dd>{{ user.company || '—' }}</dd>
+        <dt>Teléfono</dt><dd>{{ user.phone || '—' }}</dd>
+        <dt>Estado</dt><dd>{{ user.status }}</dd>
+        <dt>Email verificado</dt><dd>{{ user.emailVerified ? 'Sí' : 'No' }}</dd>
+        <dt>Super Admin</dt><dd>{{ user.superAdmin ? 'Sí' : 'No' }}</dd>
+      </dl>
+    </section>
+    <section class="admin-detail-section">
+      <h2>Acciones</h2>
+      <div class="admin-actions">
+        <div class="admin-action-group">
+          <label>Cambiar estado</label>
+          <select [(ngModel)]="newStatus" class="form-input">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="PENDING_VERIFICATION">PENDING_VERIFICATION</option>
+            <option value="SUSPENDED">SUSPENDED</option>
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+          <button type="button" class="btn btn-primary" (click)="setStatus()" [disabled]="actionLoading">Aplicar</button>
+        </div>
+        <div class="admin-action-group">
+          <button type="button" class="btn btn-secondary" (click)="verifyEmail()" [disabled]="actionLoading">Verificar email</button>
+        </div>
+        <div class="admin-action-group">
+          <label>Nueva contraseña</label>
+          <input type="password" [(ngModel)]="newPassword" class="form-input" placeholder="Mínimo 6 caracteres" />
+          <button type="button" class="btn btn-secondary" (click)="resetPassword()" [disabled]="actionLoading || !newPassword">Establecer contraseña</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

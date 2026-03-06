@@ -1,0 +1,50 @@
+<div class="page-shell admin-page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Panel Super Admin</h1>
+      <p class="page-subtitle">Vista general de la plataforma (solo operadores internos)</p>
+    </div>
+  </header>
+
+  <div *ngIf="isLoading" class="state-loading">
+    <p>Cargando...</p>
+  </div>
+
+  <div *ngIf="!isLoading && errorMessage" class="state-error">
+    <p>{{ errorMessage }}</p>
+    <button type="button" class="btn btn-secondary" (click)="load()">Reintentar</button>
+  </div>
+
+  <div *ngIf="!isLoading && overview" class="admin-overview">
+    <div class="admin-metrics">
+      <div class="metric-card">
+        <span class="metric-label">Usuarios</span>
+        <span class="metric-value">{{ overview.users ?? 0 }}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Organizaciones</span>
+        <span class="metric-value">{{ overview.organizations ?? 0 }}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Suscripciones</span>
+        <span class="metric-value">{{ overview.subscriptions ?? 0 }}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Bots</span>
+        <span class="metric-value">{{ overview.bots ?? 0 }}</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Admin API</span>
+        <span class="metric-value">{{ healthStatus }}</span>
+      </div>
+    </div>
+    <p *ngIf="overview.message" class="admin-message">{{ overview.message }}</p>
+    <nav class="admin-nav">
+      <a routerLink="/admin/users" class="admin-nav-link">Usuarios</a>
+      <a routerLink="/admin/organizations" class="admin-nav-link">Organizaciones</a>
+      <a routerLink="/admin/subscriptions" class="admin-nav-link">Suscripciones</a>
+      <a routerLink="/admin/bots" class="admin-nav-link">Bots</a>
+      <a routerLink="/admin/payments" class="admin-nav-link">Pagos</a>
+    </nav>
+  </div>
+</div>

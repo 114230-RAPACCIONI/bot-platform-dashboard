@@ -1,0 +1,27 @@
+<div class="page-shell admin-page">
+  <header class="page-header">
+    <div><h1 class="page-title">Suscripciones (Admin)</h1><p class="page-subtitle">Listado y disparo manual de activación</p></div>
+    <a routerLink="/admin" class="btn btn-secondary">Volver al overview</a>
+  </header>
+  <div class="admin-actions admin-actions--block">
+    <h3>Disparar activación (p. ej. callback MP falló)</h3>
+    <input type="number" [(ngModel)]="triggerUserId" placeholder="User ID" class="form-input" />
+    <select [(ngModel)]="triggerPlan" class="form-input"><option value="FREE">FREE</option><option value="STARTER">STARTER</option><option value="PROFESSIONAL">PROFESSIONAL</option><option value="ENTERPRISE">ENTERPRISE</option></select>
+    <input type="text" [(ngModel)]="triggerExtId" placeholder="External payment ID (opcional)" class="form-input" />
+    <button type="button" class="btn btn-primary" (click)="triggerActivation()" [disabled]="triggerLoading">Disparar activación</button>
+  </div>
+  <div *ngIf="isLoading" class="state-loading"><p>Cargando...</p></div>
+  <div *ngIf="!isLoading && page" class="admin-table-wrap">
+    <table class="admin-table">
+      <thead><tr><th>ID</th><th>User ID</th><th>Plan</th><th>Estado</th><th>Start</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let s of page.content"><td>{{ s.id }}</td><td>{{ s.userId }}</td><td>{{ s.plan }}</td><td>{{ s.status }}</td><td>{{ s.startDate }}</td></tr>
+      </tbody>
+    </table>
+    <div class="admin-pagination" *ngIf="page.totalPages > 1">
+      <button type="button" class="btn btn-secondary" [disabled]="currentPage === 0" (click)="prev()">Anterior</button>
+      <span>{{ currentPage + 1 }} / {{ page.totalPages }}</span>
+      <button type="button" class="btn btn-secondary" [disabled]="currentPage >= page.totalPages - 1" (click)="next()">Siguiente</button>
+    </div>
+  </div>
+</div>

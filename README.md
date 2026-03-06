@@ -20,7 +20,7 @@
 - ⏳ Mejoras de UX (loading states en todas las pantallas, validaciones)
 - ⏳ Analytics avanzado (página dedicada, gráficos, reportes)
 
-Ver `ESTADO_PROYECTO.md` para detalles completos.
+Ver `docs/IMPLEMENTATION_REPORT.md` (en el repo plataforma-de-bots) para el roadmap y estado del producto.
 
 ### Despliegue en producción
 

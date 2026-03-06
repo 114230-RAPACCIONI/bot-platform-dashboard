@@ -1,0 +1,54 @@
+<div class="page-shell admin-page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Usuarios (Admin)</h1>
+      <p class="page-subtitle">Listado global de usuarios de la plataforma</p>
+    </div>
+    <a routerLink="/admin" class="btn btn-secondary">Volver al overview</a>
+  </header>
+
+  <div class="admin-filters">
+    <input type="text" [(ngModel)]="emailFilter" placeholder="Filtrar por email" class="form-input" (keyup.enter)="search()" />
+    <select [(ngModel)]="statusFilter" class="form-input">
+      <option value="">Todos los estados</option>
+      <option value="ACTIVE">ACTIVE</option>
+      <option value="PENDING_VERIFICATION">PENDING_VERIFICATION</option>
+      <option value="SUSPENDED">SUSPENDED</option>
+      <option value="INACTIVE">INACTIVE</option>
+    </select>
+    <button type="button" class="btn btn-primary" (click)="search()">Buscar</button>
+  </div>
+
+  <div *ngIf="isLoading" class="state-loading"><p>Cargando...</p></div>
+  <div *ngIf="!isLoading && errorMessage" class="state-error"><p>{{ errorMessage }}</p></div>
+
+  <div *ngIf="!isLoading && page" class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Email</th>
+          <th>Nombre</th>
+          <th>Estado</th>
+          <th>Super Admin</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of page.content" (click)="goToDetail(u.id)" class="admin-table-row">
+          <td>{{ u.id }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.name }}</td>
+          <td>{{ u.status }}</td>
+          <td>{{ u.superAdmin ? 'Sí' : 'No' }}</td>
+          <td><a [routerLink]="['/admin/users', u.id]" class="link" (click)="$event.stopPropagation()">Ver</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="admin-pagination" *ngIf="page.totalPages > 1">
+      <button type="button" class="btn btn-secondary" [disabled]="currentPage === 0" (click)="goToPage(currentPage - 1)">Anterior</button>
+      <span>{{ currentPage + 1 }} / {{ page.totalPages }} ({{ page.totalElements }} total)</span>
+      <button type="button" class="btn btn-secondary" [disabled]="currentPage >= page.totalPages - 1" (click)="goToPage(currentPage + 1)">Siguiente</button>
+    </div>
+  </div>
+</div>

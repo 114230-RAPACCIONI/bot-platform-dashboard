@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from './api.service';
-import { AnalyticsUsage, BotAnalytics, ConversationSummary } from '../models/analytics.model';
+import { AnalyticsUsage, BotAnalytics, ConversationSummary, ConversationMessage } from '../models/analytics.model';
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +19,10 @@ export class AnalyticsService {
 
   getConversations(): Observable<ConversationSummary[]> {
     return this.apiService.get<ConversationSummary[]>('/api/analytics/conversations');
+  }
+
+  getConversationMessages(sessionId: string): Observable<ConversationMessage[]> {
+    return this.apiService.get<ConversationMessage[]>(`/api/analytics/conversations/${encodeURIComponent(sessionId)}/messages`);
   }
 }
 

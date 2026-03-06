@@ -1,0 +1,82 @@
+<div class="page-shell inbox-page">
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Inbox</h1>
+      <p class="page-subtitle">Conversaciones recientes con tus bots</p>
+    </div>
+  </header>
+
+  <p class="page-description">
+    Revisá las conversaciones de tus bots. Seleccioná una para ver el historial de mensajes.
+  </p>
+
+  <div class="inbox-layout">
+    <!-- Lista de conversaciones -->
+    <section class="inbox-list">
+      <h2 class="section__title">Conversaciones</h2>
+      <div *ngIf="isLoading" class="state-loading">
+        <app-skeleton-blocks variant="table" [tableRows]="[1,2,3,4,5]" />
+      </div>
+      <div *ngIf="!isLoading && errorMessage" class="state-empty state-error">
+        <p>{{ errorMessage }}</p>
+      </div>
+      <div *ngIf="!isLoading && !errorMessage && conversations.length === 0" class="state-empty">
+        <p>No hay conversaciones registradas.</p>
+      </div>
+      <div *ngIf="!isLoading && !errorMessage && conversations.length > 0" class="conversation-cards">
+        <button
+          *ngFor="let c of conversations"
+          type="button"
+          class="conversation-card"
+          [class.conversation-card--selected]="selectedConversation?.sessionId === c.sessionId"
+          (click)="selectConversation(c)"
+        >
+          <div class="conversation-card__meta">
+            <code class="conversation-card__session">{{ c.sessionId }}</code>
+            <span class="conversation-card__bot">Bot: {{ c.botId }}</span>
+          </div>
+          <div class="conversation-card__stats">
+            <span>{{ c.messageCount }} mensajes</span>
+            <span>{{ formatDate(c.lastActivity) }}</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Detalle de mensajes -->
+    <section class="inbox-detail" *ngIf="selectedConversation">
+      <div class="inbox-detail__header">
+        <h2 class="section__title">Mensajes</h2>
+        <button type="button" class="btn-close" (click)="closeDetail()" aria-label="Cerrar">×</button>
+      </div>
+      <div class="inbox-detail__meta">
+        <span>Sesión: <code>{{ selectedConversation.sessionId }}</code></span>
+        <span>Bot: {{ selectedConversation.botId }}</span>
+      </div>
+      <div *ngIf="isLoadingMessages" class="state-loading">
+        <app-skeleton-blocks variant="default" />
+      </div>
+      <div *ngIf="!isLoadingMessages && messages.length === 0" class="state-empty">
+        <p>No hay mensajes en esta conversación.</p>
+      </div>
+      <div *ngIf="!isLoadingMessages && messages.length > 0" class="message-list">
+        <div
+          *ngFor="let m of messages"
+          class="message-item"
+          [class.message-item--user]="m.role === 'USER'"
+          [class.message-item--assistant]="m.role === 'ASSISTANT'"
+        >
+          <div class="message-item__header">
+            <span class="message-item__role">{{ getRoleLabel(m.role) }}</span>
+            <span class="message-item__time">{{ formatDate(m.timestamp) }}</span>
+          </div>
+          <div class="message-item__content">{{ m.content }}</div>
+        </div>
+      </div>
+    </section>
+
+    <div *ngIf="!selectedConversation" class="inbox-placeholder">
+      <p>Seleccioná una conversación para ver los mensajes.</p>
+    </div>
+  </div>
+</div>
