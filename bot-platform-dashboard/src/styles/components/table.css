@@ -1,7 +1,12 @@
+/* ============================================
+   COMPONENTS - TABLE.CSS (MEJORADO)
+   ============================================ */
+
 .table-wrap {
-  background: var(--surface-card);
+  background: var(--surface-elevated);
+  backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--card-radius);
-  border: 1px solid var(--border-card);
   overflow: hidden;
 }
 
@@ -10,18 +15,33 @@
   border-collapse: collapse;
 }
 
-.data-table th,
-.data-table td {
-  padding: var(--spacing-md);
+.data-table thead {
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.data-table th {
+  padding: 1rem 1.5rem;
   text-align: left;
-  border-bottom: 1px solid var(--border-card);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.data-table td {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
   overflow-wrap: break-word;
   word-break: break-word;
 }
 
-.data-table th {
-  background: var(--gray-50);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  color: var(--gray-700);
+.data-table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(0, 212, 255, 0.05);
 }

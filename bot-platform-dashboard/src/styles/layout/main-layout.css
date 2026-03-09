@@ -24,7 +24,8 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: var(--spacing-3xl);
-  background-color: var(--gray-50);
+  background-color: var(--surface-base);
+  transition: background-color 0.3s ease;
 }
 
 @media (max-width: 768px) {

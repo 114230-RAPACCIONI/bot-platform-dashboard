@@ -1,66 +1,370 @@
 /**
- * Dark theme: only variable overrides.
- * Bordes muy sutiles para evitar "bordes blancos".
+ * Dark theme: Paleta AI/Tech cuando body.theme-dark
  */
 body.theme-dark {
-  --gray-50: #0f172a;
-  --gray-100: #1e293b;
-  --gray-200: #334155;
-  --gray-300: #475569;
+  /* Shadows - glow tech */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.7);
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 8px 24px rgba(0, 212, 255, 0.2);
+
+  /* Surfaces - Glassmorphism/Dark */
+  --surface-base: #0A0A0A;
+  --surface-elevated: rgba(255, 255, 255, 0.05);
+  --surface-elevated-hover: rgba(255, 255, 255, 0.08);
+  --surface-sidebar: rgba(20, 20, 20, 0.95);
+  --surface-modal: rgba(30, 30, 30, 0.98);
+  --surface-input: rgba(255, 255, 255, 0.05);
+  --surface-input-focus: rgba(255, 255, 255, 0.08);
+
+  /* Grays invertidos para dark mode (texto y fondos sutiles) */
+  --gray-50: rgba(255, 255, 255, 0.03);
+  --gray-100: rgba(255, 255, 255, 0.06);
+  --gray-200: rgba(255, 255, 255, 0.1);
+  --gray-300: rgba(255, 255, 255, 0.15);
   --gray-400: #94a3b8;
   --gray-500: #cbd5e1;
   --gray-600: #e2e8f0;
   --gray-700: #e2e8f0;
-  --gray-800: #e2e8f0;
+  --gray-800: #f1f5f9;
   --gray-900: #f8fafc;
-  --surface: #0f172a;
-  --surface-card: #1e293b;
-  --border-card: rgba(255, 255, 255, 0.05);
-  --border-input: rgba(255, 255, 255, 0.1);
-  --sidebar-bg: #1e293b;
-  --sidebar-border: rgba(255, 255, 255, 0.05);
-  --sidebar-text: var(--gray-900);
-  --sidebar-text-muted: var(--gray-400);
-  --sidebar-hover-bg: rgba(255, 255, 255, 0.06);
-  --sidebar-active-bg: var(--primary);
-  --sidebar-footer-bg: #334155;
-  --sidebar-plan-text: #cbd5e1;
-  --warning-light: rgba(245, 158, 11, 0.18);
-  --warning-text: #fcd34d;
-  --error-light: rgba(239, 68, 68, 0.2);
-  --error-text: #fca5a5;
-  --success-light: rgba(13, 148, 136, 0.25);
-  --success-text: #5eead4;
-  --btn-danger-border: rgba(248, 113, 113, 0.9);
-  --btn-danger-text: #fca5a5;
-  --btn-success-border: rgba(94, 234, 212, 0.6);
-  --btn-success-text: #5eead4;
-  --btn-warning-border: var(--primary);
-  --btn-warning-text: #a5b4fc;
 
-  background-color: #0f172a;
-  color: #f1f5f9;
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-medium: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Text */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B4B4B4;
+  --text-tertiary: #94a3b8;
+  --text-disabled: #64748b;
+
+  /* Scrollbar - thumb claro en fondo oscuro */
+  --scrollbar-thumb: rgba(255, 255, 255, 0.15);
+  --scrollbar-thumb-hover: rgba(0, 212, 255, 0.4);
+
+  background-color: var(--surface-base);
+  color: var(--text-primary);
 }
 
-/* Bordes sutiles en dark (evitar bordes blancos) */
+/* Bordes sutiles en dark */
 body.theme-dark .card,
 body.theme-dark .app-card {
-  border-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--border-subtle);
 }
 body.theme-dark .info-block {
-  border-color: rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--border-subtle);
+  background: var(--surface-elevated);
 }
 body.theme-dark .header {
-  border-bottom-color: rgba(255, 255, 255, 0.06);
+  border-bottom-color: var(--border-subtle);
 }
 body.theme-dark .bot-card .bot-meta {
-  border-bottom-color: rgba(255, 255, 255, 0.06);
+  border-bottom-color: var(--border-subtle);
 }
 
-/* Banner de límite (Mis Bots): más integrado en dark */
+/* Banner de límite (Mis Bots) */
 body.theme-dark .limit-banner {
-  background: rgba(245, 158, 11, 0.12);
-  border-color: rgba(245, 158, 11, 0.35);
-  color: #fcd34d;
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+  color: var(--color-warning);
+}
+
+/* Cards y componentes que usan variables de superficie - forzar tema oscuro */
+body.theme-dark .metric-card,
+body.theme-dark .action-card,
+body.theme-dark .chart-card,
+body.theme-dark .bot-card,
+body.theme-dark .usage-card,
+body.theme-dark .usage-card h3,
+body.theme-dark .org-card,
+body.theme-dark .api-key-card,
+body.theme-dark .plan-card,
+body.theme-dark .webhook-card {
+  background: var(--surface-elevated) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+body.theme-dark .progress-bar {
+  background: var(--gray-100) !important;
+}
+
+body.theme-dark .metric-card__value,
+body.theme-dark .metric-card__label,
+body.theme-dark .metric-card__limit,
+body.theme-dark .action-card__label,
+body.theme-dark .action-card__hint,
+body.theme-dark .bot-card__name,
+body.theme-dark .bot-card__description,
+body.theme-dark .chart-legend {
+  color: inherit;
+}
+
+body.theme-dark .metric-card__label,
+body.theme-dark .metric-card__limit,
+body.theme-dark .action-card__hint,
+body.theme-dark .bot-card__description,
+body.theme-dark .chart-legend {
+  color: var(--text-secondary);
+}
+
+body.theme-dark .metric-card__value,
+body.theme-dark .action-card__label,
+body.theme-dark .bot-card__name {
+  color: var(--text-primary);
+}
+
+/* Barra de progreso y chart en dark */
+body.theme-dark .chart-bar-wrap {
+  background: var(--gray-100);
+}
+
+body.theme-dark .action-card--primary {
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.08) 0%, var(--surface-elevated) 100%) !important;
+  border-color: var(--color-primary) !important;
+}
+
+body.theme-dark .action-card--primary:hover {
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.12) 0%, var(--surface-elevated-hover) 100%) !important;
+}
+
+body.theme-dark .section__title {
+  color: var(--text-primary);
+}
+
+/* ========== Mis Bots - Filtros ========== */
+body.theme-dark .filters {
+  background: var(--surface-elevated) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .filter-group label {
+  color: var(--text-secondary);
+}
+
+body.theme-dark .filter-select {
+  background: var(--surface-input) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* ========== Suscripción - Plan ========== */
+body.theme-dark .current-plan-card,
+body.theme-dark .no-subscription,
+body.theme-dark .cancel-section,
+body.theme-dark .plan-card {
+  background: var(--surface-elevated) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .plan-header h3,
+body.theme-dark .plan-card-header h3,
+body.theme-dark .modal-title {
+  color: var(--text-primary) !important;
+}
+
+body.theme-dark .plan-details,
+body.theme-dark .plan-features li,
+body.theme-dark .no-subscription,
+body.theme-dark .cancel-section p {
+  color: var(--text-secondary) !important;
+}
+
+body.theme-dark .plan-features li {
+  border-bottom-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .section-title {
+  color: var(--text-primary) !important;
+}
+
+body.theme-dark .modal-content {
+  background: var(--surface-modal) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* ========== Analytics - Conversaciones recientes y tablas ========== */
+body.theme-dark .analytics-page .usage-card,
+body.theme-dark .analytics-page .state--loading,
+body.theme-dark .analytics-page .state--empty,
+body.theme-dark .analytics-page .table-wrap {
+  background: var(--surface-elevated) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .usage-card__label,
+body.theme-dark .usage-card__pct {
+  color: var(--text-secondary) !important;
+}
+
+body.theme-dark .usage-card__value {
+  color: var(--text-primary) !important;
+}
+
+body.theme-dark .analytics-table th {
+  background: var(--surface-elevated) !important;
+  color: var(--text-secondary) !important;
+  border-bottom-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .analytics-table td {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .analytics-table tbody tr.analytics-table--zebra {
+  background: var(--gray-50) !important;
+}
+
+body.theme-dark .analytics-table tbody tr:hover {
+  background: var(--surface-elevated-hover) !important;
+}
+
+body.theme-dark .code-session {
+  background: var(--surface-input) !important;
+  color: var(--text-primary);
+}
+
+body.theme-dark .badge--type {
+  background: var(--surface-elevated-hover) !important;
+  color: var(--text-secondary) !important;
+}
+
+body.theme-dark .usage-bar-wrap {
+  background: var(--gray-100) !important;
+}
+
+/* ========== Inbox ========== */
+body.theme-dark .inbox-list,
+body.theme-dark .inbox-detail,
+body.theme-dark .inbox-placeholder {
+  background: var(--surface-elevated) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .inbox-placeholder {
+  color: var(--text-secondary) !important;
+}
+
+body.theme-dark .conversation-card {
+  background: var(--surface-elevated) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+body.theme-dark .conversation-card:hover {
+  background: var(--surface-elevated-hover) !important;
+  border-color: rgba(0, 212, 255, 0.3) !important;
+}
+
+body.theme-dark .conversation-card--selected {
+  background: rgba(0, 212, 255, 0.12) !important;
+  border-color: var(--color-primary) !important;
+}
+
+body.theme-dark .conversation-card__session,
+body.theme-dark .inbox-detail__meta code {
+  background: var(--surface-input) !important;
+  color: var(--text-primary);
+}
+
+body.theme-dark .conversation-card__bot,
+body.theme-dark .conversation-card__stats,
+body.theme-dark .inbox-detail__meta,
+body.theme-dark .message-item__time {
+  color: var(--text-secondary) !important;
+}
+
+body.theme-dark .message-item {
+  border-left-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .message-item--user {
+  background: rgba(0, 212, 255, 0.08) !important;
+  border-left-color: var(--color-primary) !important;
+}
+
+body.theme-dark .message-item--assistant {
+  background: var(--surface-elevated) !important;
+  border-left-color: var(--color-success) !important;
+}
+
+body.theme-dark .message-item__content {
+  color: var(--text-primary);
+}
+
+body.theme-dark .btn-close:hover {
+  color: var(--text-primary);
+}
+
+/* ========== Registro de actividad (Audit) ========== */
+body.theme-dark .audit-filters {
+  border-bottom-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .audit-filters__label {
+  color: var(--text-secondary) !important;
+}
+
+body.theme-dark .audit-filters__input {
+  background: var(--surface-input) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .audit-filters__actions .btn-ghost:hover {
+  color: var(--text-primary);
+  background: var(--surface-elevated-hover);
+}
+
+body.theme-dark .export-menu {
+  background: var(--surface-modal) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .export-menu__item {
+  color: var(--text-primary) !important;
+}
+
+body.theme-dark .export-menu__item:hover {
+  background: var(--surface-elevated-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+body.theme-dark .audit-page .table-wrap {
+  background: var(--surface-elevated) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .audit-page .data-table th {
+  background: var(--surface-elevated) !important;
+  color: var(--text-secondary) !important;
+  border-bottom-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .audit-page .data-table td {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .audit-page .badge--action {
+  background: var(--surface-elevated-hover) !important;
+  color: var(--text-secondary) !important;
+}
+
+body.theme-dark .audit-page .empty-state,
+body.theme-dark .audit-page .state--error {
+  background: var(--surface-elevated) !important;
+  border: 1px solid var(--border-subtle);
+}
+
+body.theme-dark .audit-page .page-title {
+  color: var(--text-primary);
+}
+
+body.theme-dark .audit-page .page-subtitle {
+  color: var(--text-secondary);
 }

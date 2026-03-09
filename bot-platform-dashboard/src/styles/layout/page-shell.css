@@ -23,7 +23,7 @@
 .page-shell .page-title {
   font-size: var(--page-title-size);
   font-weight: 700;
-  color: var(--gray-900);
+  color: var(--text-primary);
   margin: 0;
   letter-spacing: -0.02em;
   line-height: var(--line-height-tight);
@@ -31,7 +31,7 @@
 
 .page-shell .page-subtitle {
   margin: var(--space-1) 0 0 0;
-  color: var(--gray-600);
+  color: var(--text-secondary);
   font-size: var(--text-sm);
   font-weight: 400;
 }

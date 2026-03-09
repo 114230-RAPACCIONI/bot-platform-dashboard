@@ -26,5 +26,8 @@
 @import 'styles/components/table.css';
 @import 'styles/components/admin.css';
 
-/* ========== 5. Themes ========== */
+/* ========== 5. Utilities ========== */
+@import 'styles/utilities/animations.css';
+
+/* ========== 6. Themes ========== */
 @import 'styles/themes/dark.css';

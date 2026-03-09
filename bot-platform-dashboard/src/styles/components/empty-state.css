@@ -11,26 +11,26 @@
   justify-content: center;
   text-align: center;
   padding: var(--spacing-4xl);
-  background: var(--surface-card);
+  background: var(--surface-elevated);
   border-radius: var(--card-radius);
   box-shadow: var(--card-shadow);
-  border: 1px solid var(--border-card);
-  color: var(--gray-900);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
 }
 
 .page-shell .state-loading {
-  color: var(--gray-600);
+  color: var(--text-secondary);
   font-size: var(--text-sm);
 }
 
 .page-shell .state-error {
-  background: var(--error-light);
-  border-color: var(--error);
-  color: var(--error-text);
+  background: var(--color-error-bg);
+  border-color: var(--color-error);
+  color: var(--color-error);
 }
 
 .page-shell .state-error__text {
-  color: var(--error-text);
+  color: var(--color-error);
   font-size: var(--text-sm);
   margin: 0 0 var(--spacing-lg) 0;
 }
@@ -39,14 +39,14 @@
 .page-shell .state-empty__title {
   font-size: var(--section-title-size);
   font-weight: 600;
-  color: var(--gray-800);
+  color: var(--text-primary);
   margin: 0 0 var(--spacing-sm) 0;
 }
 
 .page-shell .empty-state__p,
 .page-shell .state-empty__p {
   margin: 0 0 var(--spacing-2xl) 0;
-  color: var(--gray-600);
+  color: var(--text-secondary);
   font-size: var(--text-sm);
 }
 

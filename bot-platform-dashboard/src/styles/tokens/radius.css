@@ -7,6 +7,6 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
 
-  --card-radius: var(--radius-lg);
+  --card-radius: 16px;
   --card-radius-lg: var(--radius-xl);
 }
