@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../constants/environment';
+import { getErrorMessage } from '../utils/error.utils';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +12,19 @@ export class ApiService {
   private baseUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
+
+  /**
+   * Construye la URL final: /api/internal/* no lleva versión; el resto usa /api/v1/.
+   */
+  private buildUrl(endpoint: string): string {
+    if (endpoint.startsWith('/api/internal/')) {
+      return `${this.baseUrl}${endpoint}`;
+    }
+    if (endpoint.startsWith('/api/')) {
+      return `${this.baseUrl}/api/v1${endpoint.substring(4)}`;
+    }
+    return `${this.baseUrl}${endpoint}`;
+  }
 
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('authToken');
@@ -26,18 +40,12 @@ export class ApiService {
   }
 
   private handleError(error: HttpErrorResponse) {
-    let errorMessage = 'Error desconocido';
-    if (error.error instanceof ErrorEvent) {
-      errorMessage = `Error: ${error.error.message}`;
-    } else {
-      errorMessage = error.error?.error || `Error ${error.status}: ${error.message}`;
-    }
-    
+    const errorMessage = getErrorMessage(error, 'Error desconocido');
     return throwError(() => new Error(errorMessage));
   }
 
   get<T>(endpoint: string): Observable<T> {
-    return this.http.get<T>(`${this.baseUrl}${endpoint}`, {
+    return this.http.get<T>(this.buildUrl(endpoint), {
       headers: this.getHeaders()
     }).pipe(
       catchError(this.handleError)
@@ -49,7 +57,7 @@ export class ApiService {
     const token = localStorage.getItem('authToken');
     let headers = new HttpHeaders();
     if (token) headers = headers.set('Authorization', `Bearer ${token}`);
-    return this.http.get(`${this.baseUrl}${endpoint}`, {
+    return this.http.get(this.buildUrl(endpoint), {
       headers,
       responseType: 'blob'
     }).pipe(
@@ -58,7 +66,7 @@ export class ApiService {
   }
 
   post<T>(endpoint: string, body: any): Observable<T> {
-    return this.http.post<T>(`${this.baseUrl}${endpoint}`, body, {
+    return this.http.post<T>(this.buildUrl(endpoint), body, {
       headers: this.getHeaders()
     }).pipe(
       catchError(this.handleError)
@@ -66,7 +74,7 @@ export class ApiService {
   }
 
   put<T>(endpoint: string, body: any): Observable<T> {
-    return this.http.put<T>(`${this.baseUrl}${endpoint}`, body, {
+    return this.http.put<T>(this.buildUrl(endpoint), body, {
       headers: this.getHeaders()
     }).pipe(
       catchError(this.handleError)
@@ -74,7 +82,7 @@ export class ApiService {
   }
 
   patch<T>(endpoint: string, body: any): Observable<T> {
-    return this.http.patch<T>(`${this.baseUrl}${endpoint}`, body, {
+    return this.http.patch<T>(this.buildUrl(endpoint), body, {
       headers: this.getHeaders()
     }).pipe(
       catchError(this.handleError)
@@ -82,7 +90,7 @@ export class ApiService {
   }
 
   delete<T>(endpoint: string): Observable<T> {
-    return this.http.delete<T>(`${this.baseUrl}${endpoint}`, {
+    return this.http.delete<T>(this.buildUrl(endpoint), {
       headers: this.getHeaders()
     }).pipe(
       catchError(this.handleError)
@@ -96,7 +104,7 @@ export class ApiService {
     const queryString = Object.entries(params)
       .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
       .join('&');
-    const url = queryString ? `${this.baseUrl}${endpoint}?${queryString}` : `${this.baseUrl}${endpoint}`;
+    const url = queryString ? `${this.buildUrl(endpoint)}?${queryString}` : this.buildUrl(endpoint);
     return this.http.post<T>(url, body, {
       headers: this.getHeaders()
     }).pipe(

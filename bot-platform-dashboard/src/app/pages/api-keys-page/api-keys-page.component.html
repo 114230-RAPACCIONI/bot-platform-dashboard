@@ -6,6 +6,23 @@
     </div>
   </header>
 
+  <!-- Cómo usar una API Key (colapsable) -->
+  <section class="help-block">
+    <button type="button" class="help-block__toggle" (click)="showHowToUse = !showHowToUse" [attr.aria-expanded]="showHowToUse">
+      <span>{{ showHowToUse ? 'Ocultar' : 'Cómo usar una API Key' }}</span>
+      <svg class="help-block__chevron" [class.help-block__chevron--open]="showHowToUse" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div *ngIf="showHowToUse" class="help-block__content">
+      <p>En cada petición a la API, enviá el header <code>X-API-Key</code> con el valor de tu clave. Así la plataforma identifica tu cuenta y el bot asociado.</p>
+      <p><strong>Ejemplo (curl):</strong></p>
+      <pre class="help-block__code">curl -X POST {{ apiBaseUrl }}/api/v1/bot/message \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: tu-clave-aqui" \
+  -d '&#123;"botId": "...", "userId": "...", "message": "Hola"&#125;'</pre>
+      <p class="help-block__hint">Reemplazá <code>tu-clave-aqui</code> por la API Key que creaste. No compartas la clave ni la subas a repositorios públicos.</p>
+    </div>
+  </section>
+
   <div *ngIf="isLoading" class="state-loading">
     <app-skeleton-blocks variant="list" />
   </div>
@@ -14,7 +31,6 @@
     <h3 class="empty-state__title">Sin API Keys</h3>
     <p class="empty-state__p">Creá una API Key para integrar tus bots con tu aplicación.</p>
     <button type="button" (click)="openCreateModal()" class="btn btn-primary btn-with-icon">
-      <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
       <span>Crear Nueva API Key</span>
     </button>
   </div>

@@ -34,6 +34,12 @@ body.theme-dark {
   --border-subtle: rgba(255, 255, 255, 0.1);
   --border-medium: rgba(255, 255, 255, 0.15);
   --border-strong: rgba(255, 255, 255, 0.2);
+  --border-input-visible: rgba(255, 255, 255, 0.15);
+
+  /* Table (dark) */
+  --table-header-bg: rgba(255, 255, 255, 0.03);
+  --table-row-border: rgba(255, 255, 255, 0.06);
+  --table-row-hover-bg: rgba(0, 212, 255, 0.06);
 
   /* Text */
   --text-primary: #FFFFFF;
@@ -44,6 +50,22 @@ body.theme-dark {
   /* Scrollbar - thumb claro en fondo oscuro */
   --scrollbar-thumb: rgba(255, 255, 255, 0.15);
   --scrollbar-thumb-hover: rgba(0, 212, 255, 0.4);
+
+  /* Sidebar footer en dark */
+  --sidebar-footer-bg: rgba(255, 255, 255, 0.05);
+
+  /* Badge general en dark */
+  --badge-general-bg: var(--surface-elevated-hover);
+  --badge-general-text: var(--text-primary);
+
+  /* Inbox en dark */
+  --card-bg: var(--surface-elevated);
+  --border-color: var(--border-subtle);
+  --primary-light: rgba(0, 212, 255, 0.3);
+  --primary-bg: rgba(0, 212, 255, 0.12);
+  --code-bg: var(--surface-input);
+  --hover-bg: var(--surface-elevated-hover);
+  --text: var(--text-primary);
 
   background-color: var(--surface-base);
   color: var(--text-primary);

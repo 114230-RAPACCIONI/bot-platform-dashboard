@@ -1,0 +1,180 @@
+/**
+ * Light theme: ajustes explícitos cuando body NO tiene theme-dark.
+ * Refuerza contrastes para cards, bordes, iconos y textos.
+ */
+body:not(.theme-dark) {
+  /* Cards: bordes más visibles sobre fondo claro */
+  --border-subtle: rgba(0, 0, 0, 0.1);
+  --border-medium: rgba(0, 0, 0, 0.15);
+}
+
+/* Cards en light: borde definido para separación visual */
+body:not(.theme-dark) .app-card,
+body:not(.theme-dark) .card,
+body:not(.theme-dark) .metric-card,
+body:not(.theme-dark) .bot-card,
+body:not(.theme-dark) .action-card,
+body:not(.theme-dark) .usage-card,
+body:not(.theme-dark) .plan-card {
+  border-color: var(--gray-200) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+body:not(.theme-dark) .app-card:hover,
+body:not(.theme-dark) .card:hover,
+body:not(.theme-dark) .metric-card:hover,
+body:not(.theme-dark) .bot-card:hover {
+  border-color: rgba(0, 212, 255, 0.5) !important;
+}
+
+body:not(.theme-dark) .action-card--primary {
+  border-color: var(--color-primary) !important;
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.06) 0%, #FFFFFF 100%) !important;
+}
+
+body:not(.theme-dark) .action-card--primary:hover {
+  background: linear-gradient(180deg, rgba(0, 212, 255, 0.1) 0%, #FFFFFF 100%) !important;
+}
+
+/* Títulos: contraste garantizado */
+body:not(.theme-dark) .page-title,
+body:not(.theme-dark) .section__title,
+body:not(.theme-dark) .section-title,
+body:not(.theme-dark) .card-title,
+body:not(.theme-dark) .modal-title {
+  color: var(--gray-900) !important;
+}
+
+body:not(.theme-dark) .page-subtitle,
+body:not(.theme-dark) .card-desc,
+body:not(.theme-dark) .modal-subtitle {
+  color: var(--gray-600) !important;
+}
+
+/* Iconos del sidebar: visibles en fondo blanco */
+body:not(.theme-dark) .nav-icon {
+  color: var(--gray-600);
+  filter: none;
+}
+
+body:not(.theme-dark) .nav-item:hover .nav-icon,
+body:not(.theme-dark) .nav-item.active .nav-icon {
+  color: var(--color-primary);
+}
+
+/* Header: botones y dropdown con borde visible */
+body:not(.theme-dark) .notification-btn,
+body:not(.theme-dark) .theme-toggle {
+  border-color: var(--gray-200);
+}
+
+body:not(.theme-dark) .notification-btn:hover,
+body:not(.theme-dark) .theme-toggle:hover {
+  border-color: var(--color-primary);
+}
+
+body:not(.theme-dark) .dropdown-menu {
+  border-color: var(--gray-200);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Form inputs: borde visible */
+body:not(.theme-dark) .form-input {
+  border-color: var(--gray-200);
+  background: #FFFFFF;
+}
+
+body:not(.theme-dark) .form-input:focus {
+  border-color: var(--color-primary);
+}
+
+/* Tablas: cabecera y filas definidas */
+body:not(.theme-dark) .data-table thead,
+body:not(.theme-dark) .analytics-table thead {
+  background: var(--gray-50) !important;
+  border-bottom-color: var(--gray-200) !important;
+}
+
+body:not(.theme-dark) .data-table th,
+body:not(.theme-dark) .analytics-table th {
+  color: var(--gray-700) !important;
+}
+
+body:not(.theme-dark) .data-table td,
+body:not(.theme-dark) .analytics-table td {
+  color: var(--gray-900) !important;
+  border-bottom-color: var(--gray-100) !important;
+}
+
+body:not(.theme-dark) .data-table tbody tr:hover,
+body:not(.theme-dark) .analytics-table tbody tr:hover {
+  background: rgba(0, 212, 255, 0.06) !important;
+}
+
+body:not(.theme-dark) .analytics-table tbody tr.analytics-table--zebra {
+  background: var(--gray-50) !important;
+}
+
+body:not(.theme-dark) .code-session {
+  background: var(--gray-100) !important;
+  color: var(--gray-800);
+}
+
+body:not(.theme-dark) .chart-bar-wrap,
+body:not(.theme-dark) .usage-bar-wrap,
+body:not(.theme-dark) .progress-bar {
+  background: var(--gray-200) !important;
+}
+
+/* Filtros, selects, badges */
+body:not(.theme-dark) .filters {
+  border-color: var(--gray-200) !important;
+}
+
+body:not(.theme-dark) .filter-select {
+  border-color: var(--gray-200);
+  background: #FFFFFF;
+}
+
+body:not(.theme-dark) .audit-filters__input {
+  border-color: var(--gray-200);
+  background: #FFFFFF;
+}
+
+/* Modal */
+body:not(.theme-dark) .modal-content {
+  border-color: var(--gray-200);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Empty state y panel loading */
+body:not(.theme-dark) .state-loading,
+body:not(.theme-dark) .state-empty,
+body:not(.theme-dark) .state-error {
+  border-color: var(--gray-200) !important;
+}
+
+/* Sidebar: borde derecho visible */
+body:not(.theme-dark) .sidebar {
+  border-right: 1px solid var(--gray-200);
+}
+
+/* Botones secundarios: borde visible */
+body:not(.theme-dark) .btn-secondary {
+  border-color: var(--gray-300);
+  color: var(--gray-800);
+}
+
+body:not(.theme-dark) .btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--gray-50);
+}
+
+/* Breadcrumbs */
+body:not(.theme-dark) .breadcrumbs {
+  color: var(--gray-600);
+}
+
+body:not(.theme-dark) .breadcrumb-current {
+  color: var(--color-primary);
+}

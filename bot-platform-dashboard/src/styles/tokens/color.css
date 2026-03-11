@@ -50,10 +50,16 @@
   --surface-input: #FFFFFF;
   --surface-input-focus: #FFFFFF;
 
-  /* === Borders === */
+  /* === Borders (light: visibles sobre fondos claros) === */
   --border-subtle: rgba(0, 0, 0, 0.08);
   --border-medium: rgba(0, 0, 0, 0.12);
   --border-strong: rgba(0, 0, 0, 0.2);
+  --border-input-visible: #E5E5E5;
+
+  /* === Table (light) === */
+  --table-header-bg: #FAFAFA;
+  --table-row-border: rgba(0, 0, 0, 0.06);
+  --table-row-hover-bg: rgba(0, 212, 255, 0.04);
   --border-primary: var(--color-primary);
   --border-secondary: var(--color-secondary);
 
@@ -131,7 +137,7 @@
   --sidebar-hover-bg: var(--surface-elevated-hover);
   --sidebar-active-bg: var(--color-primary);
   --sidebar-active-text: var(--text-on-primary);
-  --sidebar-footer-bg: rgba(255, 255, 255, 0.05);
+  --sidebar-footer-bg: #F5F5F5;
   --sidebar-plan-text: var(--text-secondary);
   --btn-danger-bg: transparent;
   --btn-danger-border: var(--color-error);
@@ -150,6 +156,15 @@
   --badge-appointments-text: var(--color-secondary);
   --badge-tech_support-bg: rgba(236, 72, 153, 0.15);
   --badge-tech_support-text: #EC4899;
-  --badge-general-bg: var(--surface-elevated-hover);
-  --badge-general-text: var(--text-primary);
+  --badge-general-bg: var(--gray-100);
+  --badge-general-text: var(--gray-800);
+
+  /* Inbox y componentes que usan fallbacks */
+  --card-bg: var(--surface-elevated);
+  --border-color: var(--gray-200);
+  --primary-light: rgba(0, 212, 255, 0.3);
+  --primary-bg: rgba(0, 212, 255, 0.08);
+  --code-bg: var(--gray-100);
+  --hover-bg: var(--gray-50);
+  --text: var(--text-primary);
 }

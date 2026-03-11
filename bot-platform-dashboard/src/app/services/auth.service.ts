@@ -33,7 +33,7 @@ export class AuthService {
 
   register(data: RegisterRequest): Observable<AuthResponse> {
     return this.http
-      .post<AuthResponse>(`${this.authApiUrl}/api/auth/register`, data, {
+      .post<AuthResponse>(`${this.authApiUrl}/api/v1/auth/register`, data, {
         headers: this.authHeaders()
       })
       .pipe(
@@ -66,7 +66,7 @@ export class AuthService {
 
   login(data: LoginRequest): Observable<AuthResponse> {
     return this.http
-      .post<AuthResponse>(`${this.authApiUrl}/api/auth/login`, data, {
+      .post<AuthResponse>(`${this.authApiUrl}/api/v1/auth/login`, data, {
         headers: this.authHeaders()
       })
       .pipe(
@@ -81,7 +81,7 @@ export class AuthService {
 
   getCurrentUser(): Observable<AuthResponse> {
     return this.http
-      .get<AuthResponse>(`${this.authApiUrl}/api/auth/me`, {
+      .get<AuthResponse>(`${this.authApiUrl}/api/v1/auth/me`, {
         headers: this.authHeaders()
       })
       .pipe(
@@ -120,7 +120,7 @@ export class AuthService {
       return throwError(() => new Error('No hay refresh token disponible'));
     }
     return this.http
-      .post<AuthResponse>(`${this.authApiUrl}/api/auth/refresh`, { refreshToken }, {
+      .post<AuthResponse>(`${this.authApiUrl}/api/v1/auth/refresh`, { refreshToken }, {
         headers: new HttpHeaders({ 'Content-Type': 'application/json' })
       })
       .pipe(
@@ -135,7 +135,7 @@ export class AuthService {
 
   forgotPassword(email: string): Observable<{ message: string }> {
     return this.http
-      .post<{ message: string }>(`${this.authApiUrl}/api/auth/forgot-password`, { email }, {
+      .post<{ message: string }>(`${this.authApiUrl}/api/v1/auth/forgot-password`, { email }, {
         headers: new HttpHeaders({ 'Content-Type': 'application/json' })
       })
       .pipe(catchError(this.handleAuthError));
@@ -143,7 +143,7 @@ export class AuthService {
 
   resetPassword(token: string, newPassword: string, confirmPassword: string): Observable<{ status: string; message: string }> {
     return this.http
-      .post<{ status: string; message: string }>(`${this.authApiUrl}/api/auth/reset-password`, {
+      .post<{ status: string; message: string }>(`${this.authApiUrl}/api/v1/auth/reset-password`, {
         token,
         newPassword,
         confirmPassword
@@ -156,7 +156,7 @@ export class AuthService {
   resendVerification(email: string): Observable<{ status: string; message: string }> {
     return this.http
       .post<{ status: string; message: string }>(
-        `${this.authApiUrl}/api/auth/resend-verification?email=${encodeURIComponent(email)}`,
+        `${this.authApiUrl}/api/v1/auth/resend-verification?email=${encodeURIComponent(email)}`,
         {},
         { headers: this.authHeaders() }
       )
@@ -166,7 +166,7 @@ export class AuthService {
   changePassword(currentPassword: string, newPassword: string): Observable<{ status: string; message: string }> {
     return this.http
       .post<{ status: string; message: string }>(
-        `${this.authApiUrl}/api/auth/change-password`,
+        `${this.authApiUrl}/api/v1/auth/change-password`,
         { currentPassword, newPassword },
         { headers: this.authHeaders() }
       )

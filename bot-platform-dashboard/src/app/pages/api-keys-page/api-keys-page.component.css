@@ -92,3 +92,79 @@
   font-size: var(--text-sm);
   background: var(--gray-50);
 }
+
+/* Bloque colapsable "Cómo usar" */
+.help-block {
+  margin-bottom: var(--spacing-2xl);
+  border: 1px solid var(--border-card);
+  border-radius: var(--card-radius);
+  background: var(--surface-card);
+  overflow: hidden;
+}
+
+.help-block__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  background: none;
+  border: none;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.help-block__toggle:hover {
+  background: var(--gray-50);
+}
+
+.help-block__chevron {
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.help-block__chevron--open {
+  transform: rotate(180deg);
+}
+
+.help-block__content {
+  padding: 0 var(--spacing-xl) var(--spacing-xl);
+}
+
+.help-block__content p {
+  margin: 0 0 var(--spacing-md);
+  font-size: var(--text-sm);
+  color: var(--gray-700);
+}
+
+.help-block__content p:last-of-type {
+  margin-bottom: 0;
+}
+
+.help-block__code {
+  display: block;
+  padding: var(--spacing-lg);
+  background: var(--gray-100);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-family: monospace;
+  overflow-x: auto;
+  margin: var(--spacing-md) 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.help-block__hint {
+  font-size: var(--text-xs);
+  color: var(--gray-600);
+}
+
+.help-block__content code {
+  padding: 0.15em 0.4em;
+  background: var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-size: 0.9em;
+}

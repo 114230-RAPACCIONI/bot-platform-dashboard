@@ -38,23 +38,36 @@
   <div *ngIf="showCreateModal" class="modal-overlay" (click)="closeCreateModal()">
     <div class="modal-content" (click)="$event.stopPropagation()">
       <h2 class="modal-title">Nuevo webhook</h2>
+      <p class="modal-subtitle">Configurá en 3 pasos: URL, eventos y opcionalmente un secret para mayor seguridad.</p>
       <form [formGroup]="createForm" (ngSubmit)="onCreate()" class="modal-form">
-        <div class="form-group">
-          <label for="wh-url">URL</label>
-          <input id="wh-url" formControlName="url" class="form-input" placeholder="https://tu-servidor.com/webhook" />
+        <div class="form-step">
+          <span class="form-step__badge">1</span>
+          <div class="form-step__content">
+            <label for="wh-url" class="form-step__label">URL del webhook</label>
+            <p class="form-step__hint">La dirección a la que la plataforma enviará las notificaciones cuando ocurran los eventos.</p>
+            <input id="wh-url" formControlName="url" class="form-input" placeholder="https://tu-servidor.com/webhook" />
+          </div>
         </div>
-        <div class="form-group">
-          <label for="wh-secret">Secret (opcional)</label>
-          <input id="wh-secret" type="password" formControlName="secret" class="form-input"
-                 title="Opcional. Se usa para firmar las peticiones y verificar que son de la plataforma." />
-          <span class="form-hint" title="Opcional. Se usa para firmar las peticiones y verificar que son de la plataforma.">Opcional. Se usa para firmar las peticiones y verificar que son de la plataforma.</span>
+        <div class="form-step">
+          <span class="form-step__badge">2</span>
+          <div class="form-step__content">
+            <label class="form-step__label">Qué eventos querés recibir</label>
+            <p class="form-step__hint">Marcá los eventos que tu servidor debe procesar (por ejemplo: cuando el bot responda, cuando se alcance el límite del plan).</p>
+            <div class="checkbox-group">
+              <label *ngFor="let ev of eventOptions" class="checkbox-label">
+                <input type="checkbox" [checked]="createForm.get('events')?.value?.includes(ev)" (change)="toggleEvent(ev)" />
+                {{ getEventLabel(ev) }}
+              </label>
+            </div>
+          </div>
         </div>
-        <div class="form-group">
-          <label>Eventos</label>
-          <label *ngFor="let ev of eventOptions" class="checkbox-label">
-            <input type="checkbox" [checked]="createForm.get('events')?.value?.includes(ev)" (change)="toggleEvent(ev)" />
-            {{ getEventLabel(ev) }}
-          </label>
+        <div class="form-step">
+          <span class="form-step__badge">3</span>
+          <div class="form-step__content">
+            <label for="wh-secret" class="form-step__label">Secret (opcional)</label>
+            <p class="form-step__hint">Si lo configurás, las peticiones se firman con HMAC y podés verificar en tu servidor que son de la plataforma.</p>
+            <input id="wh-secret" type="password" formControlName="secret" class="form-input" placeholder="Dejá vacío si no usás firma" />
+          </div>
         </div>
         <div class="modal-actions">
           <button type="button" (click)="closeCreateModal()" class="btn btn-secondary" [disabled]="isCreating">Cancelar</button>

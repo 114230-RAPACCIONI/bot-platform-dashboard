@@ -16,8 +16,8 @@
 }
 
 .data-table thead {
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--table-header-bg);
+  border-bottom: 1px solid var(--table-row-border);
 }
 
 .data-table th {
@@ -32,7 +32,7 @@
 
 .data-table td {
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--table-row-border);
   color: var(--text-primary);
   overflow-wrap: break-word;
   word-break: break-word;
@@ -43,5 +43,5 @@
 }
 
 .data-table tbody tr:hover {
-  background: rgba(0, 212, 255, 0.05);
+  background: var(--table-row-hover-bg);
 }

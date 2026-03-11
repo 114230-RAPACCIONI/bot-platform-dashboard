@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from './api.service';
-import { environment } from '../constants/environment';
 import { AuditPage } from '../models/audit.model';
 
 @Injectable({ providedIn: 'root' })
@@ -23,26 +22,12 @@ export class AuditService {
     return this.apiService.get<AuditPage>(`/api/audit${query ? '?' + query : ''}`);
   }
 
-  /** Descarga export (CSV, PDF o xlsx). Retorna Blob para guardar archivo. */
+  /** Descarga export (CSV, PDF o xlsx). Retorna Blob para guardar archivo. Usa ApiService para /api/v1/ y paso por interceptor. */
   exportAudit(format: 'csv' | 'pdf' | 'xlsx', fromDate?: string, toDate?: string): Observable<Blob> {
     const q = new URLSearchParams({ format });
     if (fromDate) q.set('fromDate', fromDate);
     if (toDate) q.set('toDate', toDate);
-    const baseUrl = environment.apiUrl;
-    const url = `${baseUrl}/api/audit/export?${q.toString()}`;
-    const token = localStorage.getItem('authToken');
-    const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
-    return new Observable(observer => {
-      fetch(url, { headers })
-        .then(res => {
-          if (!res.ok) throw new Error(res.statusText);
-          return res.blob();
-        })
-        .then(blob => {
-          observer.next(blob);
-          observer.complete();
-        })
-        .catch(err => observer.error(err));
-    });
+    const query = q.toString();
+    return this.apiService.getBlob(`/api/audit/export${query ? '?' + query : ''}`);
   }
 }

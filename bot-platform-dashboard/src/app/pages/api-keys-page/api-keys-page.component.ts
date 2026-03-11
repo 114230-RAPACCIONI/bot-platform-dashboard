@@ -11,6 +11,7 @@ import { LoadingSpinnerComponent } from '../../components/common/loading-spinner
 import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
 import { ConfirmModalComponent } from '../../components/common/confirm-modal/confirm-modal.component';
 import { getErrorMessage } from '../../utils/error.utils';
+import { environment } from '../../constants/environment';
 
 @Component({
   selector: 'app-api-keys-page',
@@ -34,6 +35,8 @@ export class ApiKeysPageComponent implements OnInit {
   keyToDelete: ApiKey | null = null;
   isDeletingKey: boolean = false;
   isCreatingKey: boolean = false;
+  showHowToUse = false;
+  apiBaseUrl = environment.apiUrl || 'https://api.ejemplo.com';
 
   constructor(
     private apiKeyService: ApiKeyService,

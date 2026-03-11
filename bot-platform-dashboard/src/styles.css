@@ -30,4 +30,5 @@
 @import 'styles/utilities/animations.css';
 
 /* ========== 6. Themes ========== */
+@import 'styles/themes/light.css';
 @import 'styles/themes/dark.css';

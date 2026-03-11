@@ -12,6 +12,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
+import { getMessageFromHttpError } from '../utils/error.utils';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -74,13 +75,14 @@ export class AuthInterceptor implements HttpInterceptor {
           this.router.navigate(['/login']);
         }
 
-        // 403, 429, 500: notificación al usuario (Fase 9)
-        if (error.status === 403) {
-          this.notification.warning(error.error?.error || 'No tenés permiso para esta acción');
-        } else if (error.status === 429) {
-          this.notification.warning(error.error?.message || 'Demasiadas peticiones. Esperá un momento.');
-        } else if (error.status >= 500) {
-          this.notification.error(error.error?.error || 'Error del servidor. Intentá más tarde.');
+        // 403, 429, 409, 5xx: mensaje claro según código del backend
+        if (error.status === 403 || error.status === 429 || error.status === 409 || error.status >= 500) {
+          const message = getMessageFromHttpError(error);
+          if (error.status >= 500) {
+            this.notification.error(message);
+          } else {
+            this.notification.warning(message);
+          }
         }
 
         return throwError(() => error);
@@ -89,9 +91,9 @@ export class AuthInterceptor implements HttpInterceptor {
   }
 
   private isAuthEndpoint(url: string): boolean {
-    return url.includes('/api/auth/login')
-      || url.includes('/api/auth/register')
-      || url.includes('/api/auth/refresh');
+    return url.includes('auth/login')
+      || url.includes('auth/register')
+      || url.includes('auth/refresh');
   }
 }
 
