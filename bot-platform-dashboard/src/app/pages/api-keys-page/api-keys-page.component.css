@@ -6,6 +6,50 @@
   gap: var(--spacing-2xl);
 }
 
+.api-keys-table-wrap {
+  border: 1px solid var(--border-card);
+  border-radius: var(--card-radius);
+  background: var(--surface-card);
+  box-shadow: var(--card-shadow);
+  overflow: auto;
+}
+
+.api-keys-table {
+  width: 100%;
+  min-width: 980px;
+}
+
+.key-cell strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.key-name-strong {
+  font-weight: 700;
+}
+
+.row-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: nowrap;
+}
+
+.row-actions .btn-icon-only {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.row-actions .btn-icon-only svg {
+  width: 16px;
+  height: 16px;
+}
+
 .api-key-card {
   background: var(--surface-card);
   border-radius: var(--card-radius);
@@ -96,9 +140,9 @@
 /* Bloque colapsable "Cómo usar" */
 .help-block {
   margin-bottom: var(--spacing-2xl);
-  border: 1px solid var(--border-card);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--card-radius);
-  background: var(--surface-card);
+  background: var(--surface-elevated);
   overflow: hidden;
 }
 
@@ -108,17 +152,18 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--spacing-lg) var(--spacing-xl);
-  background: none;
+  background: var(--surface-elevated);
   border: none;
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--primary);
+  color: var(--text-primary);
   cursor: pointer;
   text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .help-block__toggle:hover {
-  background: var(--gray-50);
+  background: var(--surface-elevated-hover);
 }
 
 .help-block__chevron {
@@ -131,13 +176,30 @@
 }
 
 .help-block__content {
+  margin-top: var(--spacing-sm);  
   padding: 0 var(--spacing-xl) var(--spacing-xl);
 }
 
 .help-block__content p {
   margin: 0 0 var(--spacing-md);
   font-size: var(--text-sm);
-  color: var(--gray-700);
+  color: var(--text-secondary);
+}
+
+.help-steps {
+  margin: 0 0 var(--spacing-md);
+  padding-left: 1.2rem;
+}
+
+.help-steps li {
+  margin: 0 0 var(--spacing-xs);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.help-block__content li strong {
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .help-block__content p:last-of-type {
@@ -148,6 +210,8 @@
   display: block;
   padding: var(--spacing-lg);
   background: var(--gray-100);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   font-size: 0.8rem;
   font-family: monospace;
@@ -159,12 +223,70 @@
 
 .help-block__hint {
   font-size: var(--text-xs);
-  color: var(--gray-600);
+  color: var(--text-secondary);
 }
 
 .help-block__content code {
   padding: 0.15em 0.4em;
   background: var(--gray-200);
+  color: var(--text-primary);
   border-radius: var(--radius-sm);
   font-size: 0.9em;
+}
+
+body.theme-dark .api-keys-page .help-block {
+  background: var(--surface-elevated) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .api-keys-page .help-block__toggle {
+  background: var(--surface-elevated) !important;
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .api-keys-page .help-block__toggle:hover {
+  background: var(--surface-elevated-hover) !important;
+}
+
+body.theme-dark .api-keys-page .help-block__code {
+  background: var(--surface-input) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Contraste fuerte en dark mode para API Keys (evita blanco/lavado) */
+:host-context(.theme-dark) .api-keys-table-wrap,
+body.theme-dark .api-keys-page .api-keys-table-wrap {
+  background: #111827 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+:host-context(.theme-dark) .api-keys-page .api-keys-table thead,
+body.theme-dark .api-keys-page .api-keys-table thead {
+  background: #0f172a !important;
+}
+
+:host-context(.theme-dark) .api-keys-page .api-keys-table th,
+body.theme-dark .api-keys-page .api-keys-table th {
+  color: #cbd5e1 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+:host-context(.theme-dark) .api-keys-page .api-keys-table td,
+body.theme-dark .api-keys-page .api-keys-table td {
+  color: #f8fafc !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+:host-context(.theme-dark) .api-keys-page .api-keys-table tbody tr:hover,
+body.theme-dark .api-keys-page .api-keys-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+:host-context(.theme-dark) .api-keys-page .row-actions .btn.btn-secondary,
+body.theme-dark .api-keys-page .row-actions .btn.btn-secondary {
+  background: #1f2937 !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
 }

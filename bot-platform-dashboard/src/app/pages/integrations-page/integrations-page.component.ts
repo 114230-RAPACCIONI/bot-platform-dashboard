@@ -10,6 +10,7 @@ import {
 } from '../../models/integration.model';
 import { getErrorMessage } from '../../utils/error.utils';
 import { SkeletonBlocksComponent } from '../../components/common/skeleton/skeleton-blocks.component';
+import { getWebhookEventLabel } from '../../constants/labels';
 
 const INTEGRATION_EVENT_OPTIONS = [
   'message_processed',
@@ -219,5 +220,9 @@ export class IntegrationsPageComponent implements OnInit {
     } catch {
       return [];
     }
+  }
+
+  getEventLabel(eventType: string): string {
+    return getWebhookEventLabel(eventType);
   }
 }

@@ -140,31 +140,4 @@
     </div>
   </section>
 
-  <!-- Acciones Rápidas -->
-  <section class="section section--actions">
-    <h2 class="section__title">Acciones Rápidas</h2>
-    <div class="actions-grid">
-      <button (click)="goToCreateBot()" class="action-card action-card--primary">
-        <span class="action-card__icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
-        </span>
-        <span class="action-card__label">Crear Nuevo Bot</span>
-        <span class="action-card__hint">Configurá nombre, tipo y modelo</span>
-      </button>
-      <button (click)="goToApiKeys()" class="action-card">
-        <span class="action-card__icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><path d="m4 22 5-5"/><path d="m9 17 4 4"/></svg>
-        </span>
-        <span class="action-card__label">Generar API Key</span>
-        <span class="action-card__hint">Para integrar con tu app</span>
-      </button>
-      <button *ngIf="subscription?.plan !== 'ENTERPRISE'" (click)="goToSubscription()" class="action-card">
-        <span class="action-card__icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-        </span>
-        <span class="action-card__label">Actualizar Plan</span>
-        <span class="action-card__hint">Más bots y mensajes</span>
-      </button>
-    </div>
-  </section>
 </div>

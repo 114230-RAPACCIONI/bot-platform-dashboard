@@ -325,8 +325,8 @@
 
 /* Onboarding: primeros pasos */
 .onboarding-block {
-  background: var(--primary-light-bg);
-  border: 1px solid var(--primary);
+  background: var(--color-info-bg);
+  border: 1px solid var(--color-info-border);
   border-radius: var(--card-radius-lg);
   padding: var(--spacing-2xl);
   margin-bottom: var(--spacing-4xl);
@@ -335,13 +335,13 @@
 .onboarding-block__title {
   font-size: var(--text-lg);
   font-weight: 600;
-  color: var(--gray-900);
+  color: var(--text-primary);
   margin: 0 0 var(--spacing-xs) 0;
 }
 
 .onboarding-block__subtitle {
   font-size: var(--text-sm);
-  color: var(--gray-600);
+  color: var(--text-secondary);
   margin: 0 0 var(--spacing-lg) 0;
 }
 
@@ -359,14 +359,14 @@
   gap: var(--spacing-lg);
   align-items: flex-start;
   padding: var(--spacing-lg);
-  background: var(--surface-card);
+  background: var(--surface-elevated);
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-card);
+  border: 1px solid var(--border-subtle);
 }
 
 .onboarding-step--current {
-  border-color: var(--primary);
-  background: var(--gray-50);
+  border-color: var(--color-primary);
+  background: var(--color-info-bg);
 }
 
 .onboarding-step__number {
@@ -374,7 +374,7 @@
   height: 28px;
   border-radius: 50%;
   background: var(--gray-200);
-  color: var(--gray-700);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -384,21 +384,37 @@
 }
 
 .onboarding-step--current .onboarding-step__number {
-  background: var(--primary);
+  background: var(--color-primary);
   color: #fff;
 }
 
 .onboarding-step__content strong {
   display: block;
+  color: var(--text-primary);
   margin-bottom: var(--spacing-xs);
 }
 
 .onboarding-step__content p {
   font-size: var(--text-sm);
-  color: var(--gray-600);
+  color: var(--text-secondary);
   margin: 0 0 var(--spacing-md) 0;
 }
 
 .onboarding-step__content .btn {
   margin-top: var(--spacing-xs);
+}
+
+body.theme-dark .dashboard-page .onboarding-block {
+  background: rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.35);
+}
+
+body.theme-dark .dashboard-page .onboarding-step {
+  background: var(--surface-elevated) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+body.theme-dark .dashboard-page .onboarding-step--current {
+  background: rgba(0, 212, 255, 0.12) !important;
+  border-color: var(--color-primary) !important;
 }

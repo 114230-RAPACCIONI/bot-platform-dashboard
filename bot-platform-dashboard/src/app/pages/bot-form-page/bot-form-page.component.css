@@ -44,12 +44,18 @@
   border-radius: var(--card-radius-lg);
   padding: var(--spacing-3xl);
   box-shadow: var(--card-shadow);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-card);
   transition: box-shadow 0.2s;
+  color: var(--text-primary);
 }
 
 .bot-form.card:hover {
   box-shadow: var(--card-shadow-hover);
+}
+
+/* Evita el velo decorativo de .card::before, que reduce contraste visual en el formulario */
+.bot-form-page .bot-form.card::before {
+  display: none !important;
 }
 
 .form-section {
@@ -106,7 +112,7 @@
 .form-section__title {
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--gray-900);
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -189,7 +195,7 @@
   display: block;
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--gray-700);
+  color: var(--text-primary);
   margin-bottom: var(--spacing-sm);
 }
 
@@ -200,20 +206,21 @@
 .form-input {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--border-input-visible);
   border-radius: 10px;
   font-size: var(--text-base);
-  color: var(--gray-900);
+  color: var(--text-primary);
+  background: var(--surface-input);
   transition: border-color 0.2s, box-shadow 0.2s;
   font-family: inherit;
 }
 
 .form-input::placeholder {
-  color: var(--gray-400);
+  color: var(--text-tertiary);
 }
 
 .form-input:hover:not(:disabled):not(.form-input--error) {
-  border-color: var(--gray-300);
+  border-color: var(--border-medium);
 }
 
 .form-input:focus {
@@ -231,9 +238,9 @@
 }
 
 .form-input[readonly] {
-  background: var(--gray-50);
+  background: var(--gray-100);
   cursor: not-allowed;
-  color: var(--gray-600);
+  color: var(--text-secondary);
 }
 
 .form-input--select {
@@ -269,7 +276,7 @@
   gap: var(--spacing-md);
   cursor: pointer;
   font-size: var(--text-sm);
-  color: var(--gray-700);
+  color: var(--text-primary);
 }
 
 .form-checkbox input {
@@ -362,9 +369,9 @@
 }
 
 .form-banner--error {
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid var(--color-error-border);
 }
 
 /* Footer del form */
@@ -412,11 +419,121 @@
 
 .btn-secondary {
   background: var(--gray-100);
-  color: var(--gray-700);
+  color: var(--text-primary);
 }
 
 .btn-secondary:hover {
   background: var(--gray-200);
+}
+
+/* Contraste fuerte para todos los textos del formulario */
+.bot-form-page .bot-form.card,
+.bot-form-page .bot-form.card .form-label,
+.bot-form-page .bot-form.card .form-section__title,
+.bot-form-page .bot-form.card .form-checkbox__label,
+.bot-form-page .bot-form.card .form-hint,
+.bot-form-page .bot-form.card .form-section__toggle {
+  color: var(--text-primary);
+}
+
+.bot-form-page .bot-form.card .form-hint {
+  color: var(--text-secondary);
+}
+
+.bot-form-page .bot-form.card .form-input,
+.bot-form-page .bot-form.card .form-input--select,
+.bot-form-page .bot-form.card .form-input--textarea {
+  color: var(--text-primary);
+  background: var(--surface-input);
+  border-color: var(--border-input-visible);
+}
+
+.bot-form-page .bot-form.card .form-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.bot-form-page .bot-form.card .form-input--select option {
+  color: var(--text-primary);
+  background: var(--surface-elevated);
+}
+
+body.theme-dark .bot-form-page .bot-form.card {
+  background: var(--surface-elevated);
+  border-color: var(--border-subtle);
+}
+
+body.theme-dark .bot-form-page .form-input {
+  background: var(--surface-input);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+body.theme-dark .bot-form-page .form-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+body.theme-dark .bot-form-page .form-input:focus {
+  border-color: var(--color-primary);
+}
+
+body.theme-dark .bot-form-page .form-section--basic {
+  border-bottom-color: var(--border-subtle);
+}
+
+body.theme-dark .bot-form-page .form-footer {
+  border-top-color: var(--border-subtle);
+}
+
+/* Forzado de contraste en dark mode (evita formulario blanco) */
+:host-context(.theme-dark) .bot-form.card,
+body.theme-dark .bot-form-page .bot-form.card {
+  background: #111827 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #f8fafc !important;
+}
+
+:host-context(.theme-dark) .bot-form.card .form-label,
+:host-context(.theme-dark) .bot-form.card .form-section__title,
+:host-context(.theme-dark) .bot-form.card .form-checkbox__label,
+:host-context(.theme-dark) .bot-form.card .form-section__toggle,
+body.theme-dark .bot-form-page .bot-form.card .form-label,
+body.theme-dark .bot-form-page .bot-form.card .form-section__title,
+body.theme-dark .bot-form-page .bot-form.card .form-checkbox__label,
+body.theme-dark .bot-form-page .bot-form.card .form-section__toggle {
+  color: #f8fafc !important;
+}
+
+:host-context(.theme-dark) .bot-form.card .form-hint,
+body.theme-dark .bot-form-page .bot-form.card .form-hint {
+  color: #cbd5e1 !important;
+}
+
+:host-context(.theme-dark) .bot-form.card .form-input,
+:host-context(.theme-dark) .bot-form.card .form-input--select,
+:host-context(.theme-dark) .bot-form.card .form-input--textarea,
+body.theme-dark .bot-form-page .bot-form.card .form-input,
+body.theme-dark .bot-form-page .bot-form.card .form-input--select,
+body.theme-dark .bot-form-page .bot-form.card .form-input--textarea {
+  background: #0b1220 !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+:host-context(.theme-dark) .bot-form.card .form-input::placeholder,
+body.theme-dark .bot-form-page .bot-form.card .form-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+:host-context(.theme-dark) .bot-form.card .form-input:focus,
+body.theme-dark .bot-form-page .bot-form.card .form-input:focus {
+  border-color: #00d4ff !important;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.18) !important;
+}
+
+:host-context(.theme-dark) .bot-form.card .form-input--select option,
+body.theme-dark .bot-form-page .bot-form.card .form-input--select option {
+  background: #0b1220 !important;
+  color: #f8fafc !important;
 }
 
 @media (max-width: 768px) {

@@ -13,13 +13,38 @@
       <svg class="help-block__chevron" [class.help-block__chevron--open]="showHowToUse" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     <div *ngIf="showHowToUse" class="help-block__content">
-      <p>En cada petición a la API, enviá el header <code>X-API-Key</code> con el valor de tu clave. Así la plataforma identifica tu cuenta y el bot asociado.</p>
+      <p>
+        Para consumir el bot usando esta API Key, enviá el header <code>X-API-Key</code> en cada request.
+      </p>
+
+      <ol class="help-steps">
+        <li>
+          <strong>Endpoint:</strong> <code>POST {{ apiBaseUrl }}/api/v1/bot/message</code>
+        </li>
+        <li>
+          <strong>Header:</strong> <code>X-API-Key: tu-clave-aqui</code>
+        </li>
+        <li>
+          <strong>Body:</strong> <code>&#123; botId, userId, message &#125;</code>
+          (y opcionalmente <code>sessionId</code> o <code>requestId</code>)
+        </li>
+      </ol>
+
       <p><strong>Ejemplo (curl):</strong></p>
       <pre class="help-block__code">curl -X POST {{ apiBaseUrl }}/api/v1/bot/message \
   -H "Content-Type: application/json" \
   -H "X-API-Key: tu-clave-aqui" \
-  -d '&#123;"botId": "...", "userId": "...", "message": "Hola"&#125;'</pre>
-      <p class="help-block__hint">Reemplazá <code>tu-clave-aqui</code> por la API Key que creaste. No compartas la clave ni la subas a repositorios públicos.</p>
+  -d '&#123;
+    "botId": "bot-123",
+    "userId": "1",
+    "message": "Hola",
+    "sessionId": "mi-sesion-1"
+  &#125;'</pre>
+
+      <p class="help-block__hint">
+        Reemplazá <code>tu-clave-aqui</code>, <code>botId</code> y <code>userId</code> por tus valores.
+        No compartas la API Key ni la publiques en repositorios.
+      </p>
     </div>
   </section>
 
@@ -35,33 +60,76 @@
     </button>
   </div>
 
-  <div *ngIf="!isLoading && apiKeys.length > 0" class="api-keys-list">
-    <div *ngFor="let key of apiKeys" class="api-key-card">
-      <div class="key-header">
-        <h3 class="key-name">{{ key.name }}</h3>
-        <span class="key-status" [class.active]="key.active" [class.inactive]="!key.active">
-          {{ key.active ? 'Activa' : 'Inactiva' }}
-        </span>
-      </div>
-      <div class="key-info">
-        <p><strong>Bot asociado:</strong> {{ getBotName(key.botId) }}</p>
-        <p><strong>Creada:</strong> {{ key.createdAt | date:'short' }}</p>
-        <p *ngIf="key.lastUsedAt"><strong>Último uso:</strong> {{ key.lastUsedAt | date:'short' }}</p>
-      </div>
-      <div class="key-actions">
-        <button (click)="toggleKeyActive(key)" class="btn btn-sm" [class.btn-success]="!key.active" [class.btn-warning]="key.active">
-          {{ key.active ? 'Desactivar' : 'Activar' }}
-        </button>
-        <button (click)="openRegenerateModal(key)" class="btn btn-sm btn-secondary btn-with-icon">
-          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
-          <span>Regenerar</span>
-        </button>
-        <button (click)="openDeleteKeyModal(key)" class="btn btn-sm btn-danger btn-with-icon">
-          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
-          <span>Eliminar</span>
-        </button>
-      </div>
-    </div>
+  <div *ngIf="!isLoading && apiKeys.length > 0" class="api-keys-table-wrap">
+    <table class="data-table api-keys-table">
+      <thead>
+        <tr>
+          <th>API Key</th>
+          <th>Estado</th>
+          <th>Bot</th>
+          <th>Creada</th>
+          <th>Último uso</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let key of apiKeys">
+          <td class="key-cell">
+            <strong class="key-name-strong">{{ key.name }}</strong>
+          </td>
+          <td>
+            <span class="key-status" [class.active]="key.active" [class.inactive]="!key.active">
+              {{ key.active ? 'Activa' : 'Inactiva' }}
+            </span>
+          </td>
+          <td>{{ getBotName(key.botId) }}</td>
+          <td>{{ key.createdAt | date:'short' }}</td>
+          <td>{{ key.lastUsedAt ? (key.lastUsedAt | date:'short') : 'N/A' }}</td>
+          <td>
+            <div class="row-actions">
+              <button
+                (click)="toggleKeyActive(key)"
+                class="btn btn-sm btn-icon-only"
+                [class.btn-success]="!key.active"
+                [class.btn-warning]="key.active"
+                [title]="key.active ? 'Desactivar API Key' : 'Activar API Key'"
+                [attr.aria-label]="key.active ? 'Desactivar API Key' : 'Activar API Key'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2v10"/>
+                  <path d="M18.4 5.6a9 9 0 1 1-12.8 0"/>
+                </svg>
+              </button>
+
+              <button
+                (click)="openRegenerateModal(key)"
+                class="btn btn-sm btn-secondary btn-icon-only"
+                title="Regenerar API Key"
+                aria-label="Regenerar API Key">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 2v6h-6"/>
+                  <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+                  <path d="M3 22v-6h6"/>
+                  <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+                </svg>
+              </button>
+
+              <button
+                (click)="openDeleteKeyModal(key)"
+                class="btn btn-sm btn-danger btn-icon-only"
+                title="Eliminar API Key"
+                aria-label="Eliminar API Key">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  <line x1="10" x2="10" y1="11" y2="17"/>
+                  <line x1="14" x2="14" y1="11" y2="17"/>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
   <!-- Modal: Crear API Key -->

@@ -47,37 +47,87 @@
     <p class="empty-state__p">No hay bots que coincidan con los filtros. Probá cambiar los filtros o creá uno nuevo.</p>
   </div>
 
-  <div *ngIf="!isLoading && filteredBots.length > 0" class="bots-grid">
-    <div *ngFor="let bot of filteredBots" class="bot-card">
-      <div class="bot-header">
-        <h3 class="bot-name">{{ bot.name }}</h3>
-        <span class="bot-type-badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type | botTypeLabel }}</span>
-      </div>
-      <p class="bot-description">{{ bot.description || 'Sin descripción' }}</p>
-      <div class="bot-meta">
-        <span class="bot-status" [class.active]="bot.active" [class.inactive]="!bot.active">
-          {{ bot.active ? 'Activo' : 'Inactivo' }}
-        </span>
-        <span class="bot-date">Creado: {{ bot.createdAt ? (bot.createdAt | date:'short') : 'N/A' }}</span>
-      </div>
-      <div class="bot-actions">
-        <button (click)="toggleBotActive(bot)" class="btn btn-sm" [class.btn-success]="!bot.active" [class.btn-warning]="bot.active">
-          {{ bot.active ? 'Desactivar' : 'Activar' }}
-        </button>
-        <button routerLink="/bots/{{ bot.id }}/config" class="btn btn-sm btn-secondary btn-with-icon">
-          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span>Configurar</span>
-        </button>
-        <button [routerLink]="['/bots', bot.id]" class="btn btn-sm btn-secondary btn-with-icon">
-          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span>Ver</span>
-        </button>
-        <button (click)="openDeleteModal(bot)" class="btn btn-sm btn-danger btn-with-icon">
-          <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
-          <span>Eliminar</span>
-        </button>
-      </div>
-    </div>
+  <div *ngIf="!isLoading && filteredBots.length > 0" class="bots-table-wrap">
+    <table class="data-table bots-table">
+      <thead>
+        <tr>
+          <th>Bot</th>
+          <th>Tipo</th>
+          <th>Estado</th>
+          <th>Creado</th>
+          <th>Descripción</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let bot of filteredBots">
+          <td class="bot-cell">
+            <strong>{{ bot.name }}</strong>
+            <span class="bot-id">{{ bot.id }}</span>
+          </td>
+          <td>
+            <span class="bot-type-badge" [class]="'badge-' + bot.type.toLowerCase()">{{ bot.type | botTypeLabel }}</span>
+          </td>
+          <td>
+            <span class="bot-status" [class.active]="bot.active" [class.inactive]="!bot.active">
+              {{ bot.active ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td>{{ bot.createdAt ? (bot.createdAt | date:'short') : 'N/A' }}</td>
+          <td class="bot-description-cell" [title]="bot.description || 'Sin descripción'">
+            {{ bot.description || 'Sin descripción' }}
+          </td>
+          <td>
+            <div class="row-actions">
+              <button
+                (click)="toggleBotActive(bot)"
+                class="btn btn-sm btn-icon-only"
+                [class.btn-success]="!bot.active"
+                [class.btn-warning]="bot.active"
+                [title]="bot.active ? 'Desactivar bot' : 'Activar bot'"
+                [attr.aria-label]="bot.active ? 'Desactivar bot' : 'Activar bot'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2v10"/>
+                  <path d="M18.4 5.6a9 9 0 1 1-12.8 0"/>
+                </svg>
+              </button>
+              <button
+                routerLink="/bots/{{ bot.id }}/config"
+                class="btn btn-sm btn-secondary btn-icon-only"
+                title="Editar configuración"
+                aria-label="Editar configuración">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+              <button
+                [routerLink]="['/bots', bot.id]"
+                class="btn btn-sm btn-secondary btn-icon-only"
+                title="Ver bot"
+                aria-label="Ver bot">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+              <button
+                (click)="openDeleteModal(bot)"
+                class="btn btn-sm btn-danger btn-icon-only"
+                title="Eliminar bot"
+                aria-label="Eliminar bot">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  <line x1="10" x2="10" y1="11" y2="17"/>
+                  <line x1="14" x2="14" y1="11" y2="17"/>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
   <app-confirm-modal

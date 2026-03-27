@@ -28,7 +28,7 @@
         <span class="integration-card__url">{{ i.configMasked }}</span>
       </div>
       <div class="integration-card__events">
-        <span *ngFor="let e of getEventsFromConfig(i.configMasked)" class="badge badge--event">{{ e }}</span>
+        <span *ngFor="let e of getEventsFromConfig(i.configMasked)" class="badge badge--event">{{ getEventLabel(e) }}</span>
       </div>
       <div class="integration-card__meta">Creado: {{ i.createdAt | date:'short' }}</div>
       <div class="integration-card__actions">
@@ -61,7 +61,7 @@
           <div class="checkbox-group">
             <label *ngFor="let ev of eventOptions" class="checkbox-label">
               <input type="checkbox" [checked]="createForm.get('events')?.value?.includes(ev)" (change)="toggleCreateEvent(ev)" />
-              {{ ev }}
+              {{ getEventLabel(ev) }}
             </label>
           </div>
         </div>
