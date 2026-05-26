@@ -1,6 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { SubscriptionService } from '../../../services/subscription.service';
 import { SidebarService } from '../../../services/sidebar.service';
 import { AuthService } from '../../../services/auth.service';
@@ -18,6 +20,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
   isOpen = false;
   isMobile = false;
   private resizeListener = (): void => this.checkMobile();
+  private destroy$ = new Subject<void>();
 
   constructor(
     private subscriptionService: SubscriptionService,
@@ -29,11 +32,15 @@ export class SidebarComponent implements OnInit, OnDestroy {
     this.loadCurrentSubscription();
     this.checkMobile();
     window.addEventListener('resize', this.resizeListener);
-    this.sidebarService.openRequest$.subscribe(() => { this.isOpen = true; });
+    this.sidebarService.openRequest$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => { this.isOpen = true; });
   }
 
   ngOnDestroy(): void {
     window.removeEventListener('resize', this.resizeListener);
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   checkMobile(): void {

@@ -1,0 +1,15 @@
+node_modules
+dist
+.angular
+.git
+.gitignore
+.idea
+.vscode
+*.log
+coverage
+.env
+.env.*
+README.md
+DESIGN-SYSTEM-AUDIT.md
+TAILWIND-SETUP.md
+docs

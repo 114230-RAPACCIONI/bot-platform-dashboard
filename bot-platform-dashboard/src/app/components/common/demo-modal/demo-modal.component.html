@@ -1,0 +1,58 @@
+<div
+  *ngIf="open"
+  class="demo-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="demo-modal-title"
+  (click)="onBackdropClick($event)"
+>
+  <div #dialog class="demo-dialog">
+    <header class="demo-header">
+      <div class="demo-title">
+        <span class="demo-badge">DEMO</span>
+        <h2 id="demo-modal-title">Cómo se ve una conversación real</h2>
+      </div>
+      <button
+        type="button"
+        class="demo-close"
+        (click)="close()"
+        aria-label="Cerrar demo"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="demo-channel">
+      <span class="demo-channel-dot"></span>
+      WhatsApp Business · respuesta automática
+    </div>
+
+    <div class="demo-chat" aria-live="polite">
+      <div
+        *ngFor="let turn of visibleTurns; let i = index"
+        class="demo-bubble"
+        [class.demo-bubble--user]="turn.role === 'user'"
+        [class.demo-bubble--bot]="turn.role === 'bot'"
+        [style.animation-delay]="i * 0.05 + 's'"
+      >
+        <span class="demo-bubble-label" *ngIf="turn.role === 'bot'">Bot</span>
+        <p>{{ turn.text }}</p>
+      </div>
+    </div>
+
+    <footer class="demo-footer">
+      <p class="demo-footer-text">
+        Esto es exactamente lo que tu cliente recibe. Sin código, sin equipo extra.
+      </p>
+      <a routerLink="/register" class="demo-cta" (click)="close()">
+        Probarlo gratis
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </footer>
+  </div>
+</div>

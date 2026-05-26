@@ -1,0 +1,38 @@
+<div class="legal-page">
+  <header class="legal-header">
+    <div class="container">
+      <a routerLink="/" class="legal-logo-link" aria-label="Volver al inicio">
+        <app-brand-logo size="md" variant="light"></app-brand-logo>
+      </a>
+      <nav class="legal-header-nav">
+        <a routerLink="/login" class="legal-link">Iniciar sesión</a>
+        <a routerLink="/register" class="legal-link legal-link--primary">Crear cuenta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="container container--narrow">
+      <p class="legal-back">
+        <a routerLink="/">&larr; Volver al inicio</a>
+      </p>
+      <h1 class="legal-title">{{ title }}</h1>
+      <p class="legal-updated">Última actualización: {{ lastUpdated }}</p>
+
+      <section *ngFor="let section of sections" class="legal-section">
+        <h2>{{ section.heading }}</h2>
+        <p *ngFor="let para of section.body">{{ para }}</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="legal-footer">
+    <div class="container">
+      <p>&copy; {{ currentYear }} Botly.
+        <a routerLink="/terms">Términos</a> ·
+        <a routerLink="/privacy">Privacidad</a> ·
+        <a routerLink="/contact">Contacto</a>
+      </p>
+    </div>
+  </footer>
+</div>

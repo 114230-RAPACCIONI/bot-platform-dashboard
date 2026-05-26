@@ -139,6 +139,18 @@
   margin-bottom: 2.5rem;
 }
 
+.auth-logo-link {
+  display: inline-flex;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.auth-logo-link:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 4px;
+}
+
 .logo {
   display: inline-flex;
   align-items: center;

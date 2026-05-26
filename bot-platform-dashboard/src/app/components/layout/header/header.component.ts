@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, ViewChild, OnInit } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild, OnInit, OnDestroy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
@@ -12,11 +12,13 @@ import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
   imports: [RouterModule, CommonModule, BreadcrumbComponent],
   templateUrl: './header.component.html'
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit, OnDestroy {
   isUserMenuOpen = false;
   isNotificationsOpen = false;
   userInitial = 'U';
   isMobile = false;
+
+  private resizeHandler: (() => void) | null = null;
 
   @ViewChild('userMenuRef') userMenuRef?: ElementRef<HTMLElement>;
   @ViewChild('notifRef') notifRef?: ElementRef<HTMLElement>;
@@ -41,7 +43,15 @@ export class HeaderComponent implements OnInit {
     });
     this.isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
     if (typeof window !== 'undefined') {
-      window.addEventListener('resize', () => { this.isMobile = window.innerWidth < 768; });
+      this.resizeHandler = () => { this.isMobile = window.innerWidth < 768; };
+      window.addEventListener('resize', this.resizeHandler);
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.resizeHandler && typeof window !== 'undefined') {
+      window.removeEventListener('resize', this.resizeHandler);
+      this.resizeHandler = null;
     }
   }
 

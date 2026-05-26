@@ -1,0 +1,224 @@
+:host {
+  display: contents;
+}
+
+.demo-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 12, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: backdrop-in 0.2s ease;
+}
+
+.demo-dialog {
+  width: 100%;
+  max-width: 520px;
+  background: linear-gradient(180deg, #15151f 0%, #0e0e16 100%);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 1rem;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  padding: 1.5rem;
+  animation: dialog-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  color: #e5e7eb;
+}
+
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.demo-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.demo-title h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.demo-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6366f1 0%, #a78bfa 100%);
+  color: #ffffff;
+}
+
+.demo-close {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #c4b5fd;
+  border-radius: 0.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.demo-close:hover {
+  background: rgba(99, 102, 241, 0.15);
+  color: #ffffff;
+}
+
+.demo-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  padding: 0.4rem 0.7rem;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.demo-channel-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+
+.demo-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: rgba(10, 10, 15, 0.55);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  min-height: 220px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.demo-bubble {
+  max-width: 80%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  animation: bubble-in 0.3s ease both;
+  word-wrap: break-word;
+}
+
+.demo-bubble p {
+  margin: 0;
+}
+
+.demo-bubble-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #a78bfa;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.15rem;
+}
+
+.demo-bubble--user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #4c4f6b 0%, #3b3f5a 100%);
+  color: #ffffff;
+  border-bottom-right-radius: 0.35rem;
+}
+
+.demo-bubble--bot {
+  align-self: flex-start;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(167, 139, 250, 0.18) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #ffffff;
+  border-bottom-left-radius: 0.35rem;
+}
+
+.demo-footer {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.demo-footer-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
+  flex: 1;
+  min-width: 200px;
+}
+
+.demo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #6366f1 0%, #a78bfa 100%);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.demo-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-backdrop,
+  .demo-dialog,
+  .demo-bubble {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-dialog {
+    padding: 1.1rem;
+  }
+  .demo-bubble {
+    max-width: 92%;
+    font-size: 0.88rem;
+  }
+}

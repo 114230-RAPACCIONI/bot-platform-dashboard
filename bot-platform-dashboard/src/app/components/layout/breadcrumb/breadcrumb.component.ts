@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs/operators';
+import { Subject } from 'rxjs';
+import { filter, takeUntil } from 'rxjs/operators';
 
 interface BreadcrumbItem {
   label: string;
@@ -51,8 +52,9 @@ interface BreadcrumbItem {
     }
   `]
 })
-export class BreadcrumbComponent implements OnInit {
+export class BreadcrumbComponent implements OnInit, OnDestroy {
   items: BreadcrumbItem[] = [];
+  private destroy$ = new Subject<void>();
 
   private readonly segmentLabels: Record<string, string> = {
     'dashboard': 'Dashboard',
@@ -71,7 +73,14 @@ export class BreadcrumbComponent implements OnInit {
 
   ngOnInit(): void {
     this.buildBreadcrumbs();
-    this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => this.buildBreadcrumbs());
+    this.router.events
+      .pipe(filter(e => e instanceof NavigationEnd), takeUntil(this.destroy$))
+      .subscribe(() => this.buildBreadcrumbs());
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   private buildBreadcrumbs(): void {

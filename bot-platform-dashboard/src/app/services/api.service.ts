@@ -2,28 +2,30 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { environment } from '../constants/environment';
 import { getErrorMessage } from '../utils/error.utils';
+import { RuntimeConfigService } from './runtime-config.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
-  private baseUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private runtimeConfig: RuntimeConfigService) {}
 
   /**
-   * Construye la URL final: /api/internal/* no lleva versión; el resto usa /api/v1/.
+   * Construye la URL final: /api/internal/* no lleva versión; el resto usa el prefijo versionado.
+   * La baseUrl se resuelve dinamicamente desde RuntimeConfigService (config.json).
    */
   private buildUrl(endpoint: string): string {
+    const baseUrl = this.runtimeConfig.apiBaseUrl;
+    const versionPrefix = this.runtimeConfig.apiVersionPrefix;
     if (endpoint.startsWith('/api/internal/')) {
-      return `${this.baseUrl}${endpoint}`;
+      return `${baseUrl}${endpoint}`;
     }
     if (endpoint.startsWith('/api/')) {
-      return `${this.baseUrl}/api/v1${endpoint.substring(4)}`;
+      return `${baseUrl}${versionPrefix}${endpoint.substring(4)}`;
     }
-    return `${this.baseUrl}${endpoint}`;
+    return `${baseUrl}${endpoint}`;
   }
 
   private getHeaders(): HttpHeaders {

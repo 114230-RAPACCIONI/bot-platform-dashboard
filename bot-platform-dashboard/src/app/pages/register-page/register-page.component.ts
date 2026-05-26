@@ -5,13 +5,15 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, AbstractContro
 import { AuthService } from '../../services/auth.service';
 import { NotificationService } from '../../services/notification.service';
 import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { PasswordInputComponent } from '../../components/common/password-input/password-input.component';
+import { BrandLogoComponent } from '../../components/common/brand-logo/brand-logo.component';
 import { PlanLabelPipe } from '../../pipes/plan-label.pipe';
 import { getErrorMessage } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-register-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent, PlanLabelPipe],
+  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent, PasswordInputComponent, PlanLabelPipe, BrandLogoComponent],
   templateUrl: './register-page.component.html',
   styleUrl: './register-page.component.css'
 })

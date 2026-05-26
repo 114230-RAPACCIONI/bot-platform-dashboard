@@ -1,0 +1,5 @@
+{
+  "apiBaseUrl": "http://localhost:8080",
+  "authApiBaseUrl": "http://localhost:8080",
+  "apiVersionPrefix": "/api/v1"
+}

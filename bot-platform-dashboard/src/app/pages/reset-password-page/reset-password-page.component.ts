@@ -5,12 +5,14 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { AuthService } from '../../services/auth.service';
 import { NotificationService } from '../../services/notification.service';
 import { LoadingSpinnerComponent } from '../../components/common/loading-spinner/loading-spinner.component';
+import { PasswordInputComponent } from '../../components/common/password-input/password-input.component';
+import { BrandLogoComponent } from '../../components/common/brand-logo/brand-logo.component';
 import { getErrorMessage } from '../../utils/error.utils';
 
 @Component({
   selector: 'app-reset-password-page',
   standalone: true,
-  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent],
+  imports: [RouterModule, CommonModule, ReactiveFormsModule, LoadingSpinnerComponent, PasswordInputComponent, BrandLogoComponent],
   templateUrl: './reset-password-page.component.html',
   styleUrl: './reset-password-page.component.css'
 })

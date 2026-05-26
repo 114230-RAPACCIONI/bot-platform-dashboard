@@ -1,30 +1,43 @@
 <div class="landing-page">
-  <canvas id="particles-canvas" class="particles-canvas"></canvas>
+  <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
 
   <header class="landing-header">
     <div class="container">
       <div class="header-content">
-        <div class="logo">
-          <span class="logo-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
-            </svg>
-          </span>
-          <span class="logo-text">Bot<span class="logo-ai">AI</span> Platform</span>
-        </div>
-        <nav class="header-nav">
-          <a routerLink="/login" class="nav-link">Iniciar Sesión</a>
-          <a routerLink="/register" class="nav-link btn-primary">
+        <a routerLink="/" class="logo-link" aria-label="Botly - inicio">
+          <app-brand-logo size="md" variant="light"></app-brand-logo>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          (click)="toggleMobileNav()"
+          [attr.aria-expanded]="mobileNavOpen"
+          aria-controls="header-nav"
+          aria-label="Abrir menú"
+        >
+          <svg *ngIf="!mobileNavOpen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg *ngIf="mobileNavOpen" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <nav id="header-nav" class="header-nav" [class.header-nav--open]="mobileNavOpen" aria-label="Navegación principal">
+          <button type="button" class="nav-link nav-link--text" (click)="scrollToSection('how-it-works')">Cómo funciona</button>
+          <button type="button" class="nav-link nav-link--text" (click)="scrollToSection('bot-types')">Bots</button>
+          <button type="button" class="nav-link nav-link--text" (click)="scrollToSection('integrations')">Integraciones</button>
+          <button type="button" class="nav-link nav-link--text" (click)="scrollToSection('pricing')">Planes</button>
+          <button type="button" class="nav-link nav-link--text" (click)="scrollToSection('use-cases')">Casos de uso</button>
+          <button type="button" class="nav-link nav-link--text" (click)="scrollToSection('faq')">FAQ</button>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a routerLink="/login" class="nav-link" (click)="mobileNavOpen = false">Iniciar sesión</a>
+          <a routerLink="/register" class="nav-link btn-primary" (click)="mobileNavOpen = false">
             <span>Registrarse</span>
-            <span class="btn-glow"></span>
+            <span class="btn-glow" aria-hidden="true"></span>
           </a>
         </nav>
       </div>
     </div>
   </header>
 
-  <section class="hero-section">
-    <div class="hero-background">
+  <section class="hero-section" id="hero">
+    <div class="hero-background" aria-hidden="true">
       <div class="gradient-orb orb-1"></div>
       <div class="gradient-orb orb-2"></div>
       <div class="gradient-orb orb-3"></div>
@@ -32,64 +45,75 @@
     <div class="container">
       <div class="hero-content animate-on-scroll">
         <div class="hero-badge">
-          <span class="pulse-dot"></span>
-          <span>Powered by AI</span>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Potenciado por IA</span>
         </div>
         <h1 class="hero-title">
           <span class="typing-text">{{ typedText }}</span>
-          <span class="cursor" [class.blink]="!isTyping">|</span>
+          <span class="cursor" [class.blink]="!isTyping" aria-hidden="true">|</span>
         </h1>
         <p class="hero-subtitle">
-          Automatiza ventas, atención al cliente, cobranzas y más con inteligencia artificial de última generación
+          Automatizá ventas, atención al cliente, cobranzas y agendas con un asistente de IA conectado a WhatsApp, Telegram y tu sitio web.
         </p>
         <div class="hero-actions">
-          <button (click)="goToRegister()" class="btn btn-primary btn-large btn-glow-effect">
-            <span>Comenzar Gratis</span>
-            <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <button type="button" (click)="goToRegister()" class="btn btn-primary btn-large btn-glow-effect">
+            <span>Comenzar gratis</span>
+            <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
-          <button (click)="toggleDemo()" class="btn btn-secondary btn-large">
-            <span>Ver Demo</span>
-            <svg class="play-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M7.5 5L14.5 10L7.5 15V5Z" fill="currentColor"/>
+          <button type="button" (click)="openDemo()" class="btn btn-secondary btn-large" aria-haspopup="dialog">
+            <span>Ver demo</span>
+            <svg class="play-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M7.5 5L14.5 10L7.5 15V5Z" fill="currentColor" />
             </svg>
           </button>
         </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-number">10K+</div>
-            <div class="stat-label">Bots Activos</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">99.9%</div>
-            <div class="stat-label">Uptime</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">24/7</div>
-            <div class="stat-label">Soporte IA</div>
-          </div>
-        </div>
+        <ul class="hero-stats" aria-label="Beneficios principales">
+          <li class="stat-item" *ngFor="let prop of valueProps">
+            <div class="stat-number stat-number--text">{{ prop.label }}</div>
+            <div class="stat-label">{{ prop.detail }}</div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="bot-types-section">
+  <section id="how-it-works" class="how-section">
     <div class="container">
       <div class="section-header animate-on-scroll">
         <h2 class="section-title">
-          <span class="title-line"></span>
-          <span>Tipos de Bots Disponibles</span>
-          <span class="title-line"></span>
+          <span class="title-line" aria-hidden="true"></span>
+          <span>Cómo funciona</span>
+          <span class="title-line" aria-hidden="true"></span>
         </h2>
-        <p class="section-subtitle">Elige el bot perfecto para transformar tu negocio</p>
+        <p class="section-subtitle">De cero a un bot operativo en tres pasos</p>
+      </div>
+      <ol class="how-steps">
+        <li class="how-step animate-on-scroll" *ngFor="let step of howItWorksSteps; let i = index" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="how-step-number">{{ step.number }}</div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="bot-types" class="bot-types-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">
+          <span class="title-line" aria-hidden="true"></span>
+          <span>Tipos de bots</span>
+          <span class="title-line" aria-hidden="true"></span>
+        </h2>
+        <p class="section-subtitle">Elegí el tipo que mejor encaja con tu caso</p>
       </div>
       <div class="bot-types-grid">
-        <div class="bot-type-card animate-on-scroll" *ngFor="let bot of botTypes; let i = index" [style.animation-delay]="i * 0.1 + 's'">
-          <div class="card-glow"></div>
+        <article class="bot-type-card animate-on-scroll" *ngFor="let bot of botTypes; let i = index" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="card-glow" aria-hidden="true"></div>
           <div class="bot-icon-wrapper">
-            <div class="bot-icon bot-icon--svg">
-              <!-- Iconos alineados con el dashboard (stroke, 24x24) -->
+            <div class="bot-icon bot-icon--svg" aria-hidden="true">
               <ng-container [ngSwitch]="bot.type">
                 <svg *ngSwitchCase="'SALES'" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
                 <svg *ngSwitchCase="'CUSTOMER_SERVICE'" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -99,21 +123,42 @@
                 <svg *ngSwitchDefault xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
               </ng-container>
             </div>
-            <div class="icon-pulse"></div>
+            <div class="icon-pulse" aria-hidden="true"></div>
           </div>
           <h3>{{ bot.name | botTypeLabel }}</h3>
           <p>{{ bot.description }}</p>
           <div class="bot-features">
             <span class="feature-tag" *ngFor="let feature of bot.features">{{ feature }}</span>
           </div>
-          <a (click)="scrollToSection('pricing')" class="learn-more" style="cursor: pointer;">
-            <span>Saber más</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <button type="button" class="learn-more" (click)="scrollToSection('pricing')">
+            <span>Ver planes</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-          </a>
-        </div>
+          </button>
+        </article>
       </div>
+    </div>
+  </section>
+
+  <section id="integrations" class="integrations-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">
+          <span class="title-line" aria-hidden="true"></span>
+          <span>Integraciones</span>
+          <span class="title-line" aria-hidden="true"></span>
+        </h2>
+        <p class="section-subtitle">Tus canales y herramientas, en un solo lugar</p>
+      </div>
+      <ul class="integrations-grid">
+        <li class="integration-item animate-on-scroll" *ngFor="let it of integrations; let i = index" [style.animation-delay]="i * 0.05 + 's'">
+          <span class="integration-label">{{ it.label }}</span>
+          <span class="integration-status" [class.integration-status--soon]="it.status === 'soon'">
+            {{ it.status === 'soon' ? 'Próximamente' : 'Disponible' }}
+          </span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -121,65 +166,105 @@
     <div class="container">
       <div class="section-header animate-on-scroll">
         <h2 class="section-title">
-          <span class="title-line"></span>
-          <span>Planes y Precios</span>
-          <span class="title-line"></span>
+          <span class="title-line" aria-hidden="true"></span>
+          <span>Planes y precios</span>
+          <span class="title-line" aria-hidden="true"></span>
         </h2>
-        <p class="section-subtitle">Elige el plan que mejor se adapte a tus necesidades</p>
+        <p class="section-subtitle">Empezá gratis. Subí de plan cuando lo necesites. Precios en USD.</p>
       </div>
       <div class="pricing-cards">
-        <div class="pricing-card animate-on-scroll" *ngFor="let plan of plans; let i = index" [class.featured]="plan.featured" [style.animation-delay]="i * 0.1 + 's'">
-          <div class="card-glow" *ngIf="plan.featured"></div>
+        <article class="pricing-card animate-on-scroll" *ngFor="let plan of plans; let i = index" [class.featured]="plan.featured" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="card-glow" *ngIf="plan.featured" aria-hidden="true"></div>
           <div class="plan-badge" *ngIf="plan.badge">{{ plan.badge }}</div>
-          <div class="plan-header">
-            <h3 class="plan-name">{{ plan.name | planLabel }}</h3>
+          <header class="plan-header">
+            <h3 class="plan-name">{{ plan.name }}</h3>
             <div class="plan-price">
+              <span class="price-currency">{{ plan.currency }}</span>
               <span class="price-amount">${{ plan.price }}</span>
               <span class="price-period">/mes</span>
             </div>
-          </div>
+            <div class="plan-limits">
+              <span>{{ formatLimit(plan.botLimit, 'bots') }}</span>
+              <span aria-hidden="true">·</span>
+              <span>{{ formatLimit(plan.messageLimit, 'mensajes/mes') }}</span>
+            </div>
+          </header>
           <ul class="plan-features">
             <li *ngFor="let feature of plan.features">
-              <svg class="check-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M16.667 5L7.5 14.167L3.333 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg class="check-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M16.667 5L7.5 14.167L3.333 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <span>{{ feature }}</span>
             </li>
           </ul>
-          <button (click)="goToRegister(plan.name)" class="btn btn-plan" [class.btn-featured]="plan.featured">
-            {{ plan.buttonText }}
+          <button type="button" (click)="goToRegister(plan.id)" class="btn btn-plan" [class.btn-featured]="plan.featured">
+            {{ plan.ctaText }}
           </button>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="testimonials-section">
+  <section id="use-cases" class="testimonials-section">
     <div class="container">
       <div class="section-header animate-on-scroll">
         <h2 class="section-title">
-          <span class="title-line"></span>
-          <span>Casos de Uso Reales</span>
-          <span class="title-line"></span>
+          <span class="title-line" aria-hidden="true"></span>
+          <span>Casos de uso típicos</span>
+          <span class="title-line" aria-hidden="true"></span>
         </h2>
-        <p class="section-subtitle">Descubre cómo empresas están transformando su negocio con IA</p>
+        <p class="section-subtitle">Problemas reales que estos bots resuelven todos los días</p>
       </div>
       <div class="testimonials-grid">
-        <div class="testimonial-card animate-on-scroll" *ngFor="let testimonial of testimonials; let i = index" [style.animation-delay]="i * 0.1 + 's'">
-          <div class="testimonial-icon testimonial-icon--svg">
-            <ng-container [ngSwitch]="testimonial.icon">
-              <svg *ngSwitchCase="'briefcase'" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+        <article class="testimonial-card animate-on-scroll" *ngFor="let uc of useCases; let i = index" [style.animation-delay]="i * 0.1 + 's'">
+          <div class="testimonial-icon testimonial-icon--svg" aria-hidden="true">
+            <ng-container [ngSwitch]="uc.icon">
+              <svg *ngSwitchCase="'cart'" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <svg *ngSwitchCase="'calendar'" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              <svg *ngSwitchCase="'chat'" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               <svg *ngSwitchCase="'chart'" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
-              <svg *ngSwitchCase="'message'" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              <svg *ngSwitchDefault xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </ng-container>
           </div>
           <div class="testimonial-content">
-            <p class="testimonial-text">"{{ testimonial.text }}"</p>
-            <div class="testimonial-author">
-              <div class="author-name">{{ testimonial.name }}</div>
-              <div class="author-role">{{ testimonial.role }}</div>
-            </div>
+            <div class="use-case-vertical">{{ uc.vertical }}</div>
+            <p class="use-case-problem"><strong>Antes:</strong> {{ uc.problem }}</p>
+            <p class="use-case-result"><strong>Con un bot:</strong> {{ uc.result }}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq-section">
+    <div class="container container--narrow">
+      <div class="section-header animate-on-scroll">
+        <h2 class="section-title">
+          <span class="title-line" aria-hidden="true"></span>
+          <span>Preguntas frecuentes</span>
+          <span class="title-line" aria-hidden="true"></span>
+        </h2>
+        <p class="section-subtitle">Lo que nos preguntan antes de empezar</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item" *ngFor="let item of faqs; let i = index" [class.faq-item--open]="expandedFaq === i">
+          <button
+            type="button"
+            class="faq-question"
+            [attr.aria-expanded]="expandedFaq === i"
+            [attr.aria-controls]="'faq-answer-' + i"
+            (click)="toggleFaq(i)"
+          >
+            <span>{{ item.question }}</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div
+            class="faq-answer"
+            [attr.id]="'faq-answer-' + i"
+            [attr.hidden]="expandedFaq !== i ? true : null"
+          >
+            <p>{{ item.answer }}</p>
           </div>
         </div>
       </div>
@@ -187,20 +272,20 @@
   </section>
 
   <section class="cta-section">
-    <div class="cta-background">
+    <div class="cta-background" aria-hidden="true">
       <div class="cta-gradient"></div>
     </div>
     <div class="container">
       <div class="cta-content animate-on-scroll">
         <h2 class="cta-title">¿Listo para transformar tu negocio?</h2>
-        <p class="cta-subtitle">Únete a miles de empresas que ya están usando IA para automatizar sus procesos</p>
-        <button (click)="goToRegister()" class="btn btn-primary btn-large btn-glow-effect">
-          <span>Crear Cuenta Gratis</span>
-          <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <p class="cta-subtitle">Creá tu cuenta gratis y armá tu primer bot en minutos.</p>
+        <button type="button" (click)="goToRegister()" class="btn btn-primary btn-large btn-glow-effect">
+          <span>Crear cuenta gratis</span>
+          <svg class="btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
-        <p class="cta-note">Sin tarjeta de crédito • Creá tu cuenta y luego tu organización para trabajar en equipo • Elegí tu plan en Suscripción</p>
+        <p class="cta-note">Sin tarjeta de crédito · Plan Free disponible · Pasá a un plan pago cuando lo necesites</p>
       </div>
     </div>
   </section>
@@ -209,47 +294,37 @@
     <div class="container">
       <div class="footer-content">
         <div class="footer-brand">
-          <div class="logo">
-            <span class="logo-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
-              </svg>
-            </span>
-            <span class="logo-text">Bot<span class="logo-ai">AI</span> Platform</span>
-          </div>
-          <p class="footer-tagline">La plataforma de bots con IA más avanzada del mercado</p>
+          <app-brand-logo size="md" variant="light"></app-brand-logo>
+          <p class="footer-tagline">
+            Bots con IA, conectados a tus canales, sin escribir código.
+          </p>
         </div>
         <div class="footer-links">
           <div class="link-group">
             <h4>Producto</h4>
-            <a href="#features">Características</a>
-            <a href="#pricing">Precios</a>
-            <a href="#integrations">Integraciones</a>
+            <button type="button" class="footer-link-btn" (click)="scrollToSection('how-it-works')">Cómo funciona</button>
+            <button type="button" class="footer-link-btn" (click)="scrollToSection('bot-types')">Tipos de bots</button>
+            <button type="button" class="footer-link-btn" (click)="scrollToSection('pricing')">Planes</button>
+            <button type="button" class="footer-link-btn" (click)="scrollToSection('faq')">FAQ</button>
           </div>
           <div class="link-group">
-            <h4>Empresa</h4>
-            <a href="#about">Sobre nosotros</a>
-            <a href="#contact">Contacto</a>
-            <a href="#careers">Carreras</a>
+            <h4>Cuenta</h4>
+            <a routerLink="/login" class="footer-link-anchor">Iniciar sesión</a>
+            <a routerLink="/register" class="footer-link-anchor">Registrarse</a>
+            <a routerLink="/contact" class="footer-link-anchor">Contacto</a>
           </div>
           <div class="link-group">
             <h4>Legal</h4>
-            <a href="#terms">Términos</a>
-            <a href="#privacy">Privacidad</a>
-            <a href="#security">Seguridad</a>
+            <a routerLink="/terms" class="footer-link-anchor">Términos</a>
+            <a routerLink="/privacy" class="footer-link-anchor">Privacidad</a>
           </div>
-        </div>
-        <div class="footer-actions">
-          <button (click)="goToLogin()" class="btn btn-secondary">Iniciar Sesión</button>
-          <button (click)="goToRegister()" class="btn btn-primary">
-            <span>Registrarse</span>
-            <span class="btn-glow"></span>
-          </button>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 BotAI Platform. Todos los derechos reservados.</p>
+        <p>&copy; {{ currentYear }} Botly. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
+
+  <app-demo-modal [open]="showDemo" (closed)="closeDemo()"></app-demo-modal>
 </div>

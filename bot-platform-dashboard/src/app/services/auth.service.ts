@@ -2,20 +2,25 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError, of } from 'rxjs';
 import { tap, switchMap, catchError } from 'rxjs/operators';
-import { environment } from '../constants/environment';
 import { ApiService } from './api.service';
+import { RuntimeConfigService } from './runtime-config.service';
 import { AuthResponse, RegisterRequest, LoginRequest } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private authApiUrl = environment.authApiUrl;
 
   constructor(
     private http: HttpClient,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private runtimeConfig: RuntimeConfigService
   ) {}
+
+  /** URL base para endpoints de auth (resuelta en runtime via config.json). */
+  private get authApiUrl(): string {
+    return this.runtimeConfig.authApiBaseUrl;
+  }
 
   private authHeaders(): HttpHeaders {
     const token = localStorage.getItem('authToken');

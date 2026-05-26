@@ -1,0 +1,56 @@
+:host {
+  display: inline-flex;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.brand-logo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 10px rgba(129, 140, 248, 0.55));
+}
+
+.brand-logo-icon svg {
+  width: 1.6em;
+  height: 1.6em;
+}
+
+.brand-logo-text {
+  letter-spacing: 0.01em;
+}
+
+.brand-logo-accent {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+}
+
+.brand-logo--sm { font-size: 1.05rem; }
+.brand-logo--md { font-size: 1.35rem; }
+.brand-logo--lg { font-size: 1.75rem; }
+
+.brand-logo--light .brand-logo-icon { color: #a78bfa; }
+.brand-logo--light .brand-logo-text {
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6), 0 0 22px rgba(99, 102, 241, 0.3);
+}
+
+.brand-logo--dark .brand-logo-icon { color: #6366f1; }
+.brand-logo--dark .brand-logo-text {
+  color: #1f2937;
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo-icon { filter: none; }
+}

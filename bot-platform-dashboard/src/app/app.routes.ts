@@ -36,6 +36,23 @@ export const routes: Routes = [
     canActivate: [guestGuard]
   },
   {
+    path: 'terms',
+    loadComponent: () =>
+      import('./pages/legal-page/legal-page.component').then(m => m.LegalPageComponent),
+    data: { variant: 'terms' },
+  },
+  {
+    path: 'privacy',
+    loadComponent: () =>
+      import('./pages/legal-page/legal-page.component').then(m => m.LegalPageComponent),
+    data: { variant: 'privacy' },
+  },
+  {
+    path: 'contact',
+    loadComponent: () =>
+      import('./pages/contact-page/contact-page.component').then(m => m.ContactPageComponent),
+  },
+  {
     path: '',
     component: MainLayoutComponent,
     canActivate: [authGuard],

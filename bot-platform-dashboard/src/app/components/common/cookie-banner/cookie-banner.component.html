@@ -1,0 +1,19 @@
+<div
+  *ngIf="visible"
+  class="cookie-banner"
+  role="region"
+  aria-label="Aviso de cookies"
+>
+  <div class="cookie-text">
+    <strong>Usamos cookies funcionales</strong>
+    <span>
+      Para mantener tu sesión iniciada y recordar preferencias.
+      No usamos cookies de tracking publicitario.
+      <a routerLink="/privacy">Política de privacidad</a>
+    </span>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn cookie-btn--secondary" (click)="dismiss()">Cerrar</button>
+    <button type="button" class="cookie-btn cookie-btn--primary" (click)="accept()">Entendido</button>
+  </div>
+</div>

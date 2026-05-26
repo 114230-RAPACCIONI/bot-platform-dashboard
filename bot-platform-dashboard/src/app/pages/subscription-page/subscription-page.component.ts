@@ -1,6 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { CommonModule, DatePipe } from '@angular/common';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { SubscriptionService } from '../../services/subscription.service';
 import { NotificationService } from '../../services/notification.service';
 import { Subscription, SubscriptionPlan, SubscriptionStatus, ChangePlanRequest } from '../../models/subscription.model';
@@ -16,7 +18,7 @@ import { SubscriptionStatusLabelPipe } from '../../pipes/subscription-status-lab
   templateUrl: './subscription-page.component.html',
   styleUrl: './subscription-page.component.css'
 })
-export class SubscriptionPageComponent implements OnInit {
+export class SubscriptionPageComponent implements OnInit, OnDestroy {
   currentSubscription: Subscription | null = null;
   availablePlans: SubscriptionPlan[] = [];
   isLoading: boolean = true;
@@ -26,6 +28,8 @@ export class SubscriptionPageComponent implements OnInit {
   showUpgradeModal: boolean = false;
   selectedPlan: SubscriptionPlan | null = null;
   isChangingPlan: boolean = false;
+  private destroy$ = new Subject<void>();
+  private pendingTimeouts: ReturnType<typeof setTimeout>[] = [];
 
   constructor(
     private subscriptionService: SubscriptionService,
@@ -39,6 +43,13 @@ export class SubscriptionPageComponent implements OnInit {
     this.checkPaymentReturn();
   }
 
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+    this.pendingTimeouts.forEach(t => clearTimeout(t));
+    this.pendingTimeouts = [];
+  }
+
   /** URL a la que Mercado Pago redirige después del pago. */
   getPaymentReturnUrl(): string {
     if (typeof window === 'undefined') return '';
@@ -47,7 +58,7 @@ export class SubscriptionPageComponent implements OnInit {
 
   /** Revisa si el usuario vuelve de Mercado Pago (query params status, payment_id, preapproval_id). */
   private checkPaymentReturn(): void {
-    this.route.queryParams.subscribe((params) => {
+    this.route.queryParams.pipe(takeUntil(this.destroy$)).subscribe((params) => {
       const status = params['status'];
       const paymentId = params['payment_id'] || params['collection_id'];
       const preapprovalId = params['preapproval_id'];
@@ -83,18 +94,18 @@ export class SubscriptionPageComponent implements OnInit {
     let attempt = 0;
     const tryLoad = () => {
       attempt++;
-      this.subscriptionService.getCurrentSubscription().subscribe({
+      this.subscriptionService.getCurrentSubscription().pipe(takeUntil(this.destroy$)).subscribe({
         next: (subscription) => {
           this.currentSubscription = subscription;
           this.isLoading = false;
           if (attempt < maxRetries) {
-            setTimeout(tryLoad, 2000);
+            this.pendingTimeouts.push(setTimeout(tryLoad, 2000));
           }
         },
         error: () => {
           this.isLoading = false;
           if (attempt < maxRetries) {
-            setTimeout(tryLoad, 2000);
+            this.pendingTimeouts.push(setTimeout(tryLoad, 2000));
           }
         }
       });
